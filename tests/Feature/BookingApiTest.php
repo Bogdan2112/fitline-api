@@ -421,6 +421,100 @@ class BookingApiTest extends TestCase
         $this->assertDatabaseMissing('bookings', ['id' => $booking->id]);
     }
 
+    public function test_member_lists_only_own_bookings_with_session_and_gym(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-11-30 10:00:00', 'UTC'));
+        $user = User::factory()->create();
+        $otherUser = User::factory()->create();
+        $gym = Gym::factory()->create();
+        $session = TrainingSession::factory()->for($gym)->create();
+        $booking = Booking::factory()->for($user)->for($session, 'trainingSession')->create();
+        Booking::factory()->for($otherUser)->for($session, 'trainingSession')->create();
+        Sanctum::actingAs($user);
+
+        $response = $this->getJson(route('bookings.index'));
+
+        $response->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.id', $booking->id)
+            ->assertJsonPath('data.0.user_id', $user->id)
+            ->assertJsonPath('data.0.training_session_id', $session->id)
+            ->assertJsonPath('data.0.training_session.id', $session->id)
+            ->assertJsonPath('data.0.training_session.name', $session->name)
+            ->assertJsonPath('data.0.training_session.starts_at', $session->starts_at->toISOString())
+            ->assertJsonPath('data.0.training_session.ends_at', $session->ends_at->toISOString())
+            ->assertJsonPath('data.0.training_session.gym.id', $gym->id)
+            ->assertJsonPath('data.0.training_session.gym.name', $gym->name)
+            ->assertJsonPath('data.0.training_session.gym.city', $gym->city)
+            ->assertJsonPath('meta.total', 1)
+            ->assertJsonPath('meta.per_page', 15);
+    }
+
+    public function test_member_without_bookings_receives_an_empty_list(): void
+    {
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->getJson(route('bookings.index'))
+            ->assertOk()
+            ->assertJsonPath('data', [])
+            ->assertJsonPath('meta.total', 0);
+    }
+
+    public function test_guest_cannot_list_bookings_and_receives_401(): void
+    {
+        $this->getJson(route('bookings.index'))->assertUnauthorized();
+    }
+
+    public function test_member_receives_requested_page_in_newest_first_order(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-11-30 10:00:00', 'UTC'));
+        $user = User::factory()->create();
+        $gym = Gym::factory()->create();
+        $sessions = TrainingSession::factory()->for($gym)->count(3)->create();
+        Booking::factory()->for($user)->for($sessions[0], 'trainingSession')->create([
+            'created_at' => '2026-11-30 09:00:00',
+        ]);
+        Booking::factory()->for($user)->for($sessions[1], 'trainingSession')->create();
+        Booking::factory()->for($user)->for($sessions[2], 'trainingSession')->create([
+            'created_at' => '2026-11-30 09:00:00',
+        ]);
+        Sanctum::actingAs($user);
+
+        $response = $this->getJson(route('bookings.index', ['per_page' => 1, 'page' => 3]));
+
+        $response->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.training_session_id', $sessions[0]->id)
+            ->assertJsonPath('meta.current_page', 3)
+            ->assertJsonPath('meta.per_page', 1)
+            ->assertJsonPath('meta.last_page', 3)
+            ->assertJsonPath('meta.total', 3);
+    }
+
+    /** @param array<string, int|string> $query */
+    #[DataProvider('invalidBookingPagination')]
+    public function test_invalid_booking_pagination_returns_422(array $query, string $field, string $message): void
+    {
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->getJson(route('bookings.index', $query))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors($field)
+            ->assertJsonPath("errors.{$field}.0", $message);
+    }
+
+    /** @return array<string, array{array<string, int|string>, string, string}> */
+    public static function invalidBookingPagination(): array
+    {
+        return [
+            'zero page size' => [['per_page' => 0], 'per_page', 'The per page field must be between 1 and 100.'],
+            'excessive page size' => [['per_page' => 101], 'per_page', 'The per page field must be between 1 and 100.'],
+            'noninteger page size' => [['per_page' => 'abc'], 'per_page', 'The per page field must be an integer.'],
+            'zero page number' => [['page' => 0], 'page', 'The page field must be at least 1.'],
+            'noninteger page number' => [['page' => 'abc'], 'page', 'The page field must be an integer.'],
+        ];
+    }
+
     /** @return array{User, TrainingSession, Membership} */
     private function bookableSession(): array
     {

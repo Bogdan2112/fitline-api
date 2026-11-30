@@ -147,7 +147,8 @@ Route::prefix('v1')
                 'message' => 'Request accepted',
             ]);
         })->middleware('throttle:api');
-        // /
+
+        // --- /
         Route::post('/gyms/{gym}/training-sessions/{trainingSession}/bookings', [BookingController::class, 'store'])
             ->whereNumber(['gym', 'trainingSession'])
             ->scopeBindings()
@@ -155,6 +156,9 @@ Route::prefix('v1')
         Route::delete('/bookings/{booking}', [BookingController::class, 'destroy'])
             ->whereNumber('booking')
             ->name('bookings.destroy');
+
+        Route::get('/bookings', [BookingController::class, 'index'])
+            ->name('bookings.index');
     });
 
 Route::prefix('v2')

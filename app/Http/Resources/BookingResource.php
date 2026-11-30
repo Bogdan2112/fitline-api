@@ -16,6 +16,9 @@ class BookingResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'training_session' => new TrainingSessionResource(
+                $this->whenLoaded('trainingSession')
+            ),
             'user_id' => $this->user_id,
             'training_session_id' => $this->training_session_id,
             'created_at' => $this->created_at->toISOString(),

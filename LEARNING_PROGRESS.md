@@ -1,6 +1,21 @@
 # Fitline — progres de învățare
 
-Actualizat: 2026-11-25.
+Actualizat: 2026-11-30.
+
+## Reluare după sesiunea 2026-11-30 — are prioritate față de istoricul de mai jos
+
+- Utilizatorul scrie funcționalitățile pas cu pas după explicații. A cerut ca asistentul să preia tot ce ține de testare. Integrarea frontendului se face la sfârșit. Continuăm API-ul pentru membri, cu CRM ulterior.
+- Crearea și anularea rezervărilor erau deja implementate la reluare. Astăzi a fost conectată ruta GET /api/v1/bookings la BookingController.index. BookingService.listForUser returnează rezervările proprii, paginate, în ordine descrescătoare după created_at și id, cu trainingSession.gym încărcată.
+- BookingResource include training_session prin TrainingSessionResource și whenLoaded. TrainingSessionResource include gym prin GymResource și whenLoaded. Explicate relațiile încărcate și reprezentarea lor în JSON.
+- Verificat manual prin Postman. Utilizatorul 10 a creat rezervarea 1 pentru ședința 24, cu abonamentul 1, răspuns 201. Lista lui conține rezervarea și detaliile ședinței/sălii. Utilizatorul 1 primește o listă goală. Fără token și cu Accept application/json răspunsul este 401. per_page=0 produce 422, iar listarea normală funcționează cu limita implicită 15.
+- Explicate 200 versus 401 versus 403, proprietatea abonamentului, ID-urile reale în rute, paginarea și rolurile headerelor Accept/Content-Type. Fără Accept JSON, middleware-ul încearcă redirecționarea la ruta login absentă și produce 500. În Postman s-a corectat headerul, configurația aplicației nu a fost modificată pentru acest caz.
+- Disponibilitatea este implementată în lista pe zi și în detaliile ședinței. TrainingSessionService.listForDate și findForGym folosesc withCount('bookings'). Resource-ul folosește whenCounted pentru bookings_count și available_places. Calculul este max(0, capacity - bookings_count), cu null pentru capacitate nelimitată.
+- Explicată integral listForDate, inclusiv data implicită în fusul sălii, limitele zilei convertite în UTC, CarbonImmutable, ordonarea, paginarea și păstrarea filtrelor în linkuri. Agregările din 11.3 au fost aplicate practic prin withCount. Acest lucru nu declară întregul capitol finalizat.
+- Testele pentru rezervări acoperă acum lista proprie, detaliile, izolarea, lista goală, autentificarea, ordonarea și validarea paginării. Testele ședințelor acoperă numărătoarea pe ședință și locurile disponibile atât în listă, cât și în detalii, inclusiv complet, nelimitat și capacitate sub rezervările existente. Ultima rulare a celor două fișiere a trecut cu 66 teste și 240 aserțiuni. Pint a trecut. Datele MySQL nu au fost modificate de teste.
+- Punct exact de reluare pentru sesiunea următoare. Începem TrainingSchedule și generarea recurentă. Decizie confirmată, vineri la 00:00 în fusul sălii generăm săptămâna următoare, luni–duminică, o singură săptămână în avans. Păstrăm prezentul și istoricul, rerularea evită duplicatele, iar mecanismul recuperează generarea datorată după o perioadă cu aplicația oprită. Modificările regulilor afectează generările viitoare, ședințele existente se modifică explicit. Explicăm modelul și relațiile înainte de schema și implementarea nouă.
+- Seederul demo WeeklyDemoScheduleSeeder existent generează opt săptămâni de date și nu este mecanismul automat TrainingSchedule. Nu considera modulul recurent implementat. Nu relua exercițiile de rezervare și disponibilitate deja terminate.
+- Verificarea finală a întregii suite a trecut cu 152 teste și 503 aserțiuni. Rularea include și modificările locale preexistente pentru CORS și date demo, care nu intră în commitul acestei sesiuni.
+- Utilizatorul a cerut salvarea planului/progresului și push la finalul sesiunii, apoi revine mâine.
 
 ## Reluare după sesiunea 2026-11-25 — are prioritate față de istoricul de mai jos
 

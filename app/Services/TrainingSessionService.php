@@ -19,6 +19,7 @@ class TrainingSessionService
             : CarbonImmutable::createFromFormat('!Y-m-d', $date, $gym->timezone);
 
         return $gym->trainingSessions()
+            ->withCount('bookings')
             ->where('starts_at', '>=', $day->utc())
             ->where('starts_at', '<', $day->addDay()->utc())
             ->orderBy('starts_at')->orderBy('id')
@@ -30,6 +31,8 @@ class TrainingSessionService
     {
         abort_unless($gym->is_active, 404);
 
-        return $gym->trainingSessions()->findOrFail($sessionId);
+        return $gym->trainingSessions()
+            ->withCount('bookings')
+            ->findOrFail($sessionId);
     }
 }

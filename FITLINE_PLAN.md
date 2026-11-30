@@ -1,6 +1,19 @@
 # Fitline — planul aplicației
 
-Actualizat: 2026-11-25.
+Actualizat: 2026-11-30.
+
+## Decizii și stare curentă — 2026-11-30
+
+Această secțiune are prioritate față de calendarul și stările istorice de mai jos.
+
+- Backendul rezervărilor include creare, anulare înainte de începerea ședinței și listare paginată pentru utilizatorul autentificat. Lista proprie include detaliile ședinței și ale sălii.
+- Lista ședințelor pe zi și detaliile unei ședințe includ bookings_count și available_places. Capacitatea null și locurile disponibile null înseamnă capacitate nelimitată. Locurile disponibile au minimum zero. Numărarea se face prin withCount, iar Resource-ul expune valorile când numărul este încărcat.
+- Program recurent, decizie confirmată la 30 noiembrie. Generăm vineri la 00:00, în fusul orar al fiecărei săli, ședințele pentru luni–duminică din săptămâna următoare. Generăm o săptămână în avans și păstrăm săptămâna curentă și istoricul. Rerularea completează ședințele lipsă fără duplicate. Dacă aplicația este oprită la momentul programat, mecanismul completează săptămâna datorată la următoarea pornire. Implementarea schedulerului și a recuperării rulării rămâne de făcut.
+- Modificarea unei reguli recurente se aplică generărilor viitoare. Ședințele deja generate se modifică explicit, ținând cont de rezervările existente. TrainingSchedule, relațiile, schema și generarea automată sunt următorul modul de construit pas cu pas.
+- WeeklyDemoScheduleSeeder este un seeder demonstrativ existent care produce opt săptămâni de date. Acesta nu implementează încă regula de generare automată confirmată astăzi.
+- Integrarea frontendului este mutată la sfârșit, conform cererii utilizatorului. Până atunci verificăm API-ul prin teste și Postman. După recurență urmează QR/acces/vizite, cumpărarea simulată și regulile abonamentelor, completarea API-urilor contului și jurnalului/progresului, integrarea frontend și verificarea completă pe telefon. CRM-ul rămâne ulterior.
+- Lucrăm cu explicație și cod scris de utilizator pentru funcționalități. Asistentul preia integral testarea, inclusiv scrierea și rularea testelor relevante și formatarea Pint.
+- Ultima verificare pentru ședințe și rezervări a trecut cu 66 teste și 240 aserțiuni, folosind SQLite în memorie. Pint a trecut. Concurența reală MySQL și integrarea frontend nu au fost verificate prin această rulare.
 
 ## Decizii și stare curentă — 2026-11-25
 

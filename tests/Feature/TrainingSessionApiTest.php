@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Booking;
 use App\Models\Gym;
 use App\Models\TrainingSession;
 use App\Models\User;
@@ -38,6 +39,72 @@ class TrainingSessionApiTest extends TestCase
             ->assertOk()->assertJsonPath('data.*.id', [$first->id, $later->id])
             ->assertJsonPath('data.0.starts_at', '2026-11-23T22:00:00.000000Z')
             ->assertJsonPath('data.0.capacity', 15)->assertJsonPath('meta.total', 2);
+    }
+
+    public function test_session_list_includes_booking_count_for_each_session(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-11-30 10:00:00', 'UTC'));
+        $gym = Gym::factory()->create();
+        $sessions = TrainingSession::factory()->for($gym)->count(2)->create([
+            'starts_at' => '2026-12-01 12:00:00',
+            'ends_at' => '2026-12-01 13:00:00',
+        ]);
+        Booking::factory()->for(User::factory())->for($sessions[0], 'trainingSession')->create();
+        Booking::factory()->for(User::factory())->for($sessions[0], 'trainingSession')->create();
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->getJson(route('training-sessions.index', ['gym' => $gym, 'date' => '2026-12-01']))
+            ->assertOk()
+            ->assertJsonPath('data.*.id', [$sessions[0]->id, $sessions[1]->id])
+            ->assertJsonPath('data.0.bookings_count', 2)
+            ->assertJsonPath('data.1.bookings_count', 0);
+    }
+
+    #[DataProvider('sessionAvailability')]
+    public function test_session_list_returns_remaining_places(?int $capacity, int $bookingCount, ?int $availablePlaces): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-11-30 10:00:00', 'UTC'));
+        $session = TrainingSession::factory()->create(['capacity' => $capacity]);
+        User::factory()->count($bookingCount)
+            ->has(Booking::factory()->for($session, 'trainingSession'))
+            ->create();
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->getJson(route('training-sessions.index', ['gym' => $session->gym_id, 'date' => '2026-12-01']))
+            ->assertOk()
+            ->assertJsonPath('data.0.bookings_count', $bookingCount)
+            ->assertJsonPath('data.0.available_places', $availablePlaces);
+    }
+
+    #[DataProvider('sessionAvailability')]
+    public function test_session_details_return_remaining_places(?int $capacity, int $bookingCount, ?int $availablePlaces): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-11-30 10:00:00', 'UTC'));
+        $session = TrainingSession::factory()->create(['capacity' => $capacity]);
+        User::factory()->count($bookingCount)
+            ->has(Booking::factory()->for($session, 'trainingSession'))
+            ->create();
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->getJson(route('training-sessions.show', [
+            'gym' => $session->gym_id,
+            'trainingSession' => $session->id,
+        ]))
+            ->assertOk()
+            ->assertJsonPath('data.bookings_count', $bookingCount)
+            ->assertJsonPath('data.available_places', $availablePlaces);
+    }
+
+    /** @return array<string, array{?int, int, ?int}> */
+    public static function sessionAvailability(): array
+    {
+        return [
+            'no reservations' => [16, 0, 16],
+            'some places occupied' => [16, 1, 15],
+            'full session' => [2, 2, 0],
+            'capacity reduced below reservation count' => [1, 2, 0],
+            'unlimited capacity' => [null, 2, null],
+        ];
     }
 
     public function test_default_date_uses_gym_timezone_and_survives_pagination(): void

@@ -12,12 +12,22 @@ class TrainingSessionResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'gym' => new GymResource(
+                $this->whenLoaded('gym')
+            ),
             'gym_id' => $this->gym_id,
             'name' => $this->name,
             'description' => $this->description,
             'starts_at' => $this->starts_at->toISOString(),
             'ends_at' => $this->ends_at->toISOString(),
             'capacity' => $this->capacity,
+            'bookings_count' => $this->whenCounted('bookings'),
+            'available_places' => $this->whenCounted(
+                'bookings',
+                fn (): ?int => $this->capacity === null
+                    ? null
+                    : max(0, $this->capacity - $this->bookings_count),
+            ),
             'cancelled_at' => $this->cancelled_at?->toISOString(),
         ];
     }
