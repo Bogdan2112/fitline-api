@@ -1,6 +1,19 @@
 # Fitline — planul aplicației
 
-Actualizat: 2026-11-30.
+Actualizat: 2026-12-01.
+
+## Decizii și stare curentă — 2026-12-01
+
+Această secțiune are prioritate față de stările istorice de mai jos.
+
+- Repository-ul este Bogdan2112/fitline-api. Origin local a fost actualizat, folderul de lucru este încă C:/workout-blog-api.
+- Modelul TrainingSchedule, migrarea, factory-ul și seederul de reguli sunt pregătite, împreună cu relațiile Gym.trainingSchedules și TrainingSession.trainingSchedule. Legătura cu regula este opțională pentru ședințele existente, iar regulile folosite de ședințe au ștergerea restricționată.
+- Serviciul TrainingScheduleService.generateForWeek este implementat. Primește sala și o dată din săptămâna dorită, generează regulile active în fusul sălii, salvează UTC și returnează numărul nou creat. Generarea este într-o tranzacție cu blocarea sălii și regulilor. Sălile inactive sunt ignorate.
+- Rerularea caută ședința regulii în întreaga săptămână. Modificarea zilei/orei sau a celorlalte condiții ale regulii nu dublează și nu rescrie ședințele deja generate, inclusiv cele anulate. Regulile fără ședință în săptămâna cerută sunt completate. Ședințele demonstrative vechi fără training_schedule_id rămân separate și nu sunt asociate automat regulilor.
+- Durata este calculată în minute efective pe UTC. Reguli invalide sau ore locale inexistente la schimbarea orei produc eroare cu rollback al generării pentru sala respectivă. Această tratare explicită a orelor inexistente este o alegere tehnică a asistentului, documentată pentru revizuire.
+- Programarea vineri la 00:00 pentru următoarea săptămână luni–duminică și recuperarea rulării ratate rămân de implementat prin comandă Artisan și scheduler. Serviciul nu se execută încă automat.
+- Verificarea completă are 172 teste trecute și 558 aserțiuni, SQLite în memorie. Pint a trecut. Testele nu constituie verificare a concurenței reale MySQL. Ambele migrări ale recurenței sunt încă Pending pe baza locală la verificarea din 1 decembrie.
+- Utilizatorul a autorizat finalizarea serviciului de către asistent și explicarea ulterioară. Asistentul gestionează testele. Integrarea frontendului rămâne la sfârșit, iar CRM-ul ulterior. Următorul pas didactic este explicarea serviciului, apoi comanda și automatizarea.
 
 ## Decizii și stare curentă — 2026-11-30
 

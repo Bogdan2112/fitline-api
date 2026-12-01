@@ -32,6 +32,11 @@ class TrainingSession extends Model
         return $this->belongsTo(Gym::class);
     }
 
+    public function trainingSchedule(): BelongsTo
+    {
+        return $this->belongsTo(TrainingSchedule::class);
+    }
+
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class);
