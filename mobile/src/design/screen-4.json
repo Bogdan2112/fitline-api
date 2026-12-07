@@ -1,0 +1,419 @@
+{"kind":"view","id":"113:2088","name":"04 / Detalii clasă & Rezervare","style":{"flexDirection":"column","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"rgba(229,231,235,0.8)","alignItems":"flex-start","overflow":"hidden","borderRadius":36,"boxShadow":"0px 20px 40px -15px rgba(20,83,45,0.08)","width":"100%","height":"100%"},
+  "children": [
+    {"kind":"view","id":"113:2089","name":"Main Content","style":{"flexDirection":"column","height":1355.25,"alignItems":"flex-start","flexShrink":0,"width":391},
+      "children": [
+        {"kind":"view","id":"113:2090","name":"Container","style":{"flexDirection":"column","backgroundColor":"#f9faf8","alignItems":"flex-start","minHeight":764,"paddingBottom":112,"flexShrink":0,"width":"100%"},
+          "children": [
+            {"kind":"view","id":"113:2091","name":"Container","style":{"height":340,"overflow":"hidden","borderBottomLeftRadius":32,"borderBottomRightRadius":32,"flexShrink":0,"width":"100%"},
+              "children": [
+                {"kind":"view","id":"113:2092","name":"Image","style":{"position":"absolute","height":340,"left":0,"top":0,"width":391},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"2c33004f-df1b-48d4-8966-a9546dab372b.jpg","fit":"cover","passive":true}
+                  ]
+                },
+                {"kind":"view","id":"113:2093","name":"Container","style":{"position":"absolute","height":340,"left":0,"top":0,"width":391,"experimental_backgroundImage":"linear-gradient(180deg, rgba(15, 31, 23, 0.35) 0%, rgba(15, 31, 23, 0) 30%, rgba(20, 83, 45, 0) 30%, rgba(20, 83, 45, 0.25) 55%, rgba(20, 83, 45, 0.92) 100%)"}},
+                {"kind":"view","id":"113:2094","name":"Container","style":{"flexDirection":"row","position":"absolute","alignItems":"flex-start","justifyContent":"space-between","left":0,"paddingTop":12,"paddingHorizontal":16,"top":0,"width":391},
+                  "children": [
+                    {"kind":"view","id":"113:2095","name":"Button","style":{"flexDirection":"row","backgroundColor":"rgba(255,255,255,0.9)","gap":4,"height":44,"alignItems":"center","paddingHorizontal":16,"borderRadius":999,"flexShrink":0},
+                      "children": [
+                        {"kind":"view","id":"113:2096","name":"Icon","style":{"flexShrink":0,"width":18,"height":18},
+                          "children": [
+                            {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"c9ff7959-4e55-414c-8188-e2b82598c9da.svg"}
+                          ]
+                        },
+                        {"kind":"text","id":"113:2098","style":{"fontFamily":"JakartaSemiBold","lineHeight":21,"flexShrink":0,"fontSize":14,"color":"#166534","textAlign":"center"},
+                          "children": [
+                            "Înapoi"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"113:2099","name":"Button","style":{"backgroundColor":"rgba(255,255,255,0.9)","borderRadius":999,"flexShrink":0,"width":44,"height":44},
+                      "children": [
+                        {"kind":"view","id":"113:2100","name":"Icon","style":{"position":"absolute","left":12,"width":20,"height":20,"top":12},
+                          "children": [
+                            {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"e5b835d7-3988-4d7b-be64-8f5eba219d66.svg"}
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"113:2102","name":"Container","style":{"flexDirection":"column","position":"absolute","alignItems":"flex-start","left":0,"padding":20,"top":181.81,"width":391},
+                  "children": [
+                    {"kind":"view","id":"113:2103","name":"Container","style":{"height":26.5,"flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"view","id":"113:2104","name":"Text","style":{"flexDirection":"row","position":"absolute","backgroundColor":"white","height":24.5,"alignItems":"flex-start","left":0,"paddingHorizontal":12,"paddingVertical":4,"borderRadius":999,"top":2},
+                          "children": [
+                            {"kind":"text","id":"113:2105","style":{"fontFamily":"JakartaBold","lineHeight":16.5,"flexShrink":0,"fontSize":11,"color":"#166534"},
+                              "children": [
+                                "Pilates Reformer"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"113:2106","name":"Heading 1","style":{"flexDirection":"column","height":48,"alignItems":"flex-start","paddingTop":12,"flexShrink":0,"width":351},
+                      "children": [
+                        {"kind":"text","id":"113:2107","style":{"fontFamily":"JakartaExtraBold","lineHeight":35.7,"flexShrink":0,"fontSize":34,"color":"white","letterSpacing":-0.85},
+                          "children": [
+                            "Pilates Reformer"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"113:2108","name":"Container","style":{"flexDirection":"row","gap":8,"height":44,"alignItems":"flex-start","paddingTop":12,"flexShrink":0,"width":351},
+                      "children": [
+                        {"kind":"view","id":"113:2109","name":"Text","style":{"flexDirection":"column","backgroundColor":"rgba(255,255,255,0.15)","borderWidth":1,"borderColor":"rgba(255,255,255,0.3)","height":"100%","alignItems":"flex-start","paddingHorizontal":12,"paddingVertical":6,"borderRadius":999,"flexShrink":0},
+                          "children": [
+                            {"kind":"text","id":"113:2110","style":{"fontFamily":"JakartaSemiBold","lineHeight":18,"flexShrink":0,"fontSize":12,"color":"white"},
+                              "children": [
+                                "50 min"
+                              ]
+                            }
+                          ]
+                        },
+                        {"kind":"view","id":"113:2111","name":"Text","style":{"flexDirection":"column","backgroundColor":"rgba(255,255,255,0.15)","borderWidth":1,"borderColor":"rgba(255,255,255,0.3)","height":"100%","alignItems":"flex-start","paddingHorizontal":12,"paddingVertical":6,"borderRadius":999,"flexShrink":0},
+                          "children": [
+                            {"kind":"text","id":"113:2112","style":{"fontFamily":"JakartaSemiBold","lineHeight":18,"flexShrink":0,"fontSize":12,"color":"white"},
+                              "children": [
+                                "Nivel mixt"
+                              ]
+                            }
+                          ]
+                        },
+                        {"kind":"view","id":"113:2113","name":"Text","style":{"flexDirection":"column","backgroundColor":"rgba(255,255,255,0.15)","borderWidth":1,"borderColor":"rgba(255,255,255,0.3)","height":"100%","alignItems":"flex-start","paddingHorizontal":12,"paddingVertical":6,"borderRadius":999,"flexShrink":0},
+                          "children": [
+                            {"kind":"text","id":"113:2114","style":{"fontFamily":"JakartaSemiBold","lineHeight":18,"flexShrink":0,"fontSize":12,"color":"white"},
+                              "children": [
+                                "Intensitate moderată"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"113:2115","name":"Container:margin","style":{"flexDirection":"column","alignItems":"flex-start","paddingTop":16,"flexShrink":0,"width":"100%"},
+              "children": [
+                {"kind":"view","id":"113:2116","name":"Container","style":{"flexDirection":"column","gap":16,"alignItems":"flex-start","paddingHorizontal":16,"flexShrink":0,"width":"100%"},
+                  "children": [
+                    {"kind":"view","id":"113:2117","name":"Container","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","alignItems":"flex-start","padding":16,"borderRadius":24,"flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"view","id":"113:2118","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                          "children": [
+                            {"kind":"text","id":"113:2119","style":{"fontFamily":"JakartaBold","lineHeight":22.5,"flexShrink":0,"fontSize":15,"color":"#0f1f17"},
+                              "children": [
+                                "📅 Azi, 20 Noiembrie • 16:00 – 16:50"
+                              ]
+                            }
+                          ]
+                        },
+                        {"kind":"view","id":"113:2120","name":"Container","style":{"flexDirection":"row","gap":12,"height":60,"alignItems":"center","paddingTop":16,"flexShrink":0,"width":325},
+                          "children": [
+                            {"kind":"view","id":"113:2121","name":"Text","style":{"backgroundColor":"#e3eee6","borderRadius":999,"flexShrink":0,"width":44,"height":44},
+                              "children": [
+                                {"kind":"text","id":"113:2122","style":{"position":"absolute","fontFamily":"JakartaBold","lineHeight":22.5,"left":10.5,"fontSize":15,"color":"#166534","top":10.5},
+                                  "children": [
+                                    "EM"
+                                  ]
+                                }
+                              ]
+                            },
+                            {"kind":"view","id":"113:2123","name":"Container","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":118.203},
+                              "children": [
+                                {"kind":"view","id":"113:2124","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                                  "children": [
+                                    {"kind":"text","id":"113:2125","style":{"fontFamily":"JakartaSemiBold","lineHeight":22.5,"flexShrink":0,"fontSize":15,"color":"#0f1f17"},
+                                      "children": [
+                                        "Elena M."
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {"kind":"view","id":"113:2126","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                                  "children": [
+                                    {"kind":"text","id":"113:2127","style":{"fontFamily":"JakartaRegular","lineHeight":18,"flexShrink":0,"fontSize":12,"color":"#6b7a71"},
+                                      "children": [
+                                        "Master Trainer Pilates"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {"kind":"view","id":"113:2128","name":"Container:margin","style":{"flexDirection":"column","alignItems":"flex-start","paddingTop":16,"flexShrink":0,"width":"100%"},
+                          "children": [
+                            {"kind":"view","id":"113:2129","name":"Container","style":{"flexDirection":"column","borderColor":"#e6eae5","borderTopWidth":1,"alignItems":"flex-start","paddingTop":16,"flexShrink":0,"width":"100%"},
+                              "children": [
+                                {"kind":"view","id":"113:2130","name":"Container","style":{"flexDirection":"row","height":19.5,"alignItems":"flex-start","justifyContent":"space-between","flexShrink":0,"width":"100%"},
+                                  "children": [
+                                    {"kind":"view","id":"113:2131","name":"Text","style":{"flexDirection":"column","height":"100%","alignItems":"flex-start","flexShrink":0},
+                                      "children": [
+                                        {"kind":"text","id":"113:2132","style":{"fontFamily":"JakartaSemiBold","lineHeight":19.5,"flexShrink":0,"fontSize":13,"color":"#0f1f17"},
+                                          "children": [
+                                            "12 / 16 locuri"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {"kind":"view","id":"113:2133","name":"Text","style":{"flexDirection":"column","height":"100%","alignItems":"flex-start","flexShrink":0},
+                                      "children": [
+                                        {"kind":"text","id":"113:2134","style":{"fontFamily":"JakartaSemiBold","lineHeight":19.5,"flexShrink":0,"fontSize":13,"color":"#166534"},
+                                          "children": [
+                                            "4 libere"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {"kind":"view","id":"113:2135","name":"Container:margin","style":{"flexDirection":"column","alignItems":"flex-start","paddingTop":10,"flexShrink":0,"width":"100%"},
+                                  "children": [
+                                    {"kind":"view","id":"113:2136","name":"Container","style":{"flexDirection":"column","backgroundColor":"#e3eee6","height":6,"alignItems":"flex-start","borderRadius":999,"flexShrink":0,"width":"100%"},
+                                      "children": [
+                                        {"kind":"view","id":"113:2137","name":"Container","style":{"backgroundColor":"#166534","height":6,"borderRadius":999,"flexShrink":0,"width":243.75}}
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"113:2138","name":"Container","style":{"flexDirection":"column","alignItems":"flex-start","paddingHorizontal":4,"flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"view","id":"113:2139","name":"Heading 3","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                          "children": [
+                            {"kind":"text","id":"113:2140","style":{"fontFamily":"JakartaBold","lineHeight":27,"flexShrink":0,"fontSize":18,"color":"#0f1f17"},
+                              "children": [
+                                "Despre antrenament"
+                              ]
+                            }
+                          ]
+                        },
+                        {"kind":"view","id":"113:2141","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","paddingTop":8,"flexShrink":0,"width":351},
+                          "children": [
+                            {"kind":"text","id":"113:2142","style":{"fontFamily":"JakartaRegular","lineHeight":24.375,"flexShrink":0,"fontSize":15,"color":"rgba(15,31,23,0.8)","width":351},
+                              "children": [
+                                "Sesiune fluidă pe aparatul Reformer cu arcuri progresive, pentru control postural, respirație și musculatură profundă."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"113:2143","name":"Container","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"view","id":"113:2144","name":"Heading 3","style":{"flexDirection":"column","alignItems":"flex-start","paddingHorizontal":4,"flexShrink":0,"width":"100%"},
+                          "children": [
+                            {"kind":"text","id":"113:2145","style":{"fontFamily":"JakartaBold","lineHeight":27,"flexShrink":0,"fontSize":18,"color":"#0f1f17"},
+                              "children": [
+                                "Beneficii"
+                              ]
+                            }
+                          ]
+                        },
+                        {"kind":"view","id":"113:2146","name":"Container:margin","style":{"flexDirection":"column","alignItems":"flex-start","paddingTop":10,"flexShrink":0,"width":"100%"},
+                          "children": [
+                            {"kind":"view","id":"113:2147","name":"Container","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","alignItems":"flex-start","borderRadius":24,"flexShrink":0,"width":"100%"},
+                              "children": [
+                                {"kind":"view","id":"113:2148","name":"Container","style":{"flexDirection":"row","borderColor":"#e6eae5","borderBottomWidth":1,"gap":12,"alignItems":"flex-start","padding":16,"flexShrink":0},
+                                  "children": [
+                                    {"kind":"view","id":"113:2149","name":"Text","style":{"backgroundColor":"#e3eee6","borderRadius":999,"flexShrink":0,"width":40,"height":40},
+                                      "children": [
+                                        {"kind":"text","id":"113:2150","style":{"position":"absolute","fontFamily":"JakartaRegular","lineHeight":27,"left":11,"fontSize":18,"color":"#0f1f17","top":6.5},
+                                          "children": [
+                                            "🧘"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {"kind":"view","id":"113:2151","name":"Container","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":273},
+                                      "children": [
+                                        {"kind":"view","id":"113:2152","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                                          "children": [
+                                            {"kind":"text","id":"113:2153","style":{"fontFamily":"JakartaSemiBold","lineHeight":22.5,"flexShrink":0,"fontSize":15,"color":"#0f1f17"},
+                                              "children": [
+                                                "Postură & Aliniament"
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {"kind":"view","id":"113:2154","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                                          "children": [
+                                            {"kind":"text","id":"113:2155","style":{"fontFamily":"JakartaRegular","lineHeight":17.875,"flexShrink":0,"fontSize":13,"color":"#6b7a71","width":273},
+                                              "children": [
+                                                "Corectează poziția spatelui și reduce tensiunea"
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {"kind":"view","id":"113:2156","name":"Container","style":{"flexDirection":"row","borderColor":"#e6eae5","borderBottomWidth":1,"gap":12,"alignItems":"flex-start","padding":16,"flexShrink":0,"width":"100%"},
+                                  "children": [
+                                    {"kind":"view","id":"113:2157","name":"Text","style":{"backgroundColor":"#e3eee6","borderRadius":999,"flexShrink":0,"width":40,"height":40},
+                                      "children": [
+                                        {"kind":"text","id":"113:2158","style":{"position":"absolute","fontFamily":"JakartaRegular","lineHeight":27,"left":11,"fontSize":18,"color":"#0f1f17","top":6.5},
+                                          "children": [
+                                            "⚡"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {"kind":"view","id":"113:2159","name":"Container","style":{"flexDirection":"column","alignItems":"flex-start","alignSelf":"stretch","flexShrink":0,"width":244.953},
+                                      "children": [
+                                        {"kind":"view","id":"113:2160","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                                          "children": [
+                                            {"kind":"text","id":"113:2161","style":{"fontFamily":"JakartaSemiBold","lineHeight":22.5,"flexShrink":0,"fontSize":15,"color":"#0f1f17"},
+                                              "children": [
+                                                "Forță fără impact"
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {"kind":"view","id":"113:2162","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                                          "children": [
+                                            {"kind":"text","id":"113:2163","style":{"fontFamily":"JakartaRegular","lineHeight":17.875,"flexShrink":0,"fontSize":13,"color":"#6b7a71"},
+                                              "children": [
+                                                "Tonifiere profundă protejând articulațiile"
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {"kind":"view","id":"113:2164","name":"Container","style":{"flexDirection":"row","gap":12,"alignItems":"flex-start","padding":16,"flexShrink":0},
+                                  "children": [
+                                    {"kind":"view","id":"113:2165","name":"Text","style":{"backgroundColor":"#e3eee6","borderRadius":999,"flexShrink":0,"width":40,"height":40},
+                                      "children": [
+                                        {"kind":"text","id":"113:2166","style":{"position":"absolute","fontFamily":"JakartaRegular","lineHeight":27,"left":11,"fontSize":18,"color":"#0f1f17","top":6.5},
+                                          "children": [
+                                            "🛡️"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {"kind":"view","id":"113:2167","name":"Container","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":273},
+                                      "children": [
+                                        {"kind":"view","id":"113:2168","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                                          "children": [
+                                            {"kind":"text","id":"113:2169","style":{"fontFamily":"JakartaSemiBold","lineHeight":22.5,"flexShrink":0,"fontSize":15,"color":"#0f1f17"},
+                                              "children": [
+                                                "Suport lombar"
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {"kind":"view","id":"113:2170","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                                          "children": [
+                                            {"kind":"text","id":"113:2171","style":{"fontFamily":"JakartaRegular","lineHeight":17.875,"flexShrink":0,"fontSize":13,"color":"#6b7a71","width":273},
+                                              "children": [
+                                                "Întărește musculatura trunchiului și a bazinului"
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"113:2172","name":"Container","style":{"flexDirection":"column","alignItems":"flex-start","paddingHorizontal":4,"flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"view","id":"113:2173","name":"Heading 3","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                          "children": [
+                            {"kind":"text","id":"113:2174","style":{"fontFamily":"JakartaBold","lineHeight":27,"flexShrink":0,"fontSize":18,"color":"#0f1f17"},
+                              "children": [
+                                "Cui i se potrivește"
+                              ]
+                            }
+                          ]
+                        },
+                        {"kind":"view","id":"113:2175","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","paddingTop":8,"flexShrink":0,"width":351},
+                          "children": [
+                            {"kind":"text","id":"113:2176","style":{"fontFamily":"JakartaRegular","lineHeight":24.375,"flexShrink":0,"fontSize":15,"color":"rgba(15,31,23,0.8)","width":351},
+                              "children": [
+                                "Ideal pentru oricine caută mobilitate, recuperare activă și flexibilitate durabilă."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"113:2177","name":"Container","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"rgba(16,185,129,0.5)","gap":12,"alignItems":"center","padding":16,"borderRadius":24,"flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"view","id":"113:2178","name":"Text","style":{"backgroundColor":"#10b981","borderRadius":999,"flexShrink":0,"width":36,"height":36},
+                          "children": [
+                            {"kind":"view","id":"113:2179","name":"Icon","style":{"position":"absolute","left":9,"width":18,"height":18,"top":9},
+                              "children": [
+                                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"403074e3-b262-4c44-bb15-a3c41aee84ab.svg"}
+                              ]
+                            }
+                          ]
+                        },
+                        {"kind":"view","id":"113:2181","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0},
+                          "children": [
+                            {"kind":"text","id":"113:2182","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"color":"#0f1f17","width":277},
+                              "children": [
+                                {"kind":"text","style":{"lineHeight":19.25,"fontSize":14},
+                                  "children": [
+                                    "Eligibil cu abonamentul tău Part Time "
+                                  ]
+                                },
+                                {"kind":"text","style":{"fontFamily":"JakartaMedium","lineHeight":19.25,"color":"#6b7a71","fontSize":14},
+                                  "children": [
+                                    "(acces până la 17:00)"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"113:2183","name":"Container:margin","style":{"flexDirection":"column","alignItems":"flex-start","paddingTop":24,"flexShrink":0,"width":"100%"},
+              "children": [
+                {"kind":"view","id":"113:2184","name":"Container","style":{"height":56,"flexShrink":0,"width":"100%"},
+                  "children": [
+                    {"kind":"view","id":"113:2185","name":"Button","style":{"position":"absolute","backgroundColor":"#10b981","boxShadow":"0px 6px 7px rgba(20,83,45,0.7)","height":56,"left":16,"borderRadius":999,"top":0,"width":359},
+                      "children": [
+                        {"kind":"text","id":"113:2186","style":{"transform":[{"translateX":"-50%"}],"position":"absolute","fontFamily":"JakartaBold","lineHeight":24,"left":179.84,"color":"length:var(--sds-typography-body-size-medium,16px)","textAlign":"center","top":15},
+                          "children": [
+                            "Confirmă rezervarea"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -3,9 +3,12 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ExerciseController;
+use App\Http\Controllers\ExploreController;
 use App\Http\Controllers\GymController;
+use App\Http\Controllers\JournalController;
 use App\Http\Controllers\MembershipController;
 use App\Http\Controllers\MembershipPlanController;
+use App\Http\Controllers\ProgressController;
 use App\Http\Controllers\SetController;
 use App\Http\Controllers\TrainingSessionController;
 use App\Http\Controllers\WeekController;
@@ -36,6 +39,11 @@ Route::prefix('v1')
         Route::post('/logout', [AuthController::class, 'logout']);
 
         // Week routes
+        Route::get('/progress', [ProgressController::class, 'index'])->name('progress.index');
+        Route::get('/explore/gyms', [ExploreController::class, 'gyms'])->name('explore.gyms');
+        Route::get('/explore/plans', [ExploreController::class, 'plans'])->name('explore.plans');
+        Route::get('/explore/options', [ExploreController::class, 'options'])->name('explore.options');
+        Route::get('/journal/weeks', [JournalController::class, 'index'])->name('journal.weeks');
         Route::get('/weeks', [WeekController::class, 'index'])
             ->middleware(TraceRequest::class);
         Route::post('/weeks', [WeekController::class, 'store']);
@@ -58,6 +66,7 @@ Route::prefix('v1')
         Route::get('/exercises/suggestions', [ExerciseController::class, 'suggestions']);
 
         Route::get('/exercises/{exercise}', [ExerciseController::class, 'show']);
+        Route::get('/exercises/{exercise}/previous', [ExerciseController::class, 'previous'])->whereNumber('exercise');
         Route::put('/exercises/{exercise}', [ExerciseController::class, 'update']);
         Route::delete('/exercises/{exercise}', [ExerciseController::class, 'destroy']);
 

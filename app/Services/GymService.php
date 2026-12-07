@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Gym;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 class GymService
@@ -26,6 +27,11 @@ class GymService
     {
         abort_unless($gym->is_active, 404);
 
-        return $gym->load(['photos', 'openingHours']);
+        return $gym->load([
+            'photos',
+            'openingHours',
+            'trainingSchedules' => fn (HasMany $query): HasMany => $query->where('is_active', true)
+                ->orderBy('day_of_week')->orderBy('starts_at')->orderBy('id'),
+        ]);
     }
 }

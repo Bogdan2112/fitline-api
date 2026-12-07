@@ -1,0 +1,337 @@
+{"kind":"view","id":"146:7723","name":"59 / Evoluție · Genuflexiuni","style":{"flexDirection":"column","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","alignItems":"flex-start","overflow":"hidden","borderRadius":36,"width":"100%","height":"100%"},
+  "children": [
+    {"kind":"view","id":"146:7724","name":"Lovable / Extension / Header","style":{"flexDirection":"row","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","gap":12,"height":64,"alignItems":"center","paddingHorizontal":20,"flexShrink":0,"width":393},
+      "children": [
+        {"kind":"view","id":"I146:7724;131:5738","name":"Lovable / Button / Back / 9","style":{"backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","borderRadius":999,"flexShrink":0,"width":44,"height":44},"action":true,
+          "children": [
+            {"kind":"view","id":"114:1649","name":"Lovable / Icon / 01","style":{"position":"absolute","left":11,"width":20,"height":20,"top":11},
+              "children": [
+                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"ef972f3a-8c04-4055-a82c-9bbdb53d2fab.svg"}
+              ]
+            }
+          ]
+        },
+        {"kind":"text","id":"I146:7724;131:5741","style":{"flexGrow":1,"flexShrink":0,"flexBasis":0,"fontFamily":"JakartaBold","minWidth":1,"fontSize":18,"color":"#0f1f17"},
+          "children": [
+            "Evoluția unui exercițiu"
+          ]
+        },
+        {"kind":"view","id":"I146:7724;131:5742","name":"Container","style":{"flexDirection":"row","gap":6,"height":26,"alignItems":"center","flexShrink":0,"width":73},
+          "children": [
+            {"kind":"view","id":"I146:7724;131:5743","name":"Text","style":{"flexDirection":"row","gap":3,"alignItems":"center","flexShrink":0},
+              "children": [
+                {"kind":"view","id":"I146:7724;131:5744","name":"Text","style":{"backgroundColor":"#166534","height":14,"borderRadius":999,"flexShrink":0,"width":5}},
+                {"kind":"view","id":"I146:7724;131:5745","name":"Text","style":{"backgroundColor":"#166534","height":22,"borderRadius":999,"flexShrink":0,"width":5}},
+                {"kind":"view","id":"I146:7724;131:5746","name":"Text","style":{"backgroundColor":"#166534","height":14,"borderRadius":999,"flexShrink":0,"width":5}}
+              ]
+            },
+            {"kind":"view","id":"I146:7724;131:5747","name":"Text","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0},
+              "children": [
+                {"kind":"text","id":"I146:7724;131:5748","style":{"fontFamily":"JakartaExtraBold","lineHeight":25.5,"textTransform":"lowercase","flexShrink":0,"fontSize":17,"color":"#000","letterSpacing":-0.425},
+                  "children": [
+                    "fitline"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {"kind":"view","id":"146:7725","name":"Conținut / derulare verticală","style":{"flexDirection":"column","backgroundColor":"#f9faf8","gap":20,"alignItems":"flex-start","minHeight":713,"overflow":"hidden","paddingBottom":28,"paddingTop":20,"paddingHorizontal":20,"flexShrink":0,"width":393},
+      "children": [
+        {"kind":"text","id":"146:7726","style":{"fontFamily":"JakartaExtraBold","flexShrink":0,"fontSize":26,"color":"#0f1f17","width":351},
+          "children": [
+            "Genuflexiuni"
+          ]
+        },
+        {"kind":"text","id":"146:7727","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":13,"color":"#6b7a71","width":351},
+          "children": [
+            "Picioare · Bară olimpică"
+          ]
+        },
+        {"kind":"view","id":"146:7728","name":"Tabs","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":4,"height":44,"alignItems":"center","overflow":"hidden","padding":4,"borderRadius":999,"flexShrink":0,"width":351},
+          "children": [
+            {"kind":"view","id":"146:7729","name":"Greutate","style":{"flexDirection":"row","backgroundColor":"#166534","height":36,"alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":999,"flexShrink":0,"width":111.667},
+              "children": [
+                {"kind":"text","id":"146:7730","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":12,"color":"white","textAlign":"center","width":103.667},
+                  "children": [
+                    "Greutate"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"146:7731","name":"Volum","style":{"flexDirection":"row","backgroundColor":"white","height":36,"alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":999,"flexShrink":0,"width":111.667},
+              "children": [
+                {"kind":"text","id":"146:7732","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":103.667},
+                  "children": [
+                    "Volum"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"146:7733","name":"Repetări","style":{"flexDirection":"row","backgroundColor":"white","height":36,"alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":999,"flexShrink":0,"width":111.667},
+              "children": [
+                {"kind":"text","id":"146:7734","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":103.667},
+                  "children": [
+                    "Repetări"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"146:7735","name":"Card","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":12,"alignItems":"flex-start","overflow":"hidden","padding":16,"borderRadius":24,"flexShrink":0,"width":351},
+          "children": [
+            {"kind":"text","id":"146:7736","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":16,"color":"#0f1f17","width":319},
+              "children": [
+                "Greutatea maximă pe sesiune"
+              ]
+            },
+            {"kind":"view","id":"146:7737","name":"Frame","style":{"flexDirection":"row","gap":12,"alignItems":"center","overflow":"hidden","flexShrink":0,"width":319},
+              "children": [
+                {"kind":"text","id":"146:7738","style":{"fontFamily":"JakartaExtraBold","flexShrink":0,"fontSize":28,"color":"#14532d","width":210},
+                  "children": [
+                    "90 kg"
+                  ]
+                },
+                {"kind":"text","id":"146:7739","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":13,"color":"#166534","textAlign":"right","width":97},
+                  "children": [
+                    "+10 kg"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"146:7740","name":"Grafic editabil / greutate maximă","style":{"height":150,"flexShrink":0,"width":319},
+              "children": [
+                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"11522eb2-a3c8-40d4-bc3c-0c8f8f0ee330.svg"}
+              ]
+            },
+            {"kind":"view","id":"146:7749","name":"Frame","style":{"flexDirection":"row","fontFamily":"JakartaMedium","gap":13,"alignItems":"center","overflow":"hidden","flexShrink":0,"fontSize":10,"color":"#6b7a71","width":319},
+              "children": [
+                {"kind":"text","id":"146:7750","style":{"flexShrink":0,"width":70},
+                  "children": [
+                    "26 oct."
+                  ]
+                },
+                {"kind":"text","id":"146:7751","style":{"flexShrink":0,"width":70},
+                  "children": [
+                    "2 nov."
+                  ]
+                },
+                {"kind":"text","id":"146:7752","style":{"flexShrink":0,"width":70},
+                  "children": [
+                    "9 nov."
+                  ]
+                },
+                {"kind":"text","id":"146:7753","style":{"flexShrink":0,"width":70},
+                  "children": [
+                    "23 nov."
+                  ]
+                }
+              ]
+            },
+            {"kind":"text","id":"146:7754","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":11,"color":"#6b7a71","width":319},
+              "children": [
+                "Greutatea maximă ridicată în fiecare sesiune."
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"146:7755","name":"Ultimele sesiuni","style":{"flexDirection":"column","gap":12,"alignItems":"flex-start","overflow":"hidden","flexShrink":0,"width":351},
+          "children": [
+            {"kind":"text","id":"146:7756","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":18,"color":"#0f1f17","width":351},
+              "children": [
+                "Ultimele sesiuni"
+              ]
+            },
+            {"kind":"view","id":"131:5759","name":"Lovable / Extension / List row","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":12,"height":100,"alignItems":"center","minHeight":82,"paddingHorizontal":16,"paddingVertical":14,"borderRadius":24,"flexShrink":0,"width":351},
+              "children": [
+                {"kind":"view","id":"131:5760","name":"Icon circle","style":{"flexDirection":"row","backgroundColor":"#e3eee6","alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":999,"flexShrink":0,"width":40,"height":40},
+                  "children": [
+                    {"kind":"view","id":"131:5725","name":"Lovable / Extension / Icon / dumbbell","style":{"flexShrink":0,"width":20,"height":20},
+                      "children": [
+                        {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"45d2aefa-5424-47f2-b9ad-0cf6d7ed4bc8.svg"}
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"131:5763","name":"Text","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":3,"alignItems":"flex-start","minWidth":1,"overflow":"hidden"},
+                  "children": [
+                    {"kind":"text","id":"131:5764","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":14,"color":"#0f1f17","width":"100%"},
+                      "children": [
+                        "19 noiembrie · 90 kg × 8"
+                      ]
+                    },
+                    {"kind":"text","id":"131:5765","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":12,"color":"#6b7a71","width":"100%"},
+                      "children": [
+                        "Set de vârf · Volum: 2.160 kg"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"131:5736","name":"Lovable / Extension / Icon / arrow","style":{"flexShrink":0,"width":20,"height":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"f5577092-5ece-4e25-bac6-d6f5f858d60d.svg"}
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"131:5759","name":"Lovable / Extension / List row","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":12,"height":100,"alignItems":"center","minHeight":82,"paddingHorizontal":16,"paddingVertical":14,"borderRadius":24,"flexShrink":0,"width":351},
+              "children": [
+                {"kind":"view","id":"131:5760","name":"Icon circle","style":{"flexDirection":"row","backgroundColor":"#e3eee6","alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":999,"flexShrink":0,"width":40,"height":40},
+                  "children": [
+                    {"kind":"view","id":"131:5725","name":"Lovable / Extension / Icon / dumbbell","style":{"flexShrink":0,"width":20,"height":20},
+                      "children": [
+                        {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"45d2aefa-5424-47f2-b9ad-0cf6d7ed4bc8.svg"}
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"131:5763","name":"Text","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":3,"alignItems":"flex-start","minWidth":1,"overflow":"hidden"},
+                  "children": [
+                    {"kind":"text","id":"131:5764","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":14,"color":"#0f1f17","width":"100%"},
+                      "children": [
+                        "8 noiembrie · 87,5 kg × 8"
+                      ]
+                    },
+                    {"kind":"text","id":"131:5765","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":12,"color":"#6b7a71","width":"100%"},
+                      "children": [
+                        "Set de vârf · Volum: 2.100 kg"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"131:5736","name":"Lovable / Extension / Icon / arrow","style":{"flexShrink":0,"width":20,"height":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"f5577092-5ece-4e25-bac6-d6f5f858d60d.svg"}
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"131:5759","name":"Lovable / Extension / List row","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":12,"height":100,"alignItems":"center","minHeight":82,"paddingHorizontal":16,"paddingVertical":14,"borderRadius":24,"flexShrink":0,"width":351},
+              "children": [
+                {"kind":"view","id":"131:5760","name":"Icon circle","style":{"flexDirection":"row","backgroundColor":"#e3eee6","alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":999,"flexShrink":0,"width":40,"height":40},
+                  "children": [
+                    {"kind":"view","id":"131:5725","name":"Lovable / Extension / Icon / dumbbell","style":{"flexShrink":0,"width":20,"height":20},
+                      "children": [
+                        {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"45d2aefa-5424-47f2-b9ad-0cf6d7ed4bc8.svg"}
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"131:5763","name":"Text","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":3,"alignItems":"flex-start","minWidth":1,"overflow":"hidden"},
+                  "children": [
+                    {"kind":"text","id":"131:5764","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":14,"color":"#0f1f17","width":"100%"},
+                      "children": [
+                        "1 noiembrie · 85 kg × 8"
+                      ]
+                    },
+                    {"kind":"text","id":"131:5765","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":12,"color":"#6b7a71","width":"100%"},
+                      "children": [
+                        "Set de vârf · Volum: 2.040 kg"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"131:5736","name":"Lovable / Extension / Icon / arrow","style":{"flexShrink":0,"width":20,"height":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"f5577092-5ece-4e25-bac6-d6f5f858d60d.svg"}
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"131:5755","name":"Lovable / Extension / Notice","style":{"flexDirection":"row","backgroundColor":"#e3eee6","gap":10,"height":100,"alignItems":"flex-start","paddingHorizontal":14,"paddingVertical":12,"borderRadius":16,"flexShrink":0,"width":351},
+          "children": [
+            {"kind":"view","id":"131:5715","name":"Lovable / Extension / Icon / check","style":{"flexShrink":0,"width":20,"height":20},
+              "children": [
+                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"5d501988-5d3d-457c-a3b8-0921312340cf.svg"}
+              ]
+            },
+            {"kind":"text","id":"131:5758","style":{"flexGrow":1,"flexShrink":0,"flexBasis":0,"fontFamily":"JakartaMedium","minWidth":1,"fontSize":13,"color":"#14532d"},
+              "children": [
+                "Reperul folosește greutatea maximă; la egalitate, setul cu cele mai multe repetări."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {"kind":"view","id":"146:7761","name":"Lovable / Navigation / 6","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","boxShadow":"0px -6px 10px rgba(20,83,45,0.18)","height":75,"alignItems":"flex-start","paddingBottom":24,"paddingTop":6,"paddingHorizontal":8,"borderTopLeftRadius":18,"borderTopRightRadius":18,"flexShrink":0,"width":393},"action":true,
+      "children": [
+        {"kind":"view","id":"I146:7761;115:2162","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+          "children": [
+            {"kind":"view","id":"114:1717","name":"Lovable / Icon / 08","style":{"height":18,"flexShrink":0,"width":20},
+              "children": [
+                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"6aebaacb-6dc7-42a9-9448-3b097b2276a9.svg"}
+              ]
+            },
+            {"kind":"text","id":"I146:7761;115:2164","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+              "children": [
+                "Acasă"
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"I146:7761;115:2165","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+          "children": [
+            {"kind":"view","id":"114:1735","name":"Lovable / Icon / 09","style":{"height":18,"flexShrink":0,"width":20},
+              "children": [
+                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"5152fba9-9f99-4aa9-a133-1054c26dd58d.svg"}
+              ]
+            },
+            {"kind":"text","id":"I146:7761;115:2167","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+              "children": [
+                "Clase"
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"I146:7761;115:2168","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+          "children": [
+            {"kind":"view","id":"114:1765","name":"Lovable / Icon / 10","style":{"height":18,"flexShrink":0,"width":20},
+              "children": [
+                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"d97d8ca7-3321-471b-b504-5092294904b9.svg"}
+              ]
+            },
+            {"kind":"text","id":"I146:7761;115:2170","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+              "children": [
+                "Jurnal"
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"I146:7761;115:2171","name":"Link","style":{"flexDirection":"column","backgroundColor":"#e3eee6","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+          "children": [
+            {"kind":"view","id":"114:1937","name":"Lovable / Icon / 20","style":{"height":18,"flexShrink":0,"width":20},
+              "children": [
+                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"1f80122c-0d8c-464a-b695-8c54d3aa9269.svg"}
+              ]
+            },
+            {"kind":"text","id":"I146:7761;115:2173","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#14532d","textAlign":"left"},
+              "children": [
+                "Progres"
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"I146:7761;115:2174","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+          "children": [
+            {"kind":"view","id":"114:1801","name":"Lovable / Icon / 12","style":{"height":18,"flexShrink":0,"width":20},
+              "children": [
+                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"2fae418b-7d38-4813-ae39-8e906db49354.svg"}
+              ]
+            },
+            {"kind":"text","id":"I146:7761;115:2176","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+              "children": [
+                "Profil"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

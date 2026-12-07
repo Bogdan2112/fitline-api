@@ -24,12 +24,15 @@ class Gym extends Model
         'contact_email',
         'phone',
         'is_active',
+        'area',
+        'facilities',
     ];
 
     protected function casts(): array
     {
         return [
             'is_active' => 'boolean',
+            'facilities' => 'array',
         ];
     }
 

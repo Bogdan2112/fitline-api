@@ -9,12 +9,18 @@ class ListTrainingSessionsRequest extends PaginationRequest
     {
         return [
             ...parent::rules(),
-            'date' => ['sometimes', 'required', 'date_format:Y-m-d'],
+            'date' => ['sometimes', 'required', 'date_format:Y-m-d', 'prohibits:week'],
+            'week' => ['sometimes', 'required', 'date_format:Y-m-d'],
         ];
     }
 
     public function selectedDate(): ?string
     {
         return $this->validated('date');
+    }
+
+    public function selectedWeek(): ?string
+    {
+        return $this->validated('week');
     }
 }

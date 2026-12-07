@@ -23,7 +23,9 @@ class StoreExerciseRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|string|max:255'
+            'name' => 'required|string|max:255',
+            'kind' => 'sometimes|in:strength,cardio',
+            'duration_seconds' => 'nullable|required_if:kind,cardio|prohibited_unless:kind,cardio|integer|between:1,86400',
         ];
     }
 }

@@ -1,0 +1,236 @@
+{"kind":"view","id":"113:3646","name":"18 / Înregistrare membru nou","style":{"flexDirection":"column","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"rgba(229,231,235,0.8)","alignItems":"flex-start","overflow":"hidden","borderRadius":36,"boxShadow":"0px 20px 40px -15px rgba(20,83,45,0.08)","width":"100%","height":"100%"},
+  "children": [
+    {"kind":"view","id":"113:3647","name":"Main Content","style":{"flexDirection":"column","backgroundColor":"#f9faf8","height":764,"alignItems":"flex-start","paddingBottom":32,"paddingTop":12,"paddingHorizontal":20,"flexShrink":0,"width":"100%"},
+      "children": [
+        {"kind":"view","id":"113:3648","name":"Container","style":{"flexDirection":"row","height":48,"alignItems":"center","justifyContent":"center","flexShrink":0,"width":351},
+          "children": [
+            {"kind":"view","id":"113:3649","name":"Container","style":{"flexDirection":"row","gap":8,"alignItems":"center","flexShrink":0},
+              "children": [
+                {"kind":"view","id":"113:3650","name":"Container","style":{"flexDirection":"row","gap":3,"alignItems":"flex-start","flexShrink":0},
+                  "children": [
+                    {"kind":"view","id":"113:3651","name":"Text","style":{"backgroundColor":"#10b981","height":14,"borderRadius":999,"flexShrink":0,"width":5}},
+                    {"kind":"view","id":"113:3652","name":"Text","style":{"backgroundColor":"#166534","height":20,"borderRadius":999,"flexShrink":0,"width":5}},
+                    {"kind":"view","id":"113:3653","name":"Text","style":{"backgroundColor":"#10b981","height":14,"borderRadius":999,"flexShrink":0,"width":5}}
+                  ]
+                },
+                {"kind":"view","id":"113:3654","name":"Text","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0},
+                  "children": [
+                    {"kind":"text","id":"113:3655","style":{"fontFamily":"JakartaExtraBold","lineHeight":30,"flexShrink":0,"fontSize":20,"color":"#0f1f17","letterSpacing":-0.5},
+                      "children": [
+                        "fitline"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"115:2349","name":"Button - Înapoi","style":{"position":"absolute","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","left":0,"borderRadius":999,"width":44,"height":44,"top":2},
+              "children": [
+                {"kind":"view","id":"114:1649","name":"Lovable / Icon / 01","style":{"position":"absolute","left":11,"width":20,"height":20,"top":11},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"ef972f3a-8c04-4055-a82c-9bbdb53d2fab.svg"}
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"113:3659","name":"Container","style":{"flexDirection":"column","height":97,"alignItems":"flex-start","paddingTop":32,"flexShrink":0,"width":351},
+          "children": [
+            {"kind":"view","id":"113:3660","name":"Heading 1","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+              "children": [
+                {"kind":"text","id":"113:3661","style":{"fontFamily":"JakartaExtraBold","lineHeight":36,"flexShrink":0,"fontSize":30,"color":"#0f1f17","letterSpacing":-0.75},
+                  "children": [
+                    "Creează cont"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"113:3662","name":"Paragraph","style":{"flexDirection":"column","height":29,"alignItems":"flex-start","paddingTop":8,"flexShrink":0,"width":351},
+              "children": [
+                {"kind":"text","id":"113:3663","style":{"fontFamily":"JakartaRegular","lineHeight":20.625,"flexShrink":0,"fontSize":15,"color":"#6b7a71"},
+                  "children": [
+                    "Acces la săli, programul claselor și jurnal personal."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"113:3664","name":"Container","style":{"flexDirection":"column","gap":16,"height":372,"alignItems":"flex-start","paddingTop":28,"flexShrink":0,"width":351},
+          "children": [
+            {"kind":"view","id":"113:3665","name":"Label","style":{"flexDirection":"column","gap":6,"alignItems":"flex-start","flexShrink":0,"width":"100%"},
+              "children": [
+                {"kind":"view","id":"113:3666","name":"Text","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                  "children": [
+                    {"kind":"text","id":"113:3667","style":{"fontFamily":"JakartaSemiBold","lineHeight":19.5,"flexShrink":0,"fontSize":13,"color":"#6b7a71"},
+                      "children": [
+                        "Nume complet"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"113:3668","name":"Text Input","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":48,"alignItems":"flex-start","justifyContent":"center","overflow":"hidden","paddingHorizontal":16,"borderRadius":16,"flexShrink":0,"width":351},
+                  "children": [
+                    {"kind":"text","id":"113:3669","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":15,"color":"#6b7a71","width":"100%"},
+                      "children": [
+                        "ex. Bogdan Cozmolici"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"113:3670","name":"Label","style":{"flexDirection":"column","gap":6,"alignItems":"flex-start","flexShrink":0,"width":"100%"},
+              "children": [
+                {"kind":"view","id":"113:3671","name":"Text","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                  "children": [
+                    {"kind":"text","id":"113:3672","style":{"fontFamily":"JakartaSemiBold","lineHeight":19.5,"flexShrink":0,"fontSize":13,"color":"#6b7a71"},
+                      "children": [
+                        "Email"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"113:3673","name":"Text Input","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":48,"alignItems":"flex-start","justifyContent":"center","overflow":"hidden","paddingHorizontal":16,"borderRadius":16,"flexShrink":0,"width":351},
+                  "children": [
+                    {"kind":"text","id":"113:3674","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":15,"color":"#6b7a71","width":"100%"},
+                      "children": [
+                        "adresa@email.ro"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"113:3675","name":"Container","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+              "children": [
+                {"kind":"view","id":"113:3676","name":"Label","style":{"flexDirection":"column","gap":6,"alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                  "children": [
+                    {"kind":"view","id":"113:3677","name":"Text","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"text","id":"113:3678","style":{"fontFamily":"JakartaSemiBold","lineHeight":19.5,"flexShrink":0,"fontSize":13,"color":"#6b7a71"},
+                          "children": [
+                            "Parolă"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"113:3679","name":"Text Input","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":48,"alignItems":"flex-start","justifyContent":"center","overflow":"hidden","paddingHorizontal":16,"borderRadius":16,"flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"text","id":"113:3680","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":15,"color":"#6b7a71","width":"100%"},
+                          "children": [
+                            "Minimum 8 caractere"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"113:3681","name":"Button - Afișează parola","style":{"position":"absolute","left":299,"width":48,"height":48,"top":25.5},
+                  "children": [
+                    {"kind":"view","id":"113:3682","name":"Icon","style":{"position":"absolute","left":14,"width":20,"height":20,"top":14},
+                      "children": [
+                        {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"5a3a1369-eeec-434a-8b27-b707aedc5efb.svg"}
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"113:3685","name":"Label","style":{"flexDirection":"column","gap":6,"alignItems":"flex-start","flexShrink":0,"width":"100%"},
+              "children": [
+                {"kind":"view","id":"113:3686","name":"Text","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                  "children": [
+                    {"kind":"text","id":"113:3687","style":{"fontFamily":"JakartaSemiBold","lineHeight":19.5,"flexShrink":0,"fontSize":13,"color":"#6b7a71"},
+                      "children": [
+                        "Confirmă parola"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"113:3688","name":"Text Input","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":48,"alignItems":"flex-start","justifyContent":"center","overflow":"hidden","paddingHorizontal":16,"borderRadius":16,"flexShrink":0,"width":351},
+                  "children": [
+                    {"kind":"text","id":"113:3689","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":15,"color":"#6b7a71","width":"100%"},
+                      "children": [
+                        "Reintrodu parola"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"113:3690","name":"Paragraph","style":{"flexDirection":"column","height":40,"alignItems":"flex-start","paddingTop":20,"flexShrink":0,"width":351},
+          "children": [
+            {"kind":"text","id":"113:3691","style":{"fontFamily":"JakartaRegular","flexShrink":0,"color":"#6b7a71"},
+              "children": [
+                {"kind":"text","style":{"lineHeight":19.5,"fontSize":12,"fontFamily":"JakartaRegular"},
+                  "children": [
+                    "Continuând, accepți "
+                  ]
+                },
+                {"kind":"text","style":{"fontFamily":"JakartaSemiBold","lineHeight":19.5,"color":"#0f1f17","fontSize":12,"textDecorationLine":"underline"},
+                  "children": [
+                    "Termenii"
+                  ]
+                },
+                {"kind":"text","style":{"lineHeight":19.5,"fontSize":12,"fontFamily":"JakartaRegular"},
+                  "children": [
+                    " și "
+                  ]
+                },
+                {"kind":"text","style":{"fontFamily":"JakartaSemiBold","lineHeight":19.5,"color":"#0f1f17","fontSize":12,"textDecorationLine":"underline"},
+                  "children": [
+                    "Politica de confidențialitate"
+                  ]
+                },
+                {"kind":"text","style":{"lineHeight":19.5,"fontSize":12,"fontFamily":"JakartaRegular"},
+                  "children": [
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"113:3692","name":"Container:margin","style":{"flexDirection":"column","alignItems":"flex-start","paddingTop":24,"flexShrink":0,"width":"100%"},
+          "children": [
+            {"kind":"view","id":"115:1842","name":"Lovable / Button / Primary","style":{"flexDirection":"row","backgroundColor":"#166534","boxShadow":"0px 6px 7px rgba(20,83,45,0.7)","height":48,"alignItems":"center","justifyContent":"center","paddingHorizontal":20,"borderRadius":999,"flexShrink":0,"width":351},
+              "children": [
+                {"kind":"text","id":"115:1843","style":{"fontFamily":"JakartaSemiBold","lineHeight":22.5,"flexShrink":0,"fontSize":15,"color":"white","textAlign":"center"},
+                  "children": [
+                    "Creează contul"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"113:3695","name":"Paragraph:align","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"alignItems":"flex-start","justifyContent":"flex-end","minHeight":1,"width":351},
+          "children": [
+            {"kind":"view","id":"113:3696","name":"Paragraph","style":{"flexDirection":"column","alignItems":"center","paddingTop":32,"flexShrink":0,"width":"100%"},
+              "children": [
+                {"kind":"text","id":"113:3697","style":{"fontFamily":"JakartaRegular","flexShrink":0,"color":"#6b7a71","textAlign":"center"},
+                  "children": [
+                    {"kind":"text","style":{"lineHeight":21,"fontSize":14,"fontFamily":"JakartaRegular"},
+                      "children": [
+                        "Ai deja cont? "
+                      ]
+                    },
+                    {"kind":"text","style":{"fontFamily":"JakartaBold","lineHeight":21,"color":"#166534","fontSize":14},
+                      "children": [
+                        "Autentifică-te"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,707 @@
+{"kind":"view","id":"113:2298","name":"06 / Fitline Arena Titan","style":{"flexDirection":"column","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","alignItems":"flex-start","overflow":"hidden","borderRadius":36,"width":"100%","height":"100%"},
+  "children": [
+    {"kind":"view","id":"168:7981","name":"iOS / Status bar","style":{"backgroundColor":"#f9faf8","height":58,"overflow":"hidden","flexShrink":0,"width":393},
+      "children": [
+        {"kind":"text","id":"168:7982","style":{"position":"absolute","fontFamily":"JakartaSemiBold","left":52,"fontSize":16,"color":"#0f1f17","top":18,"width":40},
+          "children": [
+            "9:41"
+          ]
+        },
+        {"kind":"view","id":"168:7983","name":"Dynamic Island","style":{"position":"absolute","backgroundColor":"#000","height":34,"left":134.5,"borderRadius":999,"top":11,"width":124}},
+        {"kind":"view","id":"168:7984","name":"Sistem","style":{"position":"absolute","height":18,"left":293,"top":20,"width":72},
+          "children": [
+            {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"f406c313-efbb-4d5e-9413-2381e1989e5d.svg"}
+          ]
+        }
+      ]
+    },
+    {"kind":"view","id":"168:7990","name":"Antet detalii sală","style":{"flexDirection":"row","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","gap":12,"height":64,"alignItems":"center","paddingHorizontal":20,"flexShrink":0,"width":393},
+      "children": [
+        {"kind":"view","id":"I168:7990;131:5738","name":"Lovable / Button / Back / 9","style":{"backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","borderRadius":999,"flexShrink":0,"width":44,"height":44},"action":true,
+          "children": [
+            {"kind":"view","id":"114:1649","name":"Lovable / Icon / 01","style":{"position":"absolute","left":11,"width":20,"height":20,"top":11},
+              "children": [
+                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"ef972f3a-8c04-4055-a82c-9bbdb53d2fab.svg"}
+              ]
+            }
+          ]
+        },
+        {"kind":"text","id":"I168:7990;131:5741","style":{"flexGrow":1,"flexShrink":0,"flexBasis":0,"fontFamily":"JakartaBold","minWidth":1,"fontSize":18,"color":"#0f1f17"},
+          "children": [
+            "Fitline Arena Titan"
+          ]
+        },
+        {"kind":"view","id":"I168:7990;131:5742","name":"Container","style":{"flexDirection":"row","gap":6,"height":26,"alignItems":"center","flexShrink":0,"width":73},
+          "children": [
+            {"kind":"view","id":"I168:7990;131:5743","name":"Text","style":{"flexDirection":"row","gap":3,"alignItems":"center","flexShrink":0},
+              "children": [
+                {"kind":"view","id":"I168:7990;131:5744","name":"Text","style":{"backgroundColor":"#166534","height":14,"borderRadius":999,"flexShrink":0,"width":5}},
+                {"kind":"view","id":"I168:7990;131:5745","name":"Text","style":{"backgroundColor":"#166534","height":22,"borderRadius":999,"flexShrink":0,"width":5}},
+                {"kind":"view","id":"I168:7990;131:5746","name":"Text","style":{"backgroundColor":"#166534","height":14,"borderRadius":999,"flexShrink":0,"width":5}}
+              ]
+            },
+            {"kind":"view","id":"I168:7990;131:5747","name":"Text","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0},
+              "children": [
+                {"kind":"text","id":"I168:7990;131:5748","style":{"fontFamily":"JakartaExtraBold","lineHeight":25.5,"textTransform":"lowercase","flexShrink":0,"fontSize":17,"color":"#000","letterSpacing":-0.425},
+                  "children": [
+                    "fitline"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {"kind":"view","id":"168:7831","name":"Detalii sală / conținut","style":{"flexDirection":"column","backgroundColor":"#f9faf8","gap":24,"alignItems":"flex-start","overflow":"hidden","paddingBottom":40,"paddingTop":16,"paddingHorizontal":20,"flexShrink":0,"width":393},
+      "children": [
+        {"kind":"view","id":"168:7832","name":"Fotografie originală / antrenament kettlebell","style":{"height":224,"overflow":"hidden","borderRadius":24,"flexShrink":0,"width":351},
+          "children": [
+            {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"borderRadius":24,"width":"100%","height":"100%"},"asset":"c99ca51c-298a-40a2-80ae-18dc79b5513b.jpg","fit":"cover","passive":true},
+            {"kind":"view","id":"168:7833","name":"Program de acces","style":{"flexDirection":"column","position":"absolute","gap":6,"alignItems":"flex-start","left":16,"overflow":"hidden","top":140},
+              "children": [
+                {"kind":"view","id":"168:7834","name":"Frame","style":{"flexDirection":"row","backgroundColor":"white","gap":10,"height":32,"alignItems":"center","overflow":"hidden","paddingHorizontal":12,"borderRadius":999,"flexShrink":0},
+                  "children": [
+                    {"kind":"view","id":"168:7835","name":"Ellipse","style":{"flexShrink":0,"width":6,"height":6},
+                      "children": [
+                        {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"fa6c6e2f-89f9-4407-9635-ee89131b9834.svg"}
+                      ]
+                    },
+                    {"kind":"text","id":"168:7836","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":13,"color":"#0f1f17"},
+                      "children": [
+                        "L–V 06:00–23:00"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"168:7837","name":"Frame","style":{"flexDirection":"row","backgroundColor":"white","gap":10,"height":32,"alignItems":"center","overflow":"hidden","paddingHorizontal":12,"borderRadius":999,"flexShrink":0},
+                  "children": [
+                    {"kind":"view","id":"168:7838","name":"Ellipse","style":{"flexShrink":0,"width":6,"height":6},
+                      "children": [
+                        {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"246d6360-f912-42f8-a3cc-ae084b79219c.svg"}
+                      ]
+                    },
+                    {"kind":"text","id":"168:7839","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":13,"color":"#0f1f17"},
+                      "children": [
+                        "S–D 08:00–20:00"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"168:7840","name":"Frame","style":{"flexDirection":"row","gap":44,"alignItems":"center","overflow":"hidden","flexShrink":0,"width":351},
+          "children": [
+            {"kind":"view","id":"168:7841","name":"Frame","style":{"flexDirection":"column","gap":4,"alignItems":"flex-start","overflow":"hidden","flexShrink":0,"width":263},
+              "children": [
+                {"kind":"text","id":"168:7842","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":18,"color":"#0f1f17","width":263},
+                  "children": [
+                    "Fitline Arena Titan"
+                  ]
+                },
+                {"kind":"text","id":"168:7843","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":13,"color":"#6b7a71","width":263},
+                  "children": [
+                    "Bd. 1 Decembrie 1918 nr. 35"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"168:7844","name":"Deschide locația","style":{"flexDirection":"row","backgroundColor":"#e3eee6","alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":999,"flexShrink":0,"width":44,"height":44},"action":true,
+              "children": [
+                {"kind":"view","id":"168:7801","name":"Lovable / Gym / Icon external","style":{"flexShrink":0,"width":20,"height":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"3d789d0a-3a02-44ad-a1e2-e861b91dfade.svg"}
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"168:7847","name":"Frame","style":{"flexDirection":"column","gap":8,"alignItems":"flex-start","overflow":"hidden","flexShrink":0},
+          "children": [
+            {"kind":"view","id":"168:7848","name":"Frame","style":{"flexDirection":"row","gap":8,"alignItems":"center","overflow":"hidden","flexShrink":0},
+              "children": [
+                {"kind":"view","id":"168:7849","name":"Frame","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":40,"alignItems":"center","overflow":"hidden","paddingHorizontal":16,"borderRadius":999,"flexShrink":0},
+                  "children": [
+                    {"kind":"text","id":"168:7850","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":13,"color":"#0f1f17"},
+                      "children": [
+                        "Zonă forță"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"168:7851","name":"Frame","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":40,"alignItems":"center","overflow":"hidden","paddingHorizontal":16,"borderRadius":999,"flexShrink":0},
+                  "children": [
+                    {"kind":"text","id":"168:7852","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":13,"color":"#0f1f17"},
+                      "children": [
+                        "Studio Reformer"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"168:7853","name":"Frame","style":{"flexDirection":"row","gap":8,"alignItems":"center","overflow":"hidden","flexShrink":0},
+              "children": [
+                {"kind":"view","id":"168:7854","name":"Frame","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":40,"alignItems":"center","overflow":"hidden","paddingHorizontal":16,"borderRadius":999,"flexShrink":0},
+                  "children": [
+                    {"kind":"text","id":"168:7855","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":13,"color":"#0f1f17"},
+                      "children": [
+                        "Cardio & HIIT"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"168:7856","name":"Frame","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":40,"alignItems":"center","overflow":"hidden","paddingHorizontal":16,"borderRadius":999,"flexShrink":0},
+                  "children": [
+                    {"kind":"text","id":"168:7857","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":13,"color":"#0f1f17"},
+                      "children": [
+                        "Saună finlandeză"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"168:7858","name":"Frame","style":{"flexDirection":"row","alignItems":"center","overflow":"hidden","flexShrink":0},
+              "children": [
+                {"kind":"view","id":"168:7859","name":"Frame","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":40,"alignItems":"center","overflow":"hidden","paddingHorizontal":16,"borderRadius":999,"flexShrink":0},
+                  "children": [
+                    {"kind":"text","id":"168:7860","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":13,"color":"#0f1f17"},
+                      "children": [
+                        "Parcare privată"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"text","id":"168:7861","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":15,"color":"#0f1f17","width":351},
+          "children": [
+            "1.800 mp pe două niveluri: zonă de forță cu rack-uri olimpice, studio cu 12 aparate Reformer și o arenă dedicată antrenamentelor HIIT."
+          ]
+        },
+        {"kind":"view","id":"168:7862","name":"Program săptămânal complet","style":{"flexDirection":"column","gap":18,"alignItems":"flex-start","overflow":"hidden","flexShrink":0,"width":351},
+          "children": [
+            {"kind":"view","id":"168:7863","name":"Frame","style":{"flexDirection":"row","gap":8,"alignItems":"center","overflow":"hidden","flexShrink":0,"width":351},
+              "children": [
+                {"kind":"text","id":"168:7864","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":18,"color":"#0f1f17","width":194},
+                  "children": [
+                    "Program săptămânal"
+                  ]
+                },
+                {"kind":"view","id":"168:7865","name":"Frame","style":{"flexDirection":"row","backgroundColor":"#d8f3e9","gap":6,"height":26,"alignItems":"center","overflow":"hidden","paddingHorizontal":10,"borderRadius":999,"flexShrink":0},
+                  "children": [
+                    {"kind":"view","id":"168:7866","name":"Ellipse","style":{"flexShrink":0,"width":5,"height":5},
+                      "children": [
+                        {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"22feab49-bd9b-4067-ba27-91252cd66b0d.svg"}
+                      ]
+                    },
+                    {"kind":"text","id":"168:7867","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":11,"color":"#14532d"},
+                      "children": [
+                        "48 clase / săptămână"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"168:7868","name":"Frame","style":{"flexDirection":"row","gap":7,"alignItems":"center","overflow":"hidden","flexShrink":0,"width":351},
+              "children": [
+                {"kind":"view","id":"168:7814","name":"Lovable / Gym / Week day selected","style":{"flexDirection":"column","backgroundColor":"#166534","height":56,"alignItems":"center","justifyContent":"center","paddingVertical":7,"borderRadius":16,"flexShrink":0,"color":"white","width":44},
+                  "children": [
+                    {"kind":"text","id":"168:7815","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":11},
+                      "children": [
+                        "Lun"
+                      ]
+                    },
+                    {"kind":"text","id":"168:7816","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":16},
+                      "children": [
+                        "24"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"168:7811","name":"Lovable / Gym / Week day","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":56,"alignItems":"center","justifyContent":"center","paddingVertical":7,"borderRadius":16,"flexShrink":0,"width":44},
+                  "children": [
+                    {"kind":"text","id":"168:7812","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":11,"color":"#6b7a71"},
+                      "children": [
+                        "Mar"
+                      ]
+                    },
+                    {"kind":"text","id":"168:7813","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":16,"color":"#0f1f17"},
+                      "children": [
+                        "25"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"168:7811","name":"Lovable / Gym / Week day","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":56,"alignItems":"center","justifyContent":"center","paddingVertical":7,"borderRadius":16,"flexShrink":0,"width":44},
+                  "children": [
+                    {"kind":"text","id":"168:7812","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":11,"color":"#6b7a71"},
+                      "children": [
+                        "Mie"
+                      ]
+                    },
+                    {"kind":"text","id":"168:7813","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":16,"color":"#0f1f17"},
+                      "children": [
+                        "26"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"168:7811","name":"Lovable / Gym / Week day","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":56,"alignItems":"center","justifyContent":"center","paddingVertical":7,"borderRadius":16,"flexShrink":0,"width":44},
+                  "children": [
+                    {"kind":"text","id":"168:7812","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":11,"color":"#6b7a71"},
+                      "children": [
+                        "Joi"
+                      ]
+                    },
+                    {"kind":"text","id":"168:7813","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":16,"color":"#0f1f17"},
+                      "children": [
+                        "27"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"168:7811","name":"Lovable / Gym / Week day","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":56,"alignItems":"center","justifyContent":"center","paddingVertical":7,"borderRadius":16,"flexShrink":0,"width":44},
+                  "children": [
+                    {"kind":"text","id":"168:7812","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":11,"color":"#6b7a71"},
+                      "children": [
+                        "Vin"
+                      ]
+                    },
+                    {"kind":"text","id":"168:7813","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":16,"color":"#0f1f17"},
+                      "children": [
+                        "28"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"168:7811","name":"Lovable / Gym / Week day","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":56,"alignItems":"center","justifyContent":"center","paddingVertical":7,"borderRadius":16,"flexShrink":0,"width":44},
+                  "children": [
+                    {"kind":"text","id":"168:7812","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":11,"color":"#6b7a71"},
+                      "children": [
+                        "Sâm"
+                      ]
+                    },
+                    {"kind":"text","id":"168:7813","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":16,"color":"#0f1f17"},
+                      "children": [
+                        "29"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"168:7811","name":"Lovable / Gym / Week day","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":56,"alignItems":"center","justifyContent":"center","paddingVertical":7,"borderRadius":16,"flexShrink":0,"width":44},
+                  "children": [
+                    {"kind":"text","id":"168:7812","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":11,"color":"#6b7a71"},
+                      "children": [
+                        "Dum"
+                      ]
+                    },
+                    {"kind":"text","id":"168:7813","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":16,"color":"#0f1f17"},
+                      "children": [
+                        "30"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"168:7890","name":"Frame","style":{"flexDirection":"column","gap":10,"alignItems":"flex-start","overflow":"hidden","flexShrink":0},
+              "children": [
+                {"kind":"text","id":"168:7891","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":12,"color":"#6b7a71","letterSpacing":1.2,"width":351},
+                  "children": [
+                    "DIMINEAȚĂ"
+                  ]
+                },
+                {"kind":"view","id":"168:7802","name":"Lovable / Gym / Scheduled class","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":12,"height":70,"alignItems":"center","paddingHorizontal":16,"borderRadius":24,"flexShrink":0,"width":351},
+                  "children": [
+                    {"kind":"view","id":"168:7803","name":"Frame","style":{"flexDirection":"column","gap":2,"alignItems":"flex-start","overflow":"hidden","flexShrink":0,"width":54},
+                      "children": [
+                        {"kind":"text","id":"168:7804","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":16,"color":"#14532d","width":54},
+                          "children": [
+                            "07:30"
+                          ]
+                        },
+                        {"kind":"text","id":"168:7805","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":11,"color":"#6b7a71","width":54},
+                          "children": [
+                            "50 min"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"168:7806","name":"Frame","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":2,"alignItems":"flex-start","minWidth":1,"overflow":"hidden"},
+                      "children": [
+                        {"kind":"text","id":"168:7807","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":15,"color":"#0f1f17","width":"100%"},
+                          "children": [
+                            "Morning Power Yoga"
+                          ]
+                        },
+                        {"kind":"text","id":"168:7808","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":12,"color":"#6b7a71","width":"100%"},
+                          "children": [
+                            "Studio 2 · Ana Pop"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"168:7809","name":"Frame","style":{"flexDirection":"row","backgroundColor":"#e3eee6","alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":999,"flexShrink":0,"width":44,"height":44},
+                      "children": [
+                        {"kind":"text","id":"168:7810","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":14,"color":"#14532d"},
+                          "children": [
+                            "AP"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"168:7802","name":"Lovable / Gym / Scheduled class","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":12,"height":70,"alignItems":"center","paddingHorizontal":16,"borderRadius":24,"flexShrink":0,"width":351},
+                  "children": [
+                    {"kind":"view","id":"168:7803","name":"Frame","style":{"flexDirection":"column","gap":2,"alignItems":"flex-start","overflow":"hidden","flexShrink":0,"width":54},
+                      "children": [
+                        {"kind":"text","id":"168:7804","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":16,"color":"#14532d","width":54},
+                          "children": [
+                            "09:00"
+                          ]
+                        },
+                        {"kind":"text","id":"168:7805","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":11,"color":"#6b7a71","width":54},
+                          "children": [
+                            "50 min"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"168:7806","name":"Frame","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":2,"alignItems":"flex-start","minWidth":1,"overflow":"hidden"},
+                      "children": [
+                        {"kind":"text","id":"168:7807","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":15,"color":"#0f1f17","width":"100%"},
+                          "children": [
+                            "Pilates Reformer"
+                          ]
+                        },
+                        {"kind":"text","id":"168:7808","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":12,"color":"#6b7a71","width":"100%"},
+                          "children": [
+                            "Studio 1 · Elena Moraru"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"168:7809","name":"Frame","style":{"flexDirection":"row","backgroundColor":"#e3eee6","alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":999,"flexShrink":0,"width":44,"height":44},
+                      "children": [
+                        {"kind":"text","id":"168:7810","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":14,"color":"#14532d"},
+                          "children": [
+                            "EM"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"168:7910","name":"Frame","style":{"flexDirection":"column","gap":10,"alignItems":"flex-start","overflow":"hidden","flexShrink":0},
+              "children": [
+                {"kind":"text","id":"168:7911","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":12,"color":"#6b7a71","letterSpacing":1.2,"width":351},
+                  "children": [
+                    "PRÂNZ"
+                  ]
+                },
+                {"kind":"view","id":"168:7802","name":"Lovable / Gym / Scheduled class","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":12,"height":70,"alignItems":"center","paddingHorizontal":16,"borderRadius":24,"flexShrink":0,"width":351},
+                  "children": [
+                    {"kind":"view","id":"168:7803","name":"Frame","style":{"flexDirection":"column","gap":2,"alignItems":"flex-start","overflow":"hidden","flexShrink":0,"width":54},
+                      "children": [
+                        {"kind":"text","id":"168:7804","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":16,"color":"#14532d","width":54},
+                          "children": [
+                            "12:30"
+                          ]
+                        },
+                        {"kind":"text","id":"168:7805","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":11,"color":"#6b7a71","width":54},
+                          "children": [
+                            "45 min"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"168:7806","name":"Frame","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":2,"alignItems":"flex-start","minWidth":1,"overflow":"hidden"},
+                      "children": [
+                        {"kind":"text","id":"168:7807","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":15,"color":"#0f1f17","width":"100%"},
+                          "children": [
+                            "Functional Strength"
+                          ]
+                        },
+                        {"kind":"text","id":"168:7808","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":12,"color":"#6b7a71","width":"100%"},
+                          "children": [
+                            "Zona Funcțională · Radu Stoica"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"168:7809","name":"Frame","style":{"flexDirection":"row","backgroundColor":"#e3eee6","alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":999,"flexShrink":0,"width":44,"height":44},
+                      "children": [
+                        {"kind":"text","id":"168:7810","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":14,"color":"#14532d"},
+                          "children": [
+                            "RS"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"168:7921","name":"Frame","style":{"flexDirection":"column","gap":10,"alignItems":"flex-start","overflow":"hidden","flexShrink":0},
+              "children": [
+                {"kind":"text","id":"168:7922","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":12,"color":"#6b7a71","letterSpacing":1.2,"width":351},
+                  "children": [
+                    "SEARĂ"
+                  ]
+                },
+                {"kind":"view","id":"168:7802","name":"Lovable / Gym / Scheduled class","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":12,"height":70,"alignItems":"center","paddingHorizontal":16,"borderRadius":24,"flexShrink":0,"width":351},
+                  "children": [
+                    {"kind":"view","id":"168:7803","name":"Frame","style":{"flexDirection":"column","gap":2,"alignItems":"flex-start","overflow":"hidden","flexShrink":0,"width":54},
+                      "children": [
+                        {"kind":"text","id":"168:7804","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":16,"color":"#14532d","width":54},
+                          "children": [
+                            "18:30"
+                          ]
+                        },
+                        {"kind":"text","id":"168:7805","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":11,"color":"#6b7a71","width":54},
+                          "children": [
+                            "50 min"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"168:7806","name":"Frame","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":2,"alignItems":"flex-start","minWidth":1,"overflow":"hidden"},
+                      "children": [
+                        {"kind":"text","id":"168:7807","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":15,"color":"#0f1f17","width":"100%"},
+                          "children": [
+                            "HIIT & Conditioning"
+                          ]
+                        },
+                        {"kind":"text","id":"168:7808","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":12,"color":"#6b7a71","width":"100%"},
+                          "children": [
+                            "Arena Box · Mihai Stan"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"168:7809","name":"Frame","style":{"flexDirection":"row","backgroundColor":"#e3eee6","alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":999,"flexShrink":0,"width":44,"height":44},
+                      "children": [
+                        {"kind":"text","id":"168:7810","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":14,"color":"#14532d"},
+                          "children": [
+                            "MS"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"168:7802","name":"Lovable / Gym / Scheduled class","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":12,"height":70,"alignItems":"center","paddingHorizontal":16,"borderRadius":24,"flexShrink":0,"width":351},
+                  "children": [
+                    {"kind":"view","id":"168:7803","name":"Frame","style":{"flexDirection":"column","gap":2,"alignItems":"flex-start","overflow":"hidden","flexShrink":0,"width":54},
+                      "children": [
+                        {"kind":"text","id":"168:7804","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":16,"color":"#14532d","width":54},
+                          "children": [
+                            "19:30"
+                          ]
+                        },
+                        {"kind":"text","id":"168:7805","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":11,"color":"#6b7a71","width":54},
+                          "children": [
+                            "50 min"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"168:7806","name":"Frame","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":2,"alignItems":"flex-start","minWidth":1,"overflow":"hidden"},
+                      "children": [
+                        {"kind":"text","id":"168:7807","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":15,"color":"#0f1f17","width":"100%"},
+                          "children": [
+                            "Posture & Core Reformer"
+                          ]
+                        },
+                        {"kind":"text","id":"168:7808","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":12,"color":"#6b7a71","width":"100%"},
+                          "children": [
+                            "Studio 1 · Elena Moraru"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"168:7809","name":"Frame","style":{"flexDirection":"row","backgroundColor":"#e3eee6","alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":999,"flexShrink":0,"width":44,"height":44},
+                      "children": [
+                        {"kind":"text","id":"168:7810","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":14,"color":"#14532d"},
+                          "children": [
+                            "EM"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"168:7941","name":"Vezi grila săptămânală completă a sălii","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#bcd5c6","height":44,"alignItems":"center","justifyContent":"center","paddingHorizontal":20,"borderRadius":999,"flexShrink":0,"width":351},"action":true,
+              "children": [
+                {"kind":"text","id":"I168:7941;131:5750","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":15,"color":"#14532d","textAlign":"left"},
+                  "children": [
+                    "Vezi grila săptămânală completă a sălii"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"168:7943","name":"Abonamente disponibile","style":{"flexDirection":"column","gap":12,"alignItems":"flex-start","overflow":"hidden","flexShrink":0,"width":351},
+          "children": [
+            {"kind":"text","id":"168:7944","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":18,"color":"#0f1f17","width":351},
+              "children": [
+                "Abonamente disponibile"
+              ]
+            },
+            {"kind":"view","id":"168:7819","name":"Lovable / Gym / Membership offer","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":18,"alignItems":"flex-start","padding":16,"borderRadius":24,"flexShrink":0,"width":351},"action":true,
+              "children": [
+                {"kind":"view","id":"168:7820","name":"Frame","style":{"flexDirection":"row","gap":10,"alignItems":"center","overflow":"hidden","flexShrink":0,"width":319},
+                  "children": [
+                    {"kind":"text","id":"168:7821","style":{"flexGrow":1,"flexShrink":0,"flexBasis":0,"fontFamily":"JakartaBold","minWidth":1,"fontSize":17,"color":"#0f1f17"},
+                      "children": [
+                        "Part Time"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"168:7824","name":"Frame","style":{"flexDirection":"row","gap":3,"alignItems":"center","overflow":"hidden","flexShrink":0},
+                  "children": [
+                    {"kind":"text","id":"168:7825","style":{"fontFamily":"JakartaExtraBold","flexShrink":0,"fontSize":28,"color":"#14532d"},
+                      "children": [
+                        "180"
+                      ]
+                    },
+                    {"kind":"text","id":"168:7826","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":13,"color":"#0f1f17"},
+                      "children": [
+                        "lei / lună"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"168:7827","name":"Frame","style":{"flexDirection":"row","gap":8,"alignItems":"center","overflow":"hidden","flexShrink":0,"width":319},
+                  "children": [
+                    {"kind":"text","id":"168:7828","style":{"flexGrow":1,"flexShrink":0,"flexBasis":0,"fontFamily":"JakartaRegular","minWidth":1,"fontSize":12,"color":"#6b7a71"},
+                      "children": [
+                        "Ore acces: 06:00–16:00"
+                      ]
+                    },
+                    {"kind":"view","id":"168:7817","name":"Lovable / Gym / Choose membership","style":{"flexDirection":"row","backgroundColor":"#166534","height":40,"alignItems":"center","justifyContent":"center","paddingHorizontal":14,"borderRadius":999,"flexShrink":0,"width":156},
+                      "children": [
+                        {"kind":"text","id":"168:7818","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":14,"color":"white"},
+                          "children": [
+                            "Alege abonament"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"168:7819","name":"Lovable / Gym / Membership offer","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":18,"alignItems":"flex-start","padding":16,"borderRadius":24,"flexShrink":0,"width":351},"action":true,
+              "children": [
+                {"kind":"view","id":"168:7820","name":"Frame","style":{"flexDirection":"row","gap":10,"alignItems":"center","overflow":"hidden","flexShrink":0,"width":319},
+                  "children": [
+                    {"kind":"text","id":"168:7821","style":{"flexGrow":1,"flexShrink":0,"flexBasis":0,"fontFamily":"JakartaBold","minWidth":1,"fontSize":17,"color":"#0f1f17"},
+                      "children": [
+                        "Full Access"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"168:7824","name":"Frame","style":{"flexDirection":"row","gap":3,"alignItems":"center","overflow":"hidden","flexShrink":0},
+                  "children": [
+                    {"kind":"text","id":"168:7825","style":{"fontFamily":"JakartaExtraBold","flexShrink":0,"fontSize":28,"color":"#14532d"},
+                      "children": [
+                        "240"
+                      ]
+                    },
+                    {"kind":"text","id":"168:7826","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":13,"color":"#0f1f17"},
+                      "children": [
+                        "lei / lună"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"168:7827","name":"Frame","style":{"flexDirection":"row","gap":8,"alignItems":"center","overflow":"hidden","flexShrink":0,"width":319},
+                  "children": [
+                    {"kind":"text","id":"168:7828","style":{"flexGrow":1,"flexShrink":0,"flexBasis":0,"fontFamily":"JakartaRegular","minWidth":1,"fontSize":12,"color":"#6b7a71"},
+                      "children": [
+                        "Ore acces: 06:00–23:00"
+                      ]
+                    },
+                    {"kind":"view","id":"168:7817","name":"Lovable / Gym / Choose membership","style":{"flexDirection":"row","backgroundColor":"#166534","height":40,"alignItems":"center","justifyContent":"center","paddingHorizontal":14,"borderRadius":999,"flexShrink":0,"width":156},
+                      "children": [
+                        {"kind":"text","id":"168:7818","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":14,"color":"white"},
+                          "children": [
+                            "Alege abonament"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"168:7969","name":"Locație & acces","style":{"flexDirection":"column","gap":12,"alignItems":"flex-start","overflow":"hidden","flexShrink":0,"width":351},
+          "children": [
+            {"kind":"text","id":"168:7970","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":18,"color":"#0f1f17","width":351},
+              "children": [
+                "Locație & acces"
+              ]
+            },
+            {"kind":"view","id":"168:7971","name":"Hartă / Locație și acces","style":{"backgroundColor":"#e3eee6","height":160,"overflow":"hidden","borderRadius":24,"flexShrink":0,"width":351},"action":true,
+              "children": [
+                {"kind":"view","id":"168:7972","name":"Străzi și caroiaj editabil","style":{"position":"absolute","height":160,"left":0,"top":0,"width":351},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"40212957-13a4-4c30-8ae1-e58a6cdbd864.svg"}
+                  ]
+                },
+                {"kind":"view","id":"168:7975","name":"Pin exterior","style":{"position":"absolute","left":154,"width":40,"height":40,"top":42},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"df2aa189-1f5f-4ced-94bf-740aad6f0fb7.svg"}
+                  ]
+                },
+                {"kind":"view","id":"168:7976","name":"Pin locație","style":{"position":"absolute","left":158,"width":32,"height":32,"top":46},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"70a6578a-6aa6-4702-85a0-30dac4ecffb4.svg"}
+                  ]
+                },
+                {"kind":"view","id":"168:7977","name":"Centru pin","style":{"position":"absolute","left":170,"width":8,"height":8,"top":58},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"f6f65139-f66a-4c13-87ce-929ee37b30f5.svg"}
+                  ]
+                },
+                {"kind":"view","id":"168:7978","name":"Adresă și deschidere hartă","style":{"flexDirection":"row","position":"absolute","backgroundColor":"white","fontFamily":"JakartaSemiBold","gap":10,"height":42,"alignItems":"center","left":14,"overflow":"hidden","paddingHorizontal":14,"borderRadius":16,"fontSize":13,"textAlign":"left","top":106,"width":323},
+                  "children": [
+                    {"kind":"text","id":"168:7979","style":{"flexGrow":1,"flexShrink":0,"flexBasis":0,"minWidth":1,"color":"#0f1f17"},
+                      "children": [
+                        "Bd. 1 Decembrie 1918 nr. 35"
+                      ]
+                    },
+                    {"kind":"text","id":"168:7980","style":{"flexShrink":0,"color":"#14532d"},
+                      "children": [
+                        "Deschide"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

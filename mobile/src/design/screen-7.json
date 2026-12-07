@@ -1,0 +1,121 @@
+{"kind":"view","id":"113:2414","name":"07 / Scanează QR Turnichet","style":{"flexDirection":"column","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"rgba(229,231,235,0.8)","alignItems":"flex-start","overflow":"hidden","borderRadius":36,"boxShadow":"0px 20px 40px -15px rgba(20,83,45,0.08)","width":"100%","height":"100%"},
+  "children": [
+    {"kind":"view","id":"113:2415","name":"Container","style":{"flexDirection":"column","height":762,"alignItems":"flex-start","flexShrink":0,"width":"100%"},
+      "children": [
+        {"kind":"view","id":"113:2416","name":"Main Content","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"alignItems":"flex-start","minHeight":1,"width":"100%"},
+          "children": [
+            {"kind":"view","id":"113:2417","name":"Container","style":{"flexDirection":"column","gap":16,"alignItems":"flex-start","justifyContent":"center","paddingBottom":128,"paddingTop":20,"paddingHorizontal":20,"flexShrink":0,"width":"100%"},
+              "children": [
+                {"kind":"view","id":"113:2418","name":"Container","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","alignItems":"center","padding":20,"borderRadius":24,"flexShrink":0,"width":"100%"},
+                  "children": [
+                    {"kind":"text","id":"113:2419","style":{"fontFamily":"JakartaBold","lineHeight":27,"flexShrink":0,"fontSize":18,"color":"#0f1f17"},
+                      "children": [
+                        "Scanează"
+                      ]
+                    },
+                    {"kind":"view","id":"113:2420","name":"Container","style":{"flexDirection":"column","height":280,"alignItems":"flex-start","paddingBottom":20,"paddingTop":40,"paddingHorizontal":20,"flexShrink":0,"width":260},
+                      "children": [
+                        {"kind":"view","id":"113:2421","name":"Icon","style":{"flexShrink":0,"width":220,"height":220},
+                          "children": [
+                            {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"41f8a43a-df77-4001-9a0c-82f73bee0c15.svg"}
+                          ]
+                        },
+                        {"kind":"view","id":"113:2425","name":"Text","style":{"position":"absolute","borderColor":"#10b981","borderLeftWidth":3,"borderTopWidth":3,"left":0,"borderTopLeftRadius":14,"width":28,"height":28,"top":20}},
+                        {"kind":"view","id":"113:2426","name":"Text","style":{"position":"absolute","borderColor":"#10b981","borderRightWidth":3,"borderTopWidth":3,"left":232,"borderTopRightRadius":14,"width":28,"height":28,"top":20}},
+                        {"kind":"view","id":"113:2427","name":"Text","style":{"position":"absolute","borderColor":"#10b981","borderBottomWidth":3,"borderLeftWidth":3,"left":0,"borderBottomLeftRadius":14,"width":28,"height":28,"top":252}},
+                        {"kind":"view","id":"113:2428","name":"Text","style":{"position":"absolute","borderColor":"#10b981","borderBottomWidth":3,"borderRightWidth":3,"left":232,"borderBottomRightRadius":14,"width":28,"height":28,"top":252}}
+                      ]
+                    },
+                    {"kind":"view","id":"113:2429","name":"Paragraph:margin","style":{"flexDirection":"column","alignItems":"flex-start","paddingTop":16,"flexShrink":0},
+                      "children": [
+                        {"kind":"text","id":"113:2430","style":{"fontFamily":"JakartaSemiBold","lineHeight":19.5,"flexShrink":0,"fontSize":13,"color":"#6b7a71","letterSpacing":2.6},
+                          "children": [
+                            "FT 4821 · 0937"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"115:2000","name":"Navigation","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","boxShadow":"0px -6px 10px rgba(20,83,45,0.18)","height":75,"alignItems":"flex-start","paddingBottom":24,"paddingTop":6,"paddingHorizontal":8,"borderTopLeftRadius":18,"borderTopRightRadius":18,"flexShrink":0,"width":391},"action":true,
+          "children": [
+            {"kind":"view","id":"I115:2000;115:1955","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+              "children": [
+                {"kind":"view","id":"114:1717","name":"Lovable / Icon / 08","style":{"height":18,"flexShrink":0,"width":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"6aebaacb-6dc7-42a9-9448-3b097b2276a9.svg"}
+                  ]
+                },
+                {"kind":"text","id":"I115:2000;115:1957","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+                  "children": [
+                    "Acasă"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"I115:2000;115:1958","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+              "children": [
+                {"kind":"view","id":"114:1735","name":"Lovable / Icon / 09","style":{"height":18,"flexShrink":0,"width":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"5152fba9-9f99-4aa9-a133-1054c26dd58d.svg"}
+                  ]
+                },
+                {"kind":"text","id":"I115:2000;115:1960","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+                  "children": [
+                    "Clase"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"I115:2000;115:1961","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+              "children": [
+                {"kind":"view","id":"114:1765","name":"Lovable / Icon / 10","style":{"height":18,"flexShrink":0,"width":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"d97d8ca7-3321-471b-b504-5092294904b9.svg"}
+                  ]
+                },
+                {"kind":"text","id":"I115:2000;115:1963","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+                  "children": [
+                    "Jurnal"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"I115:2000;115:1964","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+              "children": [
+                {"kind":"view","id":"114:1783","name":"Lovable / Icon / 11","style":{"height":18,"flexShrink":0,"width":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"78283a40-0b38-4f0c-a079-89a0d03e24c5.svg"}
+                  ]
+                },
+                {"kind":"text","id":"I115:2000;115:1966","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+                  "children": [
+                    "Progres"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"I115:2000;115:1967","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+              "children": [
+                {"kind":"view","id":"114:1801","name":"Lovable / Icon / 12","style":{"height":18,"flexShrink":0,"width":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"2fae418b-7d38-4813-ae39-8e906db49354.svg"}
+                  ]
+                },
+                {"kind":"text","id":"I115:2000;115:1969","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+                  "children": [
+                    "Profil"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

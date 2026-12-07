@@ -16,11 +16,14 @@ class GymDetailResource extends JsonResource
             'description' => $this->description,
             'city' => $this->city,
             'address' => $this->address,
+            'area' => $this->area,
+            'facilities' => $this->facilities ?? [],
             'timezone' => $this->timezone,
             'contact_email' => $this->contact_email,
             'phone' => $this->phone,
             'photos' => GymPhotoResource::collection($this->whenLoaded('photos')),
             'opening_hours' => GymOpeningHourResource::collection($this->whenLoaded('openingHours')),
+            'weekly_schedule' => TrainingScheduleResource::collection($this->whenLoaded('trainingSchedules')),
         ];
     }
 }

@@ -26,6 +26,8 @@ class FrontendIntegrationTest extends TestCase
 
     #[TestWith(['http://localhost:5173'])]
     #[TestWith(['http://127.0.0.1:5173'])]
+    #[TestWith(['http://localhost:8081'])]
+    #[TestWith(['http://127.0.0.1:8081'])]
     public function test_separate_frontend_can_preflight_requests_with_authorization_header(string $origin): void
     {
         $this->withHeaders([

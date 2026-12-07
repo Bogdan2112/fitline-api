@@ -16,7 +16,7 @@ class TrainingSessionController extends Controller
     public function index(ListTrainingSessionsRequest $request, Gym $gym, TrainingSessionService $service): AnonymousResourceCollection
     {
         return TrainingSessionResource::collection(
-            $service->listForDate($gym, $request->selectedDate(), $request->pageSize(), $request->pageNumber()),
+            $service->listForDate($gym, $request->selectedDate(), $request->pageSize(), $request->pageNumber(), $request->selectedWeek()),
         );
     }
 

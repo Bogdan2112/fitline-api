@@ -1,0 +1,530 @@
+{"kind":"view","id":"113:2456","name":"08 / Jurnal antrenamente","style":{"flexDirection":"column","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"rgba(229,231,235,0.8)","alignItems":"flex-start","overflow":"hidden","borderRadius":36,"boxShadow":"0px 20px 40px -15px rgba(20,83,45,0.08)","width":"100%","height":"100%"},
+  "children": [
+    {"kind":"view","id":"113:2457","name":"Container","style":{"flexDirection":"column","height":1099,"alignItems":"flex-start","flexShrink":0,"width":"100%"},
+      "children": [
+        {"kind":"view","id":"113:2458","name":"Main Content","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"alignItems":"flex-start","minHeight":1,"width":"100%"},
+          "children": [
+            {"kind":"view","id":"113:2459","name":"Container","style":{"flexDirection":"column","backgroundColor":"#f9faf8","gap":24,"alignItems":"flex-start","minHeight":900,"paddingBottom":128,"paddingTop":12,"paddingHorizontal":16,"flexShrink":0},
+              "children": [
+                {"kind":"view","id":"113:2460","name":"Container","style":{"flexDirection":"row","alignItems":"center","justifyContent":"space-between","paddingTop":8,"flexShrink":0,"width":"100%"},
+                  "children": [
+                    {"kind":"view","id":"113:2461","name":"Heading 1","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0},
+                      "children": [
+                        {"kind":"text","id":"113:2462","style":{"fontFamily":"JakartaExtraBold","lineHeight":32.5,"flexShrink":0,"fontSize":26,"color":"#0f1f17","letterSpacing":-0.65},
+                          "children": [
+                            "Jurnal antrenamente"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"113:2463","name":"Button","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":6,"height":40,"alignItems":"center","paddingHorizontal":14,"borderRadius":999,"flexShrink":0},
+                      "children": [
+                        {"kind":"text","id":"113:2464","style":{"fontFamily":"JakartaBold","lineHeight":19.5,"flexShrink":0,"fontSize":13,"color":"#0f1f17","textAlign":"center"},
+                          "children": [
+                            "2026"
+                          ]
+                        },
+                        {"kind":"view","id":"113:2465","name":"Icon","style":{"flexShrink":0,"width":14,"height":14},
+                          "children": [
+                            {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"d47fa5ee-c715-444d-89f6-26863db4a552.svg"}
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"113:2467","name":"Button","style":{"flexDirection":"row","backgroundColor":"#166534","boxShadow":"0px 6px 7px rgba(20,83,45,0.7)","gap":8,"height":48,"alignItems":"center","justifyContent":"center","paddingHorizontal":20,"borderRadius":999,"flexShrink":0,"width":359},
+                  "children": [
+                    {"kind":"view","id":"113:2468","name":"Icon","style":{"flexShrink":0,"width":18,"height":18},
+                      "children": [
+                        {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"32c6b6cf-6b36-4bd8-bcf3-f8a7608218d6.svg"}
+                      ]
+                    },
+                    {"kind":"text","id":"113:2470","style":{"fontFamily":"JakartaSemiBold","lineHeight":22.5,"flexShrink":0,"fontSize":15,"color":"white","textAlign":"center"},
+                      "children": [
+                        "Începe antrenamentul"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"113:2471","name":"Section","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                  "children": [
+                    {"kind":"view","id":"113:2472","name":"Container","style":{"flexDirection":"row","alignItems":"center","justifyContent":"space-between","flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"view","id":"113:2473","name":"Heading 3","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0},
+                          "children": [
+                            {"kind":"text","id":"113:2474","style":{"fontFamily":"JakartaBold","lineHeight":27,"flexShrink":0,"fontSize":18,"color":"#0f1f17"},
+                              "children": [
+                                "Săptămâna curentă"
+                              ]
+                            }
+                          ]
+                        },
+                        {"kind":"view","id":"113:2475","name":"Link","style":{"flexShrink":0,"width":0,"height":0}}
+                      ]
+                    },
+                    {"kind":"view","id":"113:2476","name":"Container:margin","style":{"flexDirection":"column","alignItems":"flex-start","paddingTop":10,"flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"view","id":"113:2477","name":"Container","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":323.5,"alignItems":"flex-start","overflow":"hidden","borderRadius":24,"flexShrink":0,"width":"100%"},
+                          "children": [
+                            {"kind":"view","id":"113:2478","name":"Container","style":{"backgroundColor":"#166534","height":6,"flexShrink":0,"width":"100%"}},
+                            {"kind":"view","id":"113:2479","name":"Container","style":{"flexDirection":"column","alignItems":"flex-start","padding":16,"flexShrink":0,"width":"100%"},
+                              "children": [
+                                {"kind":"view","id":"113:2480","name":"Container","style":{"flexDirection":"row","gap":8,"alignItems":"flex-start","flexShrink":0},
+                                  "children": [
+                                    {"kind":"view","id":"113:2481","name":"Container","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":253},
+                                      "children": [
+                                        {"kind":"view","id":"113:2482","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                                          "children": [
+                                            {"kind":"text","id":"113:2483","style":{"fontFamily":"JakartaExtraBold","lineHeight":27.5,"flexShrink":0,"fontSize":22,"color":"#0f1f17"},
+                                              "children": [
+                                                "Revenire la sală"
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {"kind":"view","id":"113:2484","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","paddingTop":4,"flexShrink":0,"width":"100%"},
+                                          "children": [
+                                            {"kind":"text","id":"113:2485","style":{"fontFamily":"JakartaSemiBold","lineHeight":19.5,"flexShrink":0,"fontSize":13,"color":"#6b7a71","width":253},
+                                              "children": [
+                                                "📅 23–29 noiembrie 2026 · 2 antrenamente"
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {"kind":"view","id":"113:2486","name":"Text","style":{"flexDirection":"row","backgroundColor":"rgba(16,185,129,0.15)","gap":6,"alignItems":"center","paddingHorizontal":10,"paddingVertical":4,"borderRadius":999,"flexShrink":0},
+                                      "children": [
+                                        {"kind":"view","id":"113:2487","name":"Text","style":{"backgroundColor":"#10b981","height":6,"borderRadius":999,"flexShrink":0,"width":5.625}},
+                                        {"kind":"text","id":"113:2488","style":{"fontFamily":"JakartaBold","lineHeight":16.5,"flexShrink":0,"fontSize":11,"color":"#166534","width":33},
+                                          "children": [
+                                            "În curs"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {"kind":"view","id":"113:2489","name":"Container:margin","style":{"flexDirection":"column","alignItems":"flex-start","paddingTop":16,"flexShrink":0,"width":"100%"},
+                                  "children": [
+                                    {"kind":"view","id":"113:2490","name":"Container","style":{"height":25,"flexShrink":0,"width":325},
+                                      "children": [
+                                        {"kind":"view","id":"113:2491","name":"Container","style":{"flexDirection":"column","position":"absolute","height":25,"alignItems":"flex-start","left":0,"top":0,"width":41.281},
+                                          "children": [
+                                            {"kind":"view","id":"113:2492","name":"Text","style":{"backgroundColor":"#166534","height":6,"borderRadius":999,"flexShrink":0,"width":"100%"}},
+                                            {"kind":"view","id":"113:2493","name":"Paragraph","style":{"flexDirection":"column","height":19,"alignItems":"center","paddingTop":4,"flexShrink":0,"width":41.281},
+                                              "children": [
+                                                {"kind":"text","id":"113:2494","style":{"fontFamily":"JakartaBold","lineHeight":15,"flexShrink":0,"fontSize":10,"color":"#166534","textAlign":"center"},
+                                                  "children": [
+                                                    "L"
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {"kind":"view","id":"113:2495","name":"Container","style":{"flexDirection":"column","position":"absolute","height":25,"alignItems":"flex-start","left":47.28,"top":0,"width":41.281},
+                                          "children": [
+                                            {"kind":"view","id":"113:2496","name":"Text","style":{"backgroundColor":"#e3eee6","height":6,"borderRadius":999,"flexShrink":0,"width":"100%"}},
+                                            {"kind":"view","id":"113:2497","name":"Paragraph","style":{"flexDirection":"column","height":19,"alignItems":"center","paddingTop":4,"flexShrink":0,"width":41.281},
+                                              "children": [
+                                                {"kind":"text","id":"113:2498","style":{"fontFamily":"JakartaSemiBold","lineHeight":15,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"center"},
+                                                  "children": [
+                                                    "M"
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {"kind":"view","id":"113:2499","name":"Container","style":{"flexDirection":"column","position":"absolute","height":25,"alignItems":"flex-start","left":94.56,"top":0,"width":41.281},
+                                          "children": [
+                                            {"kind":"view","id":"113:2500","name":"Text","style":{"backgroundColor":"#166534","height":6,"borderRadius":999,"flexShrink":0,"width":"100%"}},
+                                            {"kind":"view","id":"113:2501","name":"Paragraph","style":{"flexDirection":"column","height":19,"alignItems":"center","paddingTop":4,"flexShrink":0,"width":41.281},
+                                              "children": [
+                                                {"kind":"text","id":"113:2502","style":{"fontFamily":"JakartaBold","lineHeight":15,"flexShrink":0,"fontSize":10,"color":"#166534","textAlign":"center"},
+                                                  "children": [
+                                                    "M"
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {"kind":"view","id":"113:2503","name":"Container","style":{"flexDirection":"column","position":"absolute","height":25,"alignItems":"flex-start","left":141.84,"top":0,"width":41.297},
+                                          "children": [
+                                            {"kind":"view","id":"113:2504","name":"Text","style":{"backgroundColor":"#e3eee6","height":6,"borderRadius":999,"flexShrink":0,"width":"100%"}},
+                                            {"kind":"view","id":"113:2505","name":"Paragraph","style":{"flexDirection":"column","height":19,"alignItems":"center","paddingTop":4,"flexShrink":0,"width":41.297},
+                                              "children": [
+                                                {"kind":"text","id":"113:2506","style":{"fontFamily":"JakartaSemiBold","lineHeight":15,"flexShrink":0,"fontSize":10,"color":"#0f1f17","textAlign":"center"},
+                                                  "children": [
+                                                    "J"
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {"kind":"view","id":"113:2507","name":"Container","style":{"flexDirection":"column","position":"absolute","height":25,"alignItems":"flex-start","left":189.14,"top":0,"width":41.281},
+                                          "children": [
+                                            {"kind":"view","id":"113:2508","name":"Text","style":{"backgroundColor":"#e3eee6","height":6,"borderRadius":999,"flexShrink":0,"width":"100%"}},
+                                            {"kind":"view","id":"113:2509","name":"Paragraph","style":{"flexDirection":"column","height":19,"alignItems":"center","paddingTop":4,"flexShrink":0,"width":41.281},
+                                              "children": [
+                                                {"kind":"text","id":"113:2510","style":{"fontFamily":"JakartaSemiBold","lineHeight":15,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"center"},
+                                                  "children": [
+                                                    "V"
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {"kind":"view","id":"113:2511","name":"Container","style":{"flexDirection":"column","position":"absolute","height":25,"alignItems":"flex-start","left":236.42,"top":0,"width":41.281},
+                                          "children": [
+                                            {"kind":"view","id":"113:2512","name":"Text","style":{"backgroundColor":"#e3eee6","height":6,"borderRadius":999,"flexShrink":0,"width":"100%"}},
+                                            {"kind":"view","id":"113:2513","name":"Paragraph","style":{"flexDirection":"column","height":19,"alignItems":"center","paddingTop":4,"flexShrink":0,"width":41.281},
+                                              "children": [
+                                                {"kind":"text","id":"113:2514","style":{"fontFamily":"JakartaSemiBold","lineHeight":15,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"center"},
+                                                  "children": [
+                                                    "S"
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {"kind":"view","id":"113:2515","name":"Container","style":{"flexDirection":"column","position":"absolute","height":25,"alignItems":"flex-start","left":283.7,"top":0,"width":41.281},
+                                          "children": [
+                                            {"kind":"view","id":"113:2516","name":"Text","style":{"backgroundColor":"#e3eee6","height":6,"borderRadius":999,"flexShrink":0,"width":"100%"}},
+                                            {"kind":"view","id":"113:2517","name":"Paragraph","style":{"flexDirection":"column","height":19,"alignItems":"center","paddingTop":4,"flexShrink":0,"width":41.281},
+                                              "children": [
+                                                {"kind":"text","id":"113:2518","style":{"fontFamily":"JakartaSemiBold","lineHeight":15,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"center"},
+                                                  "children": [
+                                                    "D"
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {"kind":"view","id":"113:2519","name":"Container","style":{"flexDirection":"column","gap":8,"height":172,"alignItems":"flex-start","paddingTop":16,"flexShrink":0,"width":325},
+                                  "children": [
+                                    {"kind":"view","id":"113:2520","name":"Container","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":14,"alignItems":"center","minHeight":56,"paddingHorizontal":16,"paddingVertical":14,"borderRadius":24,"flexShrink":0,"width":325},
+                                      "children": [
+                                        {"kind":"view","id":"113:2521","name":"Text","style":{"backgroundColor":"#e3eee6","borderRadius":999,"flexShrink":0,"width":44,"height":44},
+                                          "children": [
+                                            {"kind":"view","id":"114:1846","name":"Lovable / Icon / 15","style":{"position":"absolute","left":12,"width":20,"height":20,"top":12},
+                                              "children": [
+                                                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"9136fcd0-e999-4fa0-8577-36aef536b0e0.svg"}
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {"kind":"view","id":"113:2525","name":"Container","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"alignItems":"flex-start","minWidth":1},
+                                          "children": [
+                                            {"kind":"view","id":"113:2526","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                                              "children": [
+                                                {"kind":"text","id":"113:2527","style":{"fontFamily":"JakartaSemiBold","lineHeight":22.5,"flexShrink":0,"fontSize":15,"color":"#0f1f17"},
+                                                  "children": [
+                                                    "Upper body A"
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {"kind":"view","id":"113:2528","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                                              "children": [
+                                                {"kind":"text","id":"113:2529","style":{"fontFamily":"JakartaRegular","lineHeight":18,"flexShrink":0,"fontSize":12,"color":"#6b7a71"},
+                                                  "children": [
+                                                    "Luni, 23 nov. · 48 min · 5 exerciții"
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {"kind":"view","id":"114:1879","name":"Lovable / Icon / 16","style":{"flexShrink":0,"width":18,"height":18},
+                                          "children": [
+                                            {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"7b372b41-7520-4b3d-9280-f7adbbfe2478.svg"}
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {"kind":"view","id":"113:2532","name":"Container","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":14,"alignItems":"center","minHeight":56,"paddingHorizontal":16,"paddingVertical":14,"borderRadius":24,"flexShrink":0,"width":325},
+                                      "children": [
+                                        {"kind":"view","id":"113:2533","name":"Text","style":{"backgroundColor":"#e3eee6","borderRadius":999,"flexShrink":0,"width":44,"height":44},
+                                          "children": [
+                                            {"kind":"view","id":"114:1846","name":"Lovable / Icon / 15","style":{"position":"absolute","left":12,"width":20,"height":20,"top":12},
+                                              "children": [
+                                                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"9136fcd0-e999-4fa0-8577-36aef536b0e0.svg"}
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {"kind":"view","id":"113:2537","name":"Container","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"alignItems":"flex-start","minWidth":1},
+                                          "children": [
+                                            {"kind":"view","id":"113:2538","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                                              "children": [
+                                                {"kind":"text","id":"113:2539","style":{"fontFamily":"JakartaSemiBold","lineHeight":22.5,"flexShrink":0,"fontSize":15,"color":"#0f1f17"},
+                                                  "children": [
+                                                    "Lower body & Core"
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {"kind":"view","id":"113:2540","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                                              "children": [
+                                                {"kind":"text","id":"113:2541","style":{"fontFamily":"JakartaRegular","lineHeight":18,"flexShrink":0,"fontSize":12,"color":"#6b7a71"},
+                                                  "children": [
+                                                    "Miercuri, 25 nov. · 52 min · 6 exerciții"
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {"kind":"view","id":"114:1879","name":"Lovable / Icon / 16","style":{"flexShrink":0,"width":18,"height":18},
+                                          "children": [
+                                            {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"7b372b41-7520-4b3d-9280-f7adbbfe2478.svg"}
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"113:2544","name":"Section","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                  "children": [
+                    {"kind":"view","id":"113:2545","name":"Container","style":{"flexDirection":"row","alignItems":"center","justifyContent":"space-between","flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"view","id":"113:2546","name":"Heading 3","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0},
+                          "children": [
+                            {"kind":"text","id":"113:2547","style":{"fontFamily":"JakartaBold","lineHeight":27,"flexShrink":0,"fontSize":18,"color":"#0f1f17"},
+                              "children": [
+                                "Istoric săptămâni"
+                              ]
+                            }
+                          ]
+                        },
+                        {"kind":"view","id":"113:2548","name":"Link","style":{"flexShrink":0,"width":0,"height":0}}
+                      ]
+                    },
+                    {"kind":"view","id":"113:2549","name":"Container","style":{"flexDirection":"column","gap":10,"height":330,"alignItems":"flex-start","paddingTop":10,"flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"view","id":"113:2550","name":"Container","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":12,"alignItems":"center","paddingHorizontal":16,"paddingVertical":14,"borderRadius":24,"flexShrink":0,"width":359},
+                          "children": [
+                            {"kind":"view","id":"113:2551","name":"Container","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"alignItems":"flex-start","minWidth":1},
+                              "children": [
+                                {"kind":"view","id":"113:2552","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                                  "children": [
+                                    {"kind":"text","id":"113:2553","style":{"fontFamily":"JakartaBold","lineHeight":24,"flexShrink":0,"color":"length:var(--sds-typography-body-size-medium,16px)"},
+                                      "children": [
+                                        "Hard Week"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {"kind":"view","id":"113:2554","name":"Paragraph","style":{"flexDirection":"column","height":20,"alignItems":"flex-start","paddingTop":2,"flexShrink":0,"width":295},
+                                  "children": [
+                                    {"kind":"text","id":"113:2555","style":{"fontFamily":"JakartaRegular","lineHeight":18,"flexShrink":0,"fontSize":12,"color":"#6b7a71"},
+                                      "children": [
+                                        "📅 16–22 noiembrie 2026"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {"kind":"view","id":"113:2556","name":"Paragraph","style":{"flexDirection":"column","height":26,"alignItems":"flex-start","paddingTop":6,"flexShrink":0,"width":295},
+                                  "children": [
+                                    {"kind":"text","id":"113:2557","style":{"fontFamily":"JakartaSemiBold","lineHeight":19.5,"flexShrink":0,"fontSize":13,"color":"#166534"},
+                                      "children": [
+                                        "4 antrenamente · 3h 40m total"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {"kind":"view","id":"114:1879","name":"Lovable / Icon / 16","style":{"flexShrink":0,"width":18,"height":18},
+                              "children": [
+                                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"7b372b41-7520-4b3d-9280-f7adbbfe2478.svg"}
+                              ]
+                            }
+                          ]
+                        },
+                        {"kind":"view","id":"113:2560","name":"Container","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":12,"alignItems":"center","paddingHorizontal":16,"paddingVertical":14,"borderRadius":24,"flexShrink":0,"width":359},
+                          "children": [
+                            {"kind":"view","id":"113:2561","name":"Container","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"alignItems":"flex-start","minWidth":1},
+                              "children": [
+                                {"kind":"view","id":"113:2562","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                                  "children": [
+                                    {"kind":"text","id":"113:2563","style":{"fontFamily":"JakartaBold","lineHeight":24,"flexShrink":0,"color":"length:var(--sds-typography-body-size-medium,16px)"},
+                                      "children": [
+                                        "Săptămâna 9–15 noiembrie"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {"kind":"view","id":"113:2564","name":"Paragraph","style":{"flexDirection":"column","height":20,"alignItems":"flex-start","paddingTop":2,"flexShrink":0,"width":295},
+                                  "children": [
+                                    {"kind":"text","id":"113:2565","style":{"fontFamily":"JakartaRegular","lineHeight":18,"flexShrink":0,"fontSize":12,"color":"#6b7a71"},
+                                      "children": [
+                                        "📅 9–15 noiembrie 2026"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {"kind":"view","id":"113:2566","name":"Paragraph","style":{"flexDirection":"column","height":26,"alignItems":"flex-start","paddingTop":6,"flexShrink":0,"width":295},
+                                  "children": [
+                                    {"kind":"text","id":"113:2567","style":{"fontFamily":"JakartaSemiBold","lineHeight":19.5,"flexShrink":0,"fontSize":13,"color":"#166534"},
+                                      "children": [
+                                        "3 antrenamente · 2h 45m total"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {"kind":"view","id":"114:1879","name":"Lovable / Icon / 16","style":{"flexShrink":0,"width":18,"height":18},
+                              "children": [
+                                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"7b372b41-7520-4b3d-9280-f7adbbfe2478.svg"}
+                              ]
+                            }
+                          ]
+                        },
+                        {"kind":"view","id":"113:2570","name":"Container","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":12,"alignItems":"center","paddingHorizontal":16,"paddingVertical":14,"borderRadius":24,"flexShrink":0,"width":359},
+                          "children": [
+                            {"kind":"view","id":"113:2571","name":"Container","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"alignItems":"flex-start","minWidth":1},
+                              "children": [
+                                {"kind":"view","id":"113:2572","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                                  "children": [
+                                    {"kind":"text","id":"113:2573","style":{"fontFamily":"JakartaBold","lineHeight":24,"flexShrink":0,"color":"length:var(--sds-typography-body-size-medium,16px)"},
+                                      "children": [
+                                        "Deload & Mobilitate"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {"kind":"view","id":"113:2574","name":"Paragraph","style":{"flexDirection":"column","height":20,"alignItems":"flex-start","paddingTop":2,"flexShrink":0,"width":295},
+                                  "children": [
+                                    {"kind":"text","id":"113:2575","style":{"fontFamily":"JakartaRegular","lineHeight":18,"flexShrink":0,"fontSize":12,"color":"#6b7a71"},
+                                      "children": [
+                                        "📅 2–8 noiembrie 2026"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {"kind":"view","id":"113:2576","name":"Paragraph","style":{"flexDirection":"column","height":26,"alignItems":"flex-start","paddingTop":6,"flexShrink":0,"width":295},
+                                  "children": [
+                                    {"kind":"text","id":"113:2577","style":{"fontFamily":"JakartaSemiBold","lineHeight":19.5,"flexShrink":0,"fontSize":13,"color":"#166534"},
+                                      "children": [
+                                        "2 antrenamente · 1h 30m total"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {"kind":"view","id":"114:1879","name":"Lovable / Icon / 16","style":{"flexShrink":0,"width":18,"height":18},
+                              "children": [
+                                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"7b372b41-7520-4b3d-9280-f7adbbfe2478.svg"}
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"115:2108","name":"Navigation","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","boxShadow":"0px -6px 10px rgba(20,83,45,0.18)","height":75,"alignItems":"flex-start","paddingBottom":24,"paddingTop":6,"paddingHorizontal":8,"borderTopLeftRadius":18,"borderTopRightRadius":18,"flexShrink":0,"width":391},
+          "children": [
+            {"kind":"view","id":"I115:2108;115:2093","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},"action":true,
+              "children": [
+                {"kind":"view","id":"114:1717","name":"Lovable / Icon / 08","style":{"height":18,"flexShrink":0,"width":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"6aebaacb-6dc7-42a9-9448-3b097b2276a9.svg"}
+                  ]
+                },
+                {"kind":"text","id":"I115:2108;115:2095","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+                  "children": [
+                    "Acasă"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"I115:2108;115:2096","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},"action":true,
+              "children": [
+                {"kind":"view","id":"114:1735","name":"Lovable / Icon / 09","style":{"height":18,"flexShrink":0,"width":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"5152fba9-9f99-4aa9-a133-1054c26dd58d.svg"}
+                  ]
+                },
+                {"kind":"text","id":"I115:2108;115:2098","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+                  "children": [
+                    "Clase"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"I115:2108;115:2099","name":"Link","style":{"flexDirection":"column","backgroundColor":"#14532d","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+              "children": [
+                {"kind":"view","id":"114:1907","name":"Lovable / Icon / 17","style":{"height":18,"flexShrink":0,"width":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"e55946b9-9046-432b-ba15-83df4f06ddf4.svg"}
+                  ]
+                },
+                {"kind":"text","id":"I115:2108;115:2101","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#14532d"},
+                  "children": [
+                    "Jurnal"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"I115:2108;115:2102","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},"action":true,
+              "children": [
+                {"kind":"view","id":"114:1783","name":"Lovable / Icon / 11","style":{"height":18,"flexShrink":0,"width":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"78283a40-0b38-4f0c-a079-89a0d03e24c5.svg"}
+                  ]
+                },
+                {"kind":"text","id":"I115:2108;115:2104","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+                  "children": [
+                    "Progres"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"I115:2108;115:2105","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},"action":true,
+              "children": [
+                {"kind":"view","id":"114:1801","name":"Lovable / Icon / 12","style":{"height":18,"flexShrink":0,"width":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"2fae418b-7d38-4813-ae39-8e906db49354.svg"}
+                  ]
+                },
+                {"kind":"text","id":"I115:2108;115:2107","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+                  "children": [
+                    "Profil"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

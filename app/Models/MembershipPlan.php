@@ -18,6 +18,7 @@ class MembershipPlan extends Model
     protected $fillable = [
         'name', 'description', 'image_path', 'price_amount', 'currency',
         'duration_days', 'allowed_days', 'access_ends_at', 'is_active',
+        'category',
     ];
 
     protected function casts(): array

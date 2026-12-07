@@ -1,0 +1,379 @@
+{"kind":"view","id":"113:2190","name":"05 / Explorare săli & Listă","style":{"flexDirection":"column","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"rgba(229,231,235,0.8)","alignItems":"flex-start","overflow":"hidden","borderRadius":36,"boxShadow":"0px 20px 40px -15px rgba(20,83,45,0.08)","width":"100%","height":"100%"},
+  "children": [
+    {"kind":"view","id":"113:2191","name":"Container","style":{"flexDirection":"column","height":1655.75,"alignItems":"flex-start","flexShrink":0,"width":"100%"},
+      "children": [
+        {"kind":"view","id":"113:2192","name":"Header","style":{"flexDirection":"row","backgroundColor":"rgba(249,250,248,0.95)","borderColor":"#e6eae5","borderBottomWidth":1,"gap":12,"height":64,"alignItems":"center","paddingHorizontal":20,"flexShrink":0,"width":"100%"},
+          "children": [
+            {"kind":"view","id":"115:2322","name":"Lovable / Button / Back / 9","style":{"backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","borderRadius":999,"flexShrink":0,"width":44,"height":44},
+              "children": [
+                {"kind":"view","id":"114:1649","name":"Lovable / Icon / 01","style":{"position":"absolute","left":11,"width":20,"height":20,"top":11},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"ef972f3a-8c04-4055-a82c-9bbdb53d2fab.svg"}
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"113:2196","name":"Heading 1","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"height":27,"alignItems":"flex-start","minWidth":1,"overflow":"hidden"},
+              "children": [
+                {"kind":"text","id":"113:2197","style":{"fontFamily":"JakartaBold","lineHeight":27,"flexShrink":0,"fontSize":18,"color":"#0f1f17","letterSpacing":-0.45},
+                  "children": [
+                    "Explorează"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"113:2198","name":"Container","style":{"flexDirection":"row","gap":6,"alignItems":"center","flexShrink":0},
+              "children": [
+                {"kind":"view","id":"113:2199","name":"Text","style":{"flexDirection":"row","gap":3,"alignItems":"center","flexShrink":0},
+                  "children": [
+                    {"kind":"view","id":"113:2200","name":"Text","style":{"backgroundColor":"#166534","height":14,"borderRadius":999,"flexShrink":0,"width":5}},
+                    {"kind":"view","id":"113:2201","name":"Text","style":{"backgroundColor":"#166534","height":22,"borderRadius":999,"flexShrink":0,"width":5}},
+                    {"kind":"view","id":"113:2202","name":"Text","style":{"backgroundColor":"#166534","height":14,"borderRadius":999,"flexShrink":0,"width":5}}
+                  ]
+                },
+                {"kind":"view","id":"113:2203","name":"Text","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0},
+                  "children": [
+                    {"kind":"text","id":"113:2204","style":{"fontFamily":"JakartaExtraBold","lineHeight":25.5,"textTransform":"lowercase","flexShrink":0,"fontSize":17,"color":"#000","letterSpacing":-0.425},
+                      "children": [
+                        "fitline"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"113:2205","name":"Main Content","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":16,"alignItems":"flex-start","minHeight":1,"paddingBottom":128,"paddingTop":16,"paddingHorizontal":20,"width":"100%"},
+          "children": [
+            {"kind":"view","id":"113:2206","name":"Container","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":12,"height":48,"alignItems":"center","paddingHorizontal":16,"borderRadius":16,"flexShrink":0,"width":351},
+              "children": [
+                {"kind":"view","id":"114:1831","name":"Lovable / Icon / 13","style":{"flexShrink":0,"width":18,"height":18},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"6c1fd368-3d83-4791-b35f-2d1a118330cd.svg"}
+                  ]
+                },
+                {"kind":"view","id":"113:2210","name":"Text","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0},
+                  "children": [
+                    {"kind":"text","id":"113:2211","style":{"fontFamily":"JakartaRegular","lineHeight":22.5,"flexShrink":0,"fontSize":15,"color":"#6b7a71"},
+                      "children": [
+                        "Caută sală sau zonă..."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"113:2212","name":"Container","style":{"backgroundColor":"#e3eee6","height":48,"borderRadius":999,"flexShrink":0,"width":351},
+              "children": [
+                {"kind":"view","id":"113:2213","name":"Container","style":{"position":"absolute","height":40,"left":4,"borderRadius":999,"top":4,"width":171.5},
+                  "children": [
+                    {"kind":"text","id":"113:2214","style":{"position":"absolute","fontFamily":"JakartaSemiBold","lineHeight":21,"left":41.25,"fontSize":14,"color":"#6b7a71","top":9.5},
+                      "children": [
+                        "Abonamente"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"113:2215","name":"Container","style":{"position":"absolute","backgroundColor":"white","boxShadow":"0px 6px 7px rgba(20,83,45,0.7)","height":40,"left":175.5,"borderRadius":999,"top":4,"width":171.5},
+                  "children": [
+                    {"kind":"text","id":"113:2216","style":{"position":"absolute","fontFamily":"JakartaSemiBold","lineHeight":21,"left":73.75,"fontSize":14,"color":"#166534","top":9.5},
+                      "children": [
+                        "Săli"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"113:2217","name":"Container","style":{"backgroundColor":"#e3eee6","borderWidth":1,"borderColor":"#e6eae5","height":140,"overflow":"hidden","borderRadius":24,"flexShrink":0,"width":351},
+              "children": [
+                {"kind":"view","id":"113:2218","name":"Icon","style":{"position":"absolute","height":138,"left":0,"top":0,"width":349},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"e245568d-0e75-4144-8a59-12cb1218d42c.svg"}
+                  ]
+                },
+                {"kind":"view","id":"113:2224","name":"Container","style":{"flexDirection":"row","position":"absolute","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","boxShadow":"0px 6px 7px rgba(20,83,45,0.7)","gap":8,"alignItems":"center","left":18,"padding":4,"borderRadius":999,"top":14},
+                  "children": [
+                    {"kind":"view","id":"113:2225","name":"Text","style":{"flexDirection":"column","alignItems":"flex-start","paddingLeft":8,"flexShrink":0},
+                      "children": [
+                        {"kind":"text","id":"113:2226","style":{"fontFamily":"JakartaBold","lineHeight":18,"flexShrink":0,"fontSize":12,"color":"#0f1f17"},
+                          "children": [
+                            "Arena Titan"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"113:2227","name":"Text","style":{"flexDirection":"column","backgroundColor":"#166534","alignItems":"flex-start","paddingHorizontal":10,"paddingVertical":4,"borderRadius":999,"flexShrink":0},
+                      "children": [
+                        {"kind":"text","id":"113:2228","style":{"fontFamily":"JakartaSemiBold","lineHeight":16.5,"flexShrink":0,"fontSize":11,"color":"white"},
+                          "children": [
+                            "Vezi sala"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"113:2229","name":"Text","style":{"position":"absolute","backgroundColor":"#166534","borderWidth":3,"borderColor":"white","boxShadow":"0px 6px 7px rgba(20,83,45,0.7)","left":60,"borderRadius":999,"width":28,"height":28,"top":52},
+                  "children": [
+                    {"kind":"view","id":"113:2230","name":"Text","style":{"position":"absolute","backgroundColor":"white","left":7,"borderRadius":999,"width":8,"height":8,"top":7}}
+                  ]
+                },
+                {"kind":"view","id":"113:2231","name":"Text","style":{"position":"absolute","backgroundColor":"#e9a23b","borderWidth":3,"borderColor":"white","left":178,"borderRadius":999,"width":20,"height":20,"top":70}},
+                {"kind":"view","id":"113:2232","name":"Text","style":{"position":"absolute","backgroundColor":"#166534","borderWidth":3,"borderColor":"white","left":300,"borderRadius":999,"width":20,"height":20,"top":100}}
+              ]
+            },
+            {"kind":"view","id":"113:2233","name":"Container","style":{"flexDirection":"row","height":41,"alignItems":"center","justifyContent":"space-between","paddingBottom":10,"paddingTop":4,"flexShrink":0,"width":351},
+              "children": [
+                {"kind":"view","id":"113:2234","name":"Heading 3","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0},
+                  "children": [
+                    {"kind":"text","id":"113:2235","style":{"fontFamily":"JakartaBold","lineHeight":27,"flexShrink":0,"fontSize":18,"color":"#0f1f17"},
+                      "children": [
+                        "Săli Fitline"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"113:2236","name":"Link","style":{"flexShrink":0,"width":0,"height":0}}
+              ]
+            },
+            {"kind":"view","id":"113:2237","name":"Container","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":333.25,"alignItems":"flex-start","overflow":"hidden","borderRadius":24,"flexShrink":0,"width":351},
+              "children": [
+                {"kind":"view","id":"113:2238","name":"Image","style":{"height":144,"flexShrink":0,"width":"100%"},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"11d42e99-a8b9-4e42-b172-821b5ca1f3ac.jpg","fit":"cover","passive":true}
+                  ]
+                },
+                {"kind":"view","id":"113:2239","name":"Container","style":{"flexDirection":"column","gap":8,"alignItems":"flex-start","padding":16,"flexShrink":0,"width":"100%"},
+                  "children": [
+                    {"kind":"view","id":"113:2240","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"text","id":"113:2241","style":{"fontFamily":"JakartaBold","lineHeight":25.5,"flexShrink":0,"fontSize":17,"color":"#0f1f17"},
+                          "children": [
+                            "Fitline Arena Titan"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"113:2242","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"text","id":"113:2243","style":{"fontFamily":"JakartaRegular","lineHeight":17.875,"flexShrink":0,"fontSize":13,"color":"#6b7a71","width":317},
+                          "children": [
+                            "Club spațios pentru forță și cardio, cu zonă de recuperare."
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"113:2244","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"text","id":"113:2245","style":{"fontFamily":"JakartaSemiBold","lineHeight":18,"flexShrink":0,"fontSize":12,"color":"#166534"},
+                          "children": [
+                            "Piscină · Spa & Saună · Forță"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"113:2246","name":"Container:margin","style":{"flexDirection":"column","alignItems":"flex-start","paddingTop":4,"flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"view","id":"115:1842","name":"Lovable / Button / Primary","style":{"flexDirection":"row","backgroundColor":"#166534","boxShadow":"0px 6px 7px rgba(20,83,45,0.7)","height":48,"alignItems":"center","justifyContent":"center","paddingHorizontal":20,"borderRadius":999,"flexShrink":0,"width":317},"action":true,
+                          "children": [
+                            {"kind":"text","id":"115:1843","style":{"fontFamily":"JakartaSemiBold","lineHeight":22.5,"flexShrink":0,"fontSize":15,"color":"white","textAlign":"center"},
+                              "children": [
+                                "Vezi sala"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"113:2249","name":"Container","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":333.25,"alignItems":"flex-start","overflow":"hidden","borderRadius":24,"flexShrink":0,"width":351},
+              "children": [
+                {"kind":"view","id":"113:2250","name":"Image","style":{"height":144,"flexShrink":0,"width":"100%"},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"d7159b4d-b51a-4923-b951-d36382941c42.jpg","fit":"cover","passive":true}
+                  ]
+                },
+                {"kind":"view","id":"113:2251","name":"Container","style":{"flexDirection":"column","gap":8,"alignItems":"flex-start","padding":16,"flexShrink":0,"width":"100%"},
+                  "children": [
+                    {"kind":"view","id":"113:2252","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"text","id":"113:2253","style":{"fontFamily":"JakartaBold","lineHeight":25.5,"flexShrink":0,"fontSize":17,"color":"#0f1f17"},
+                          "children": [
+                            "Fitline Downtown Studio"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"113:2254","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"text","id":"113:2255","style":{"fontFamily":"JakartaRegular","lineHeight":17.875,"flexShrink":0,"fontSize":13,"color":"#6b7a71","width":317},
+                          "children": [
+                            "Studio urban dedicat antrenamentelor de grup și mobilității."
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"113:2256","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"text","id":"113:2257","style":{"fontFamily":"JakartaSemiBold","lineHeight":18,"flexShrink":0,"fontSize":12,"color":"#166534"},
+                          "children": [
+                            "Reformer Pilates · Cycling · Protein Bar"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"113:2258","name":"Container:margin","style":{"flexDirection":"column","alignItems":"flex-start","paddingTop":4,"flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"view","id":"115:1842","name":"Lovable / Button / Primary","style":{"flexDirection":"row","backgroundColor":"#166534","boxShadow":"0px 6px 7px rgba(20,83,45,0.7)","height":48,"alignItems":"center","justifyContent":"center","paddingHorizontal":20,"borderRadius":999,"flexShrink":0,"width":317},
+                          "children": [
+                            {"kind":"text","id":"115:1843","style":{"fontFamily":"JakartaSemiBold","lineHeight":22.5,"flexShrink":0,"fontSize":15,"color":"white","textAlign":"center"},
+                              "children": [
+                                "Vezi sala"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"113:2261","name":"Container","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":333.25,"alignItems":"flex-start","overflow":"hidden","borderRadius":24,"flexShrink":0,"width":351},
+              "children": [
+                {"kind":"view","id":"113:2262","name":"Image","style":{"height":144,"flexShrink":0,"width":"100%"},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"146092be-a8f1-4b70-a496-8cb25cda713d.jpg","fit":"cover","passive":true}
+                  ]
+                },
+                {"kind":"view","id":"113:2263","name":"Container","style":{"flexDirection":"column","gap":8,"alignItems":"flex-start","padding":16,"flexShrink":0,"width":"100%"},
+                  "children": [
+                    {"kind":"view","id":"113:2264","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"text","id":"113:2265","style":{"fontFamily":"JakartaBold","lineHeight":25.5,"flexShrink":0,"fontSize":17,"color":"#0f1f17"},
+                          "children": [
+                            "Fitline Nord Park"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"113:2266","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"text","id":"113:2267","style":{"fontFamily":"JakartaRegular","lineHeight":17.875,"flexShrink":0,"fontSize":13,"color":"#6b7a71","width":317},
+                          "children": [
+                            "Antrenamente funcționale într-un spațiu luminos, aproape de parc."
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"113:2268","name":"Paragraph","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"text","id":"113:2269","style":{"fontFamily":"JakartaSemiBold","lineHeight":18,"flexShrink":0,"fontSize":12,"color":"#166534"},
+                          "children": [
+                            "Functional · Saună · Outdoor"
+                          ]
+                        }
+                      ]
+                    },
+                    {"kind":"view","id":"113:2270","name":"Container:margin","style":{"flexDirection":"column","alignItems":"flex-start","paddingTop":4,"flexShrink":0,"width":"100%"},
+                      "children": [
+                        {"kind":"view","id":"115:1842","name":"Lovable / Button / Primary","style":{"flexDirection":"row","backgroundColor":"#166534","boxShadow":"0px 6px 7px rgba(20,83,45,0.7)","height":48,"alignItems":"center","justifyContent":"center","paddingHorizontal":20,"borderRadius":999,"flexShrink":0,"width":317},
+                          "children": [
+                            {"kind":"text","id":"115:1843","style":{"fontFamily":"JakartaSemiBold","lineHeight":22.5,"flexShrink":0,"fontSize":15,"color":"white","textAlign":"center"},
+                              "children": [
+                                "Vezi sala"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"115:2039","name":"Navigation","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","boxShadow":"0px -6px 10px rgba(20,83,45,0.18)","height":75,"alignItems":"flex-start","paddingBottom":24,"paddingTop":6,"paddingHorizontal":8,"borderTopLeftRadius":18,"borderTopRightRadius":18,"flexShrink":0,"width":391},"action":true,
+          "children": [
+            {"kind":"view","id":"I115:2039;115:2024","name":"Link","style":{"flexDirection":"column","backgroundColor":"#14532d","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+              "children": [
+                {"kind":"view","id":"114:1840","name":"Lovable / Icon / 14","style":{"height":18,"flexShrink":0,"width":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"43d06145-89a9-42cb-837c-9664e20c64b9.svg"}
+                  ]
+                },
+                {"kind":"text","id":"I115:2039;115:2026","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#14532d","textAlign":"left"},
+                  "children": [
+                    "Acasă"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"I115:2039;115:2027","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+              "children": [
+                {"kind":"view","id":"114:1735","name":"Lovable / Icon / 09","style":{"height":18,"flexShrink":0,"width":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"5152fba9-9f99-4aa9-a133-1054c26dd58d.svg"}
+                  ]
+                },
+                {"kind":"text","id":"I115:2039;115:2029","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+                  "children": [
+                    "Clase"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"I115:2039;115:2030","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+              "children": [
+                {"kind":"view","id":"114:1765","name":"Lovable / Icon / 10","style":{"height":18,"flexShrink":0,"width":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"d97d8ca7-3321-471b-b504-5092294904b9.svg"}
+                  ]
+                },
+                {"kind":"text","id":"I115:2039;115:2032","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+                  "children": [
+                    "Jurnal"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"I115:2039;115:2033","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+              "children": [
+                {"kind":"view","id":"114:1783","name":"Lovable / Icon / 11","style":{"height":18,"flexShrink":0,"width":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"78283a40-0b38-4f0c-a079-89a0d03e24c5.svg"}
+                  ]
+                },
+                {"kind":"text","id":"I115:2039;115:2035","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+                  "children": [
+                    "Progres"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"I115:2039;115:2036","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+              "children": [
+                {"kind":"view","id":"114:1801","name":"Lovable / Icon / 12","style":{"height":18,"flexShrink":0,"width":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"2fae418b-7d38-4813-ae39-8e906db49354.svg"}
+                  ]
+                },
+                {"kind":"text","id":"I115:2039;115:2038","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+                  "children": [
+                    "Profil"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

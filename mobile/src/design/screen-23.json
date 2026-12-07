@@ -1,0 +1,164 @@
+{"kind":"view","id":"132:6223","name":"23 / Exercițiu personalizat","style":{"flexDirection":"column","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","alignItems":"flex-start","overflow":"hidden","borderRadius":36,"width":"100%","height":"100%"},
+  "children": [
+    {"kind":"view","id":"131:5737","name":"Lovable / Extension / Header","style":{"flexDirection":"row","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","gap":12,"height":64,"alignItems":"center","paddingHorizontal":20,"flexShrink":0,"width":393},
+      "children": [
+        {"kind":"view","id":"115:2322","name":"Lovable / Button / Back / 9","style":{"backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","borderRadius":999,"flexShrink":0,"width":44,"height":44},
+          "children": [
+            {"kind":"view","id":"114:1649","name":"Lovable / Icon / 01","style":{"position":"absolute","left":11,"width":20,"height":20,"top":11},
+              "children": [
+                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"ef972f3a-8c04-4055-a82c-9bbdb53d2fab.svg"}
+              ]
+            }
+          ]
+        },
+        {"kind":"text","id":"131:5741","style":{"flexGrow":1,"flexShrink":0,"flexBasis":0,"fontFamily":"JakartaBold","minWidth":1,"fontSize":18,"color":"#0f1f17"},
+          "children": [
+            "Exercițiu personalizat"
+          ]
+        },
+        {"kind":"view","id":"131:5742","name":"Container","style":{"flexDirection":"row","gap":6,"height":26,"alignItems":"center","flexShrink":0,"width":73},
+          "children": [
+            {"kind":"view","id":"131:5743","name":"Text","style":{"flexDirection":"row","gap":3,"alignItems":"center","flexShrink":0},
+              "children": [
+                {"kind":"view","id":"131:5744","name":"Text","style":{"backgroundColor":"#166534","height":14,"borderRadius":999,"flexShrink":0,"width":5}},
+                {"kind":"view","id":"131:5745","name":"Text","style":{"backgroundColor":"#166534","height":22,"borderRadius":999,"flexShrink":0,"width":5}},
+                {"kind":"view","id":"131:5746","name":"Text","style":{"backgroundColor":"#166534","height":14,"borderRadius":999,"flexShrink":0,"width":5}}
+              ]
+            },
+            {"kind":"view","id":"131:5747","name":"Text","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0},
+              "children": [
+                {"kind":"text","id":"131:5748","style":{"fontFamily":"JakartaExtraBold","lineHeight":25.5,"textTransform":"lowercase","flexShrink":0,"fontSize":17,"color":"#000","letterSpacing":-0.425},
+                  "children": [
+                    "fitline"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {"kind":"view","id":"132:6236","name":"Conținut / derulare verticală","style":{"flexDirection":"column","backgroundColor":"#f9faf8","gap":20,"alignItems":"flex-start","minHeight":788,"overflow":"hidden","paddingBottom":28,"paddingTop":20,"paddingHorizontal":20,"flexShrink":0,"width":393},
+      "children": [
+        {"kind":"text","id":"132:6237","style":{"fontFamily":"JakartaExtraBold","flexShrink":0,"fontSize":26,"color":"#0f1f17","width":351},
+          "children": [
+            "Adaugă mișcarea ta"
+          ]
+        },
+        {"kind":"text","id":"132:6238","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":14,"color":"#6b7a71","width":351},
+          "children": [
+            "Exercițiul va apărea în catalogul tău personal."
+          ]
+        },
+        {"kind":"view","id":"131:5751","name":"Lovable / Extension / Field","style":{"flexDirection":"column","gap":6,"alignItems":"flex-start","flexShrink":0,"width":351},
+          "children": [
+            {"kind":"text","id":"131:5752","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":13,"color":"#6b7a71","width":"100%"},
+              "children": [
+                "Denumire exercițiu"
+              ]
+            },
+            {"kind":"view","id":"131:5753","name":"Input","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":48,"alignItems":"center","overflow":"hidden","paddingHorizontal":16,"borderRadius":16,"flexShrink":0,"width":"100%"},
+              "children": [
+                {"kind":"text","id":"131:5754","style":{"flexGrow":1,"flexShrink":0,"flexBasis":0,"fontFamily":"JakartaRegular","minWidth":1,"fontSize":15,"color":"#0f1f17"},
+                  "children": [
+                    "Ramat la aparat cu sprijin"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"131:5751","name":"Lovable / Extension / Field","style":{"flexDirection":"column","gap":6,"alignItems":"flex-start","flexShrink":0,"width":351},
+          "children": [
+            {"kind":"text","id":"131:5752","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":13,"color":"#6b7a71","width":"100%"},
+              "children": [
+                "Grupă musculară"
+              ]
+            },
+            {"kind":"view","id":"131:5753","name":"Input","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":48,"alignItems":"center","overflow":"hidden","paddingHorizontal":16,"borderRadius":16,"flexShrink":0,"width":"100%"},
+              "children": [
+                {"kind":"text","id":"131:5754","style":{"flexGrow":1,"flexShrink":0,"flexBasis":0,"fontFamily":"JakartaRegular","minWidth":1,"fontSize":15,"color":"#0f1f17"},
+                  "children": [
+                    "Spate"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"131:5751","name":"Lovable / Extension / Field","style":{"flexDirection":"column","gap":6,"alignItems":"flex-start","flexShrink":0,"width":351},
+          "children": [
+            {"kind":"text","id":"131:5752","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":13,"color":"#6b7a71","width":"100%"},
+              "children": [
+                "Echipament"
+              ]
+            },
+            {"kind":"view","id":"131:5753","name":"Input","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":48,"alignItems":"center","overflow":"hidden","paddingHorizontal":16,"borderRadius":16,"flexShrink":0,"width":"100%"},
+              "children": [
+                {"kind":"text","id":"131:5754","style":{"flexGrow":1,"flexShrink":0,"flexBasis":0,"fontFamily":"JakartaRegular","minWidth":1,"fontSize":15,"color":"#0f1f17"},
+                  "children": [
+                    "Aparat"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"131:5751","name":"Lovable / Extension / Field","style":{"flexDirection":"column","gap":6,"alignItems":"flex-start","flexShrink":0,"width":351},
+          "children": [
+            {"kind":"text","id":"131:5752","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":13,"color":"#6b7a71","width":"100%"},
+              "children": [
+                "Mod de înregistrare"
+              ]
+            },
+            {"kind":"view","id":"131:5753","name":"Input","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":48,"alignItems":"center","overflow":"hidden","paddingHorizontal":16,"borderRadius":16,"flexShrink":0,"width":"100%"},
+              "children": [
+                {"kind":"text","id":"131:5754","style":{"flexGrow":1,"flexShrink":0,"flexBasis":0,"fontFamily":"JakartaRegular","minWidth":1,"fontSize":15,"color":"#0f1f17"},
+                  "children": [
+                    "Greutate (kg) și repetări"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"131:5751","name":"Lovable / Extension / Field","style":{"flexDirection":"column","gap":6,"alignItems":"flex-start","flexShrink":0,"width":351},
+          "children": [
+            {"kind":"text","id":"131:5752","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":13,"color":"#6b7a71","width":"100%"},
+              "children": [
+                "Notițe (opțional)"
+              ]
+            },
+            {"kind":"view","id":"131:5753","name":"Input","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":48,"alignItems":"center","overflow":"hidden","paddingHorizontal":16,"borderRadius":16,"flexShrink":0,"width":"100%"},
+              "children": [
+                {"kind":"text","id":"131:5754","style":{"flexGrow":1,"flexShrink":0,"flexBasis":0,"fontFamily":"JakartaRegular","minWidth":1,"fontSize":15,"color":"#0f1f17"},
+                  "children": [
+                    "Priză neutră · control la coborâre"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"115:1842","name":"Lovable / Button / Primary","style":{"flexDirection":"row","backgroundColor":"#166534","boxShadow":"0px 6px 7px rgba(20,83,45,0.7)","height":48,"alignItems":"center","justifyContent":"center","paddingHorizontal":20,"borderRadius":999,"flexShrink":0,"width":351},
+          "children": [
+            {"kind":"text","id":"115:1843","style":{"fontFamily":"JakartaSemiBold","lineHeight":22.5,"flexShrink":0,"fontSize":15,"color":"white","textAlign":"center"},
+              "children": [
+                "Creează și adaugă"
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"131:5749","name":"Lovable / Extension / Button secondary","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":48,"alignItems":"center","justifyContent":"center","paddingHorizontal":20,"borderRadius":999,"flexShrink":0,"width":351},
+          "children": [
+            {"kind":"text","id":"131:5750","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":15,"color":"#14532d"},
+              "children": [
+                "Renunță"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

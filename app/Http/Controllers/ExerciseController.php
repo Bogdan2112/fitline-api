@@ -5,8 +5,11 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreExerciseRequest;
 use App\Http\Requests\UpdateExerciseRequest;
 use App\Models\Exercise;
+use App\Models\Set;
 use App\Models\Workout;
+use App\Services\ExerciseHistoryService;
 use App\Services\WorkoutXExerciseService;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -14,6 +17,17 @@ use Illuminate\Support\Facades\Gate;
 
 class ExerciseController extends Controller
 {
+    public function previous(Request $request, Exercise $exercise, ExerciseHistoryService $service): JsonResponse
+    {
+        Gate::authorize('view', $exercise);
+        $previous = $service->previousFor($exercise, $request->user());
+
+        return response()->json(['data' => $previous === null ? null : [
+            'performed_at' => CarbonImmutable::parse($previous->performed_at, 'UTC')->toISOString(),
+            'sets' => $previous->sets->map(fn (Set $set): array => ['kg' => (float) $set->kg, 'reps' => (int) $set->reps]),
+        ]]);
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -38,9 +52,7 @@ class ExerciseController extends Controller
         // ]);
 
         Gate::authorize('create', [Exercise::class, $workout]);
-        $exercise = $workout->exercises()->create([
-            'name' => $request->name,
-        ]);
+        $exercise = $workout->exercises()->create($request->validated());
 
         return response()->json($exercise, 201);
     }
@@ -67,6 +79,9 @@ class ExerciseController extends Controller
         // $exercise->name = $request->name;
         // $exercise->save();
         $exercise->update($request->validated());
+        if ($exercise->kind === 'strength' && $exercise->duration_seconds !== null) {
+            $exercise->update(['duration_seconds' => null]);
+        }
 
         return response()->json($exercise);
     }

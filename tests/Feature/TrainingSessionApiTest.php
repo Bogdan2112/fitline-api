@@ -17,6 +17,34 @@ class TrainingSessionApiTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_week_filter_uses_local_monday_boundaries_and_keeps_pagination(): void
+    {
+        $gym = Gym::factory()->create(['timezone' => 'Europe/Chisinau']);
+        $first = TrainingSession::factory()->for($gym)->create(['starts_at' => '2026-12-06 22:00:00', 'ends_at' => '2026-12-06 23:00:00']);
+        $last = TrainingSession::factory()->for($gym)->create(['starts_at' => '2026-12-13 21:59:00', 'ends_at' => '2026-12-13 22:59:00']);
+        TrainingSession::factory()->for($gym)->create(['starts_at' => '2026-12-06 21:59:00']);
+        TrainingSession::factory()->for($gym)->create(['starts_at' => '2026-12-13 22:00:00']);
+        TrainingSession::factory()->create(['starts_at' => '2026-12-09 12:00:00']);
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->getJson(route('training-sessions.index', ['gym' => $gym, 'week' => '2026-12-09', 'per_page' => 1]))
+            ->assertOk()->assertJsonPath('data.*.id', [$first->id])->assertJsonPath('meta.total', 2)
+            ->assertJsonPath('links.next', route('training-sessions.index', ['gym' => $gym, 'week' => '2026-12-07', 'per_page' => 1, 'page' => 2]));
+        $this->getJson(route('training-sessions.index', ['gym' => $gym, 'week' => '2026-12-07', 'per_page' => 1, 'page' => 2]))
+            ->assertOk()->assertJsonPath('data.*.id', [$last->id]);
+    }
+
+    public function test_invalid_or_conflicting_week_filters_return_422(): void
+    {
+        $gym = Gym::factory()->create();
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->getJson(route('training-sessions.index', ['gym' => $gym, 'week' => '2026-02-30']))
+            ->assertUnprocessable()->assertJsonValidationErrors('week');
+        $this->getJson(route('training-sessions.index', ['gym' => $gym, 'week' => '2026-12-07', 'date' => '2026-12-07']))
+            ->assertUnprocessable()->assertJsonValidationErrors('date');
+    }
+
     public function test_guest_cannot_consult_sessions(): void
     {
         $session = TrainingSession::factory()->create();

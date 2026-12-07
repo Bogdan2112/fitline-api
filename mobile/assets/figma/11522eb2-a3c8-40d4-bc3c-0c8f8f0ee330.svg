@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="319" height="150" viewBox="0 0 319 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Grafic editabil / greutate maxim&#196;&#131;">
+<g id="Vector">
+<path d="M8 30H311ZM8 75H311ZM8 120H311Z" fill="black"/>
+<path d="M8 30H311M8 75H311M8 120H311" stroke="#E6EAE5"/>
+</g>
+<path id="Vector_2" d="M12 119L108 86L207 58L307 28V130H12V119Z" fill="#E3EEE6"/>
+<path id="Vector_3" d="M12 119L108 86L207 58L307 28" stroke-width="2.5" stroke="#166534"/>
+<g id="Group">
+<path id="Vector_4" d="M12 123C14.2091 123 16 121.209 16 119C16 116.791 14.2091 115 12 115C9.79086 115 8 116.791 8 119C8 121.209 9.79086 123 12 123Z" fill="white" stroke-width="2" stroke="#166534"/>
+<path id="Vector_5" d="M108 90C110.209 90 112 88.2091 112 86C112 83.7909 110.209 82 108 82C105.791 82 104 83.7909 104 86C104 88.2091 105.791 90 108 90Z" fill="white" stroke-width="2" stroke="#166534"/>
+<path id="Vector_6" d="M207 62C209.209 62 211 60.2091 211 58C211 55.7909 209.209 54 207 54C204.791 54 203 55.7909 203 58C203 60.2091 204.791 62 207 62Z" fill="white" stroke-width="2" stroke="#166534"/>
+<path id="Vector_7" d="M307 32C309.209 32 311 30.2091 311 28C311 25.7909 309.209 24 307 24C304.791 24 303 25.7909 303 28C303 30.2091 304.791 32 307 32Z" fill="white" stroke-width="2" stroke="#166534"/>
+</g>
+</g>
+</svg>

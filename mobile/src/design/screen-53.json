@@ -1,0 +1,650 @@
+{"kind":"view","id":"134:7066","name":"53 / Calendar activitate","style":{"flexDirection":"column","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","alignItems":"flex-start","overflow":"hidden","borderRadius":36,"width":"100%","height":"100%"},
+  "children": [
+    {"kind":"view","id":"134:7067","name":"Lovable / Extension / Header","style":{"flexDirection":"row","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","gap":12,"height":64,"alignItems":"center","paddingHorizontal":20,"flexShrink":0,"width":393},
+      "children": [
+        {"kind":"view","id":"I134:7067;131:5738","name":"Lovable / Button / Back / 9","style":{"backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","borderRadius":999,"flexShrink":0,"width":44,"height":44},"action":true,
+          "children": [
+            {"kind":"view","id":"114:1649","name":"Lovable / Icon / 01","style":{"position":"absolute","left":11,"width":20,"height":20,"top":11},
+              "children": [
+                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"ef972f3a-8c04-4055-a82c-9bbdb53d2fab.svg"}
+              ]
+            }
+          ]
+        },
+        {"kind":"text","id":"I134:7067;131:5741","style":{"flexGrow":1,"flexShrink":0,"flexBasis":0,"fontFamily":"JakartaBold","minWidth":1,"fontSize":18,"color":"#0f1f17"},
+          "children": [
+            "Progres"
+          ]
+        },
+        {"kind":"view","id":"I134:7067;131:5742","name":"Container","style":{"flexDirection":"row","gap":6,"height":26,"alignItems":"center","flexShrink":0,"width":73},
+          "children": [
+            {"kind":"view","id":"I134:7067;131:5743","name":"Text","style":{"flexDirection":"row","gap":3,"alignItems":"center","flexShrink":0},
+              "children": [
+                {"kind":"view","id":"I134:7067;131:5744","name":"Text","style":{"backgroundColor":"#166534","height":14,"borderRadius":999,"flexShrink":0,"width":5}},
+                {"kind":"view","id":"I134:7067;131:5745","name":"Text","style":{"backgroundColor":"#166534","height":22,"borderRadius":999,"flexShrink":0,"width":5}},
+                {"kind":"view","id":"I134:7067;131:5746","name":"Text","style":{"backgroundColor":"#166534","height":14,"borderRadius":999,"flexShrink":0,"width":5}}
+              ]
+            },
+            {"kind":"view","id":"I134:7067;131:5747","name":"Text","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0},
+              "children": [
+                {"kind":"text","id":"I134:7067;131:5748","style":{"fontFamily":"JakartaExtraBold","lineHeight":25.5,"textTransform":"lowercase","flexShrink":0,"fontSize":17,"color":"#000","letterSpacing":-0.425},
+                  "children": [
+                    "fitline"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {"kind":"view","id":"134:7079","name":"Conținut / derulare verticală","style":{"flexDirection":"column","backgroundColor":"#f9faf8","gap":20,"alignItems":"flex-start","minHeight":713,"overflow":"hidden","paddingBottom":28,"paddingTop":20,"paddingHorizontal":20,"flexShrink":0,"width":393},
+      "children": [
+        {"kind":"view","id":"145:7838","name":"Progres / Secțiuni","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":4,"height":44,"alignItems":"center","overflow":"hidden","padding":4,"borderRadius":999,"flexShrink":0,"width":351},
+          "children": [
+            {"kind":"view","id":"145:7839","name":"Rezumat","style":{"flexDirection":"row","backgroundColor":"white","height":36,"alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":999,"flexShrink":0,"width":111.667},"action":true,
+              "children": [
+                {"kind":"text","id":"145:7840","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":103.667},
+                  "children": [
+                    "Rezumat"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"145:7841","name":"Exerciții","style":{"flexDirection":"row","backgroundColor":"white","height":36,"alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":999,"flexShrink":0,"width":111.667},"action":true,
+              "children": [
+                {"kind":"text","id":"145:7842","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":103.667},
+                  "children": [
+                    "Exerciții"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"145:7843","name":"Activitate","style":{"flexDirection":"row","backgroundColor":"#166534","height":36,"alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":999,"flexShrink":0,"width":111.667},
+              "children": [
+                {"kind":"text","id":"145:7844","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":12,"color":"white","textAlign":"center","width":103.667},
+                  "children": [
+                    "Activitate"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"text","id":"134:7080","style":{"fontFamily":"JakartaExtraBold","flexShrink":0,"fontSize":26,"color":"#0f1f17","width":351},
+          "children": [
+            "Noiembrie 2026"
+          ]
+        },
+        {"kind":"text","id":"134:7081","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":14,"color":"#6b7a71","width":351},
+          "children": [
+            "Antrenamentele și clasele, într-un singur loc."
+          ]
+        },
+        {"kind":"view","id":"134:7082","name":"Card","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":12,"alignItems":"flex-start","overflow":"hidden","padding":16,"borderRadius":24,"flexShrink":0,"width":351},
+          "children": [
+            {"kind":"view","id":"134:7083","name":"Frame","style":{"flexDirection":"row","fontFamily":"JakartaBold","gap":3,"alignItems":"center","overflow":"hidden","flexShrink":0,"fontSize":11,"color":"#6b7a71","textAlign":"center","width":319},
+              "children": [
+                {"kind":"text","id":"134:7084","style":{"flexShrink":0,"width":43},
+                  "children": [
+                    "L"
+                  ]
+                },
+                {"kind":"text","id":"134:7085","style":{"flexShrink":0,"width":43},
+                  "children": [
+                    "M"
+                  ]
+                },
+                {"kind":"text","id":"134:7086","style":{"flexShrink":0,"width":43},
+                  "children": [
+                    "M"
+                  ]
+                },
+                {"kind":"text","id":"134:7087","style":{"flexShrink":0,"width":43},
+                  "children": [
+                    "J"
+                  ]
+                },
+                {"kind":"text","id":"134:7088","style":{"flexShrink":0,"width":43},
+                  "children": [
+                    "V"
+                  ]
+                },
+                {"kind":"text","id":"134:7089","style":{"flexShrink":0,"width":43},
+                  "children": [
+                    "S"
+                  ]
+                },
+                {"kind":"text","id":"134:7090","style":{"flexShrink":0,"width":43},
+                  "children": [
+                    "D"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"134:7091","name":"Frame","style":{"flexDirection":"row","gap":3,"alignItems":"center","overflow":"hidden","flexShrink":0,"width":319},
+              "children": [
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31}}
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31}}
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31}}
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31}}
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31}}
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31}}
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31},
+                      "children": [
+                        "1"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"134:7106","name":"Frame","style":{"flexDirection":"row","gap":3,"alignItems":"center","overflow":"hidden","flexShrink":0,"width":319},
+              "children": [
+                {"kind":"view","id":"134:6902","name":"Lovable / Extension / Calendar / Activity","style":{"flexDirection":"row","backgroundColor":"#e3eee6","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6903","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":12,"color":"#14532d","textAlign":"center","width":31},
+                      "children": [
+                        "2"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31},
+                      "children": [
+                        "3"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6902","name":"Lovable / Extension / Calendar / Activity","style":{"flexDirection":"row","backgroundColor":"#e3eee6","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6903","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":12,"color":"#14532d","textAlign":"center","width":31},
+                      "children": [
+                        "4"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31},
+                      "children": [
+                        "5"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6902","name":"Lovable / Extension / Calendar / Activity","style":{"flexDirection":"row","backgroundColor":"#e3eee6","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6903","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":12,"color":"#14532d","textAlign":"center","width":31},
+                      "children": [
+                        "6"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31},
+                      "children": [
+                        "7"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31},
+                      "children": [
+                        "8"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"134:7121","name":"Frame","style":{"flexDirection":"row","gap":3,"alignItems":"center","overflow":"hidden","flexShrink":0,"width":319},
+              "children": [
+                {"kind":"view","id":"134:6902","name":"Lovable / Extension / Calendar / Activity","style":{"flexDirection":"row","backgroundColor":"#e3eee6","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6903","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":12,"color":"#14532d","textAlign":"center","width":31},
+                      "children": [
+                        "9"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31},
+                      "children": [
+                        "10"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6902","name":"Lovable / Extension / Calendar / Activity","style":{"flexDirection":"row","backgroundColor":"#e3eee6","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6903","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":12,"color":"#14532d","textAlign":"center","width":31},
+                      "children": [
+                        "11"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31},
+                      "children": [
+                        "12"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6902","name":"Lovable / Extension / Calendar / Activity","style":{"flexDirection":"row","backgroundColor":"#e3eee6","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6903","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":12,"color":"#14532d","textAlign":"center","width":31},
+                      "children": [
+                        "13"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31},
+                      "children": [
+                        "14"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31},
+                      "children": [
+                        "15"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"134:7136","name":"Frame","style":{"flexDirection":"row","gap":3,"alignItems":"center","overflow":"hidden","flexShrink":0,"width":319},
+              "children": [
+                {"kind":"view","id":"134:6902","name":"Lovable / Extension / Calendar / Activity","style":{"flexDirection":"row","backgroundColor":"#e3eee6","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6903","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":12,"color":"#14532d","textAlign":"center","width":31},
+                      "children": [
+                        "16"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31},
+                      "children": [
+                        "17"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6902","name":"Lovable / Extension / Calendar / Activity","style":{"flexDirection":"row","backgroundColor":"#e3eee6","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6903","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":12,"color":"#14532d","textAlign":"center","width":31},
+                      "children": [
+                        "18"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31},
+                      "children": [
+                        "19"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6902","name":"Lovable / Extension / Calendar / Activity","style":{"flexDirection":"row","backgroundColor":"#e3eee6","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6903","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":12,"color":"#14532d","textAlign":"center","width":31},
+                      "children": [
+                        "20"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31},
+                      "children": [
+                        "21"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31},
+                      "children": [
+                        "22"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"134:7151","name":"Frame","style":{"flexDirection":"row","gap":3,"alignItems":"center","overflow":"hidden","flexShrink":0,"width":319},
+              "children": [
+                {"kind":"view","id":"134:6904","name":"Lovable / Extension / Calendar / Selected","style":{"flexDirection":"row","backgroundColor":"#166534","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6905","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":12,"color":"white","textAlign":"center","width":31},
+                      "children": [
+                        "23"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31},
+                      "children": [
+                        "24"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6902","name":"Lovable / Extension / Calendar / Activity","style":{"flexDirection":"row","backgroundColor":"#e3eee6","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6903","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":12,"color":"#14532d","textAlign":"center","width":31},
+                      "children": [
+                        "25"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31},
+                      "children": [
+                        "26"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31},
+                      "children": [
+                        "27"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31},
+                      "children": [
+                        "28"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31},
+                      "children": [
+                        "29"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"135:7569","name":"30 noiembrie","style":{"flexDirection":"row","gap":3,"alignItems":"flex-start","overflow":"hidden","flexShrink":0,"width":319},
+              "children": [
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31},
+                      "children": [
+                        "30"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31}}
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31}}
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31}}
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31}}
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31}}
+                  ]
+                },
+                {"kind":"view","id":"134:6900","name":"Lovable / Extension / Calendar / Default","style":{"flexDirection":"row","backgroundColor":"white","height":40,"alignItems":"center","justifyContent":"center","borderRadius":12,"flexShrink":0,"width":43},
+                  "children": [
+                    {"kind":"text","id":"134:6901","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","textAlign":"center","width":31}}
+                  ]
+                }
+              ]
+            },
+            {"kind":"text","id":"134:7166","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":11,"color":"#6b7a71","width":319},
+              "children": [
+                "Evidențiat: zile cu activitate · Selectat: 23 nov."
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"134:7167","name":"Luni, 23 noiembrie","style":{"flexDirection":"column","gap":12,"alignItems":"flex-start","overflow":"hidden","flexShrink":0,"width":351},
+          "children": [
+            {"kind":"text","id":"134:7168","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":18,"color":"#0f1f17","width":351},
+              "children": [
+                "Luni, 23 noiembrie"
+              ]
+            },
+            {"kind":"view","id":"131:5759","name":"Lovable / Extension / List row","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":12,"height":100,"alignItems":"center","minHeight":82,"paddingHorizontal":16,"paddingVertical":14,"borderRadius":24,"flexShrink":0,"width":351},"action":true,
+              "children": [
+                {"kind":"view","id":"131:5760","name":"Icon circle","style":{"flexDirection":"row","backgroundColor":"#e3eee6","alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":999,"flexShrink":0,"width":40,"height":40},
+                  "children": [
+                    {"kind":"view","id":"131:5725","name":"Lovable / Extension / Icon / dumbbell","style":{"flexShrink":0,"width":20,"height":20},
+                      "children": [
+                        {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"45d2aefa-5424-47f2-b9ad-0cf6d7ed4bc8.svg"}
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"131:5763","name":"Text","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":3,"alignItems":"flex-start","minWidth":1,"overflow":"hidden"},
+                  "children": [
+                    {"kind":"text","id":"131:5764","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":14,"color":"#0f1f17","width":"100%"},
+                      "children": [
+                        "Upper body A"
+                      ]
+                    },
+                    {"kind":"text","id":"131:5765","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":12,"color":"#6b7a71","width":"100%"},
+                      "children": [
+                        "Antrenament salvat · 48 min · 3.690 kg"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"131:5736","name":"Lovable / Extension / Icon / arrow","style":{"flexShrink":0,"width":20,"height":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"f5577092-5ece-4e25-bac6-d6f5f858d60d.svg"}
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"131:5759","name":"Lovable / Extension / List row","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":12,"height":100,"alignItems":"center","minHeight":82,"paddingHorizontal":16,"paddingVertical":14,"borderRadius":24,"flexShrink":0,"width":351},"action":true,
+              "children": [
+                {"kind":"view","id":"131:5760","name":"Icon circle","style":{"flexDirection":"row","backgroundColor":"#e3eee6","alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":999,"flexShrink":0,"width":40,"height":40},
+                  "children": [
+                    {"kind":"view","id":"131:5725","name":"Lovable / Extension / Icon / dumbbell","style":{"flexShrink":0,"width":20,"height":20},
+                      "children": [
+                        {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"45d2aefa-5424-47f2-b9ad-0cf6d7ed4bc8.svg"}
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"131:5763","name":"Text","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":3,"alignItems":"flex-start","minWidth":1,"overflow":"hidden"},
+                  "children": [
+                    {"kind":"text","id":"131:5764","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":14,"color":"#0f1f17","width":"100%"},
+                      "children": [
+                        "Vizită Fitline Arena Titan"
+                      ]
+                    },
+                    {"kind":"text","id":"131:5765","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":12,"color":"#6b7a71","width":"100%"},
+                      "children": [
+                        "Acces sală · 14:05–15:30"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"131:5736","name":"Lovable / Extension / Icon / arrow","style":{"flexShrink":0,"width":20,"height":20},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"f5577092-5ece-4e25-bac6-d6f5f858d60d.svg"}
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"131:5755","name":"Lovable / Extension / Notice","style":{"flexDirection":"row","backgroundColor":"#e3eee6","gap":10,"height":100,"alignItems":"flex-start","paddingHorizontal":14,"paddingVertical":12,"borderRadius":16,"flexShrink":0,"width":351},
+          "children": [
+            {"kind":"view","id":"131:5715","name":"Lovable / Extension / Icon / check","style":{"flexShrink":0,"width":20,"height":20},
+              "children": [
+                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"5d501988-5d3d-457c-a3b8-0921312340cf.svg"}
+              ]
+            },
+            {"kind":"text","id":"131:5758","style":{"flexGrow":1,"flexShrink":0,"flexBasis":0,"fontFamily":"JakartaMedium","minWidth":1,"fontSize":13,"color":"#14532d"},
+              "children": [
+                "Timpul de vizită este separat de durata cronometrată a antrenamentului."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {"kind":"view","id":"134:7191","name":"Lovable / Navigation / 6","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","boxShadow":"0px -6px 10px rgba(20,83,45,0.18)","height":75,"alignItems":"flex-start","paddingBottom":24,"paddingTop":6,"paddingHorizontal":8,"borderTopLeftRadius":18,"borderTopRightRadius":18,"flexShrink":0,"width":393},"action":true,
+      "children": [
+        {"kind":"view","id":"I134:7191;115:2162","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+          "children": [
+            {"kind":"view","id":"114:1717","name":"Lovable / Icon / 08","style":{"height":18,"flexShrink":0,"width":20},
+              "children": [
+                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"6aebaacb-6dc7-42a9-9448-3b097b2276a9.svg"}
+              ]
+            },
+            {"kind":"text","id":"I134:7191;115:2164","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+              "children": [
+                "Acasă"
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"I134:7191;115:2165","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+          "children": [
+            {"kind":"view","id":"114:1735","name":"Lovable / Icon / 09","style":{"height":18,"flexShrink":0,"width":20},
+              "children": [
+                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"5152fba9-9f99-4aa9-a133-1054c26dd58d.svg"}
+              ]
+            },
+            {"kind":"text","id":"I134:7191;115:2167","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+              "children": [
+                "Clase"
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"I134:7191;115:2168","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+          "children": [
+            {"kind":"view","id":"114:1765","name":"Lovable / Icon / 10","style":{"height":18,"flexShrink":0,"width":20},
+              "children": [
+                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"d97d8ca7-3321-471b-b504-5092294904b9.svg"}
+              ]
+            },
+            {"kind":"text","id":"I134:7191;115:2170","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+              "children": [
+                "Jurnal"
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"I134:7191;115:2171","name":"Link","style":{"flexDirection":"column","backgroundColor":"#e3eee6","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+          "children": [
+            {"kind":"view","id":"114:1937","name":"Lovable / Icon / 20","style":{"height":18,"flexShrink":0,"width":20},
+              "children": [
+                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"1f80122c-0d8c-464a-b695-8c54d3aa9269.svg"}
+              ]
+            },
+            {"kind":"text","id":"I134:7191;115:2173","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#14532d","textAlign":"left"},
+              "children": [
+                "Progres"
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"I134:7191;115:2174","name":"Link","style":{"flexDirection":"column","flexGrow":1,"flexShrink":0,"flexBasis":0,"gap":4,"height":44,"alignItems":"center","justifyContent":"center","minWidth":1,"paddingVertical":6,"borderRadius":14},
+          "children": [
+            {"kind":"view","id":"114:1801","name":"Lovable / Icon / 12","style":{"height":18,"flexShrink":0,"width":20},
+              "children": [
+                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"2fae418b-7d38-4813-ae39-8e906db49354.svg"}
+              ]
+            },
+            {"kind":"text","id":"I134:7191;115:2176","style":{"fontFamily":"JakartaSemiBold","lineHeight":10,"flexShrink":0,"fontSize":10,"color":"#6b7a71","textAlign":"left"},
+              "children": [
+                "Profil"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

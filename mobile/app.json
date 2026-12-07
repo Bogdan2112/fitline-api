@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Fitline",
+    "slug": "fitline-mobile",
+    "scheme": "fitline",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "app.fitline.mobile",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "app.fitline.mobile"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font",
+      "expo-image"
+    ]
+  }
+}

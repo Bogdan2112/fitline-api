@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\Gym;
+use App\Models\TrainingSchedule;
+use App\Models\TrainingSession;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
@@ -11,6 +13,25 @@ use Tests\TestCase;
 class GymApiTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_gym_presents_only_its_active_recurring_schedule_without_session_availability(): void
+    {
+        $gym = Gym::factory()->create();
+        $later = TrainingSchedule::factory()->for($gym)->create(['day_of_week' => 2, 'starts_at' => '18:30:00']);
+        $first = TrainingSchedule::factory()->for($gym)->create(['day_of_week' => 1, 'starts_at' => '07:30:00', 'duration_minutes' => 50]);
+        TrainingSchedule::factory()->for($gym)->create(['is_active' => false]);
+        TrainingSchedule::factory()->create();
+        TrainingSession::factory()->for($gym)->create(['name' => 'One-off session']);
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->getJson(route('gyms.show', $gym))->assertOk()
+            ->assertJsonPath('data.weekly_schedule.*.id', [$first->id, $later->id])
+            ->assertJsonPath('data.weekly_schedule.0.starts_at', '07:30')
+            ->assertJsonPath('data.weekly_schedule.0.duration_minutes', 50)
+            ->assertJsonMissingPath('data.weekly_schedule.0.capacity')
+            ->assertJsonMissingPath('data.weekly_schedule.0.available_places')
+            ->assertJsonMissingPath('data.weekly_schedule.0.bookings_count');
+    }
 
     public function test_guest_cannot_view_gyms(): void
     {

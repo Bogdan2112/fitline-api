@@ -1,0 +1,407 @@
+{"kind":"view","id":"132:6016","name":"20 / Antrenament activ","style":{"flexDirection":"column","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","alignItems":"flex-start","overflow":"hidden","borderRadius":36,"width":"100%","height":"100%"},
+  "children": [
+    {"kind":"view","id":"131:5737","name":"Lovable / Extension / Header","style":{"flexDirection":"row","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","gap":12,"height":64,"alignItems":"center","paddingHorizontal":20,"flexShrink":0,"width":393},
+      "children": [
+        {"kind":"view","id":"115:2322","name":"Lovable / Button / Back / 9","style":{"backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","borderRadius":999,"flexShrink":0,"width":44,"height":44},
+          "children": [
+            {"kind":"view","id":"114:1649","name":"Lovable / Icon / 01","style":{"position":"absolute","left":11,"width":20,"height":20,"top":11},
+              "children": [
+                {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"ef972f3a-8c04-4055-a82c-9bbdb53d2fab.svg"}
+              ]
+            }
+          ]
+        },
+        {"kind":"text","id":"131:5741","style":{"flexGrow":1,"flexShrink":0,"flexBasis":0,"fontFamily":"JakartaBold","minWidth":1,"fontSize":18,"color":"#0f1f17"},
+          "children": [
+            "Antrenament activ"
+          ]
+        },
+        {"kind":"view","id":"131:5742","name":"Container","style":{"flexDirection":"row","gap":6,"height":26,"alignItems":"center","flexShrink":0,"width":73},
+          "children": [
+            {"kind":"view","id":"131:5743","name":"Text","style":{"flexDirection":"row","gap":3,"alignItems":"center","flexShrink":0},
+              "children": [
+                {"kind":"view","id":"131:5744","name":"Text","style":{"backgroundColor":"#166534","height":14,"borderRadius":999,"flexShrink":0,"width":5}},
+                {"kind":"view","id":"131:5745","name":"Text","style":{"backgroundColor":"#166534","height":22,"borderRadius":999,"flexShrink":0,"width":5}},
+                {"kind":"view","id":"131:5746","name":"Text","style":{"backgroundColor":"#166534","height":14,"borderRadius":999,"flexShrink":0,"width":5}}
+              ]
+            },
+            {"kind":"view","id":"131:5747","name":"Text","style":{"flexDirection":"column","alignItems":"flex-start","flexShrink":0},
+              "children": [
+                {"kind":"text","id":"131:5748","style":{"fontFamily":"JakartaExtraBold","lineHeight":25.5,"textTransform":"lowercase","flexShrink":0,"fontSize":17,"color":"#000","letterSpacing":-0.425},
+                  "children": [
+                    "fitline"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {"kind":"view","id":"132:6029","name":"Conținut / derulare verticală","style":{"flexDirection":"column","backgroundColor":"#f9faf8","gap":20,"alignItems":"flex-start","minHeight":788,"overflow":"hidden","paddingBottom":28,"paddingTop":20,"paddingHorizontal":20,"flexShrink":0,"width":393},
+      "children": [
+        {"kind":"view","id":"132:6030","name":"Hero / 00:28:42","style":{"flexDirection":"column","backgroundColor":"#14532d","gap":12,"alignItems":"flex-start","overflow":"hidden","paddingHorizontal":16,"paddingVertical":22,"borderRadius":24,"flexShrink":0,"width":351},
+          "children": [
+            {"kind":"text","id":"132:6031","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":12,"color":"#e3eee6","width":319},
+              "children": [
+                "Upper body A · Revenire la sală"
+              ]
+            },
+            {"kind":"text","id":"132:6032","style":{"fontFamily":"JakartaExtraBold","flexShrink":0,"fontSize":26,"color":"white","width":319},
+              "children": [
+                "00:28:42"
+              ]
+            },
+            {"kind":"text","id":"132:6033","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":13,"color":"#e3eee6","width":319},
+              "children": [
+                "Cronometrul înregistrează doar antrenamentul."
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"132:6034","name":"Frame","style":{"flexDirection":"row","gap":12,"alignItems":"center","overflow":"hidden","flexShrink":0},
+          "children": [
+            {"kind":"view","id":"131:5749","name":"Lovable / Extension / Button secondary","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":48,"alignItems":"center","justifyContent":"center","paddingHorizontal":20,"borderRadius":999,"flexShrink":0,"width":169.5},
+              "children": [
+                {"kind":"text","id":"131:5750","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":15,"color":"#14532d"},
+                  "children": [
+                    "Pauză"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"115:1842","name":"Lovable / Button / Primary","style":{"flexDirection":"row","backgroundColor":"#166534","boxShadow":"0px 6px 7px rgba(20,83,45,0.7)","height":48,"alignItems":"center","justifyContent":"center","paddingHorizontal":20,"borderRadius":999,"flexShrink":0,"width":169.5},
+              "children": [
+                {"kind":"text","id":"115:1843","style":{"fontFamily":"JakartaSemiBold","lineHeight":22.5,"flexShrink":0,"fontSize":15,"color":"white","textAlign":"center"},
+                  "children": [
+                    "Finalizează"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"131:5771","name":"Lovable / Extension / Exercise card","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":12,"alignItems":"flex-start","padding":16,"borderRadius":24,"flexShrink":0,"width":351},
+          "children": [
+            {"kind":"text","id":"131:5772","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":16,"color":"#0f1f17","width":319},
+              "children": [
+                "Împins la bancă orizontală"
+              ]
+            },
+            {"kind":"text","id":"131:5773","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","width":319},
+              "children": [
+                "Piept · Bară olimpică"
+              ]
+            },
+            {"kind":"view","id":"131:5774","name":"Table headings","style":{"flexDirection":"row","fontFamily":"JakartaBold","gap":14,"alignItems":"flex-start","overflow":"hidden","flexShrink":0,"fontSize":10,"color":"#6b7a71","width":319},
+              "children": [
+                {"kind":"text","id":"131:5775","style":{"flexShrink":0,"width":24},
+                  "children": [
+                    "SET"
+                  ]
+                },
+                {"kind":"text","id":"131:5776","style":{"flexShrink":0,"width":87},
+                  "children": [
+                    "ANTERIOR"
+                  ]
+                },
+                {"kind":"text","id":"131:5777","style":{"flexShrink":0,"width":64},
+                  "children": [
+                    "KG"
+                  ]
+                },
+                {"kind":"text","id":"131:5778","style":{"flexShrink":0,"width":64},
+                  "children": [
+                    "REP"
+                  ]
+                },
+                {"kind":"text","id":"131:5779","style":{"flexShrink":0,"width":24},
+                  "children": [
+                    "​"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"131:5780","name":"Set 1","style":{"flexDirection":"row","gap":14,"height":44,"alignItems":"center","overflow":"hidden","flexShrink":0,"width":319},
+              "children": [
+                {"kind":"text","id":"131:5781","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":13,"color":"#0f1f17","width":24},
+                  "children": [
+                    "1"
+                  ]
+                },
+                {"kind":"text","id":"131:5782","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":12,"color":"#6b7a71","width":87},
+                  "children": [
+                    "65 kg × 8"
+                  ]
+                },
+                {"kind":"view","id":"131:5783","name":"Value","style":{"flexDirection":"row","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","height":40,"alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":12,"flexShrink":0,"width":64},
+                  "children": [
+                    {"kind":"text","id":"131:5784","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":14,"color":"#0f1f17"},
+                      "children": [
+                        "65"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"131:5785","name":"Value","style":{"flexDirection":"row","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","height":40,"alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":12,"flexShrink":0,"width":64},
+                  "children": [
+                    {"kind":"text","id":"131:5786","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":14,"color":"#0f1f17"},
+                      "children": [
+                        "8"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"131:5789","name":"Set 2","style":{"flexDirection":"row","gap":14,"height":44,"alignItems":"center","overflow":"hidden","flexShrink":0,"width":319},
+              "children": [
+                {"kind":"text","id":"131:5790","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":13,"color":"#0f1f17","width":24},
+                  "children": [
+                    "2"
+                  ]
+                },
+                {"kind":"text","id":"131:5791","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":12,"color":"#6b7a71","width":87},
+                  "children": [
+                    "65 kg × 6"
+                  ]
+                },
+                {"kind":"view","id":"131:5792","name":"Value","style":{"flexDirection":"row","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","height":40,"alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":12,"flexShrink":0,"width":64},
+                  "children": [
+                    {"kind":"text","id":"131:5793","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":14,"color":"#0f1f17"},
+                      "children": [
+                        "65"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"131:5794","name":"Value","style":{"flexDirection":"row","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","height":40,"alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":12,"flexShrink":0,"width":64},
+                  "children": [
+                    {"kind":"text","id":"131:5795","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":14,"color":"#0f1f17"},
+                      "children": [
+                        "6"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"131:5798","name":"Set 3","style":{"flexDirection":"row","gap":14,"height":44,"alignItems":"center","overflow":"hidden","flexShrink":0,"width":319},
+              "children": [
+                {"kind":"text","id":"131:5799","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":13,"color":"#0f1f17","width":24},
+                  "children": [
+                    "3"
+                  ]
+                },
+                {"kind":"text","id":"131:5800","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":12,"color":"#6b7a71","width":87},
+                  "children": [
+                    "60 kg × 10"
+                  ]
+                },
+                {"kind":"view","id":"131:5801","name":"Value","style":{"flexDirection":"row","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","height":40,"alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":12,"flexShrink":0,"width":64},
+                  "children": [
+                    {"kind":"text","id":"131:5802","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":14,"color":"#0f1f17"},
+                      "children": [
+                        "60"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"131:5803","name":"Value","style":{"flexDirection":"row","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","height":40,"alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":12,"flexShrink":0,"width":64},
+                  "children": [
+                    {"kind":"text","id":"131:5804","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":14,"color":"#0f1f17"},
+                      "children": [
+                        "10"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"131:5807","name":"Add set","style":{"flexDirection":"row","backgroundColor":"#e3eee6","gap":8,"height":44,"alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":999,"flexShrink":0,"width":319},
+              "children": [
+                {"kind":"view","id":"131:5718","name":"Lovable / Extension / Icon / plus","style":{"flexShrink":0,"width":18,"height":18},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"a86bb480-9639-4753-b31f-a60edd09371a.svg"}
+                  ]
+                },
+                {"kind":"text","id":"131:5810","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":13,"color":"#14532d"},
+                  "children": [
+                    "Adaugă set"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"131:5771","name":"Lovable / Extension / Exercise card","style":{"flexDirection":"column","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","gap":12,"alignItems":"flex-start","padding":16,"borderRadius":24,"flexShrink":0,"width":351},
+          "children": [
+            {"kind":"text","id":"131:5772","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":16,"color":"#0f1f17","width":319},
+              "children": [
+                "Ramat la cablu"
+              ]
+            },
+            {"kind":"text","id":"131:5773","style":{"fontFamily":"JakartaMedium","flexShrink":0,"fontSize":12,"color":"#6b7a71","width":319},
+              "children": [
+                "Spate · Aparat cabluri"
+              ]
+            },
+            {"kind":"view","id":"131:5774","name":"Table headings","style":{"flexDirection":"row","fontFamily":"JakartaBold","gap":14,"alignItems":"flex-start","overflow":"hidden","flexShrink":0,"fontSize":10,"color":"#6b7a71","width":319},
+              "children": [
+                {"kind":"text","id":"131:5775","style":{"flexShrink":0,"width":24},
+                  "children": [
+                    "SET"
+                  ]
+                },
+                {"kind":"text","id":"131:5776","style":{"flexShrink":0,"width":87},
+                  "children": [
+                    "ANTERIOR"
+                  ]
+                },
+                {"kind":"text","id":"131:5777","style":{"flexShrink":0,"width":64},
+                  "children": [
+                    "KG"
+                  ]
+                },
+                {"kind":"text","id":"131:5778","style":{"flexShrink":0,"width":64},
+                  "children": [
+                    "REP"
+                  ]
+                },
+                {"kind":"text","id":"131:5779","style":{"flexShrink":0,"width":24},
+                  "children": [
+                    "​"
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"131:5780","name":"Set 1","style":{"flexDirection":"row","gap":14,"height":44,"alignItems":"center","overflow":"hidden","flexShrink":0,"width":319},
+              "children": [
+                {"kind":"text","id":"131:5781","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":13,"color":"#0f1f17","width":24},
+                  "children": [
+                    "1"
+                  ]
+                },
+                {"kind":"text","id":"131:5782","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":12,"color":"#6b7a71","width":87},
+                  "children": [
+                    "55 kg × 10"
+                  ]
+                },
+                {"kind":"view","id":"131:5783","name":"Value","style":{"flexDirection":"row","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","height":40,"alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":12,"flexShrink":0,"width":64},
+                  "children": [
+                    {"kind":"text","id":"131:5784","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":14,"color":"#0f1f17"},
+                      "children": [
+                        "55"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"131:5785","name":"Value","style":{"flexDirection":"row","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","height":40,"alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":12,"flexShrink":0,"width":64},
+                  "children": [
+                    {"kind":"text","id":"131:5786","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":14,"color":"#0f1f17"},
+                      "children": [
+                        "10"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"131:5789","name":"Set 2","style":{"flexDirection":"row","gap":14,"height":44,"alignItems":"center","overflow":"hidden","flexShrink":0,"width":319},
+              "children": [
+                {"kind":"text","id":"131:5790","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":13,"color":"#0f1f17","width":24},
+                  "children": [
+                    "2"
+                  ]
+                },
+                {"kind":"text","id":"131:5791","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":12,"color":"#6b7a71","width":87},
+                  "children": [
+                    "55 kg × 10"
+                  ]
+                },
+                {"kind":"view","id":"131:5792","name":"Value","style":{"flexDirection":"row","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","height":40,"alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":12,"flexShrink":0,"width":64},
+                  "children": [
+                    {"kind":"text","id":"131:5793","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":14,"color":"#0f1f17"},
+                      "children": [
+                        "55"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"131:5794","name":"Value","style":{"flexDirection":"row","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","height":40,"alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":12,"flexShrink":0,"width":64},
+                  "children": [
+                    {"kind":"text","id":"131:5795","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":14,"color":"#0f1f17"},
+                      "children": [
+                        "10"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"131:5798","name":"Set 3","style":{"flexDirection":"row","gap":14,"height":44,"alignItems":"center","overflow":"hidden","flexShrink":0,"width":319},
+              "children": [
+                {"kind":"text","id":"131:5799","style":{"fontFamily":"JakartaBold","flexShrink":0,"fontSize":13,"color":"#0f1f17","width":24},
+                  "children": [
+                    "3"
+                  ]
+                },
+                {"kind":"text","id":"131:5800","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":12,"color":"#6b7a71","width":87},
+                  "children": [
+                    "55 kg × 8"
+                  ]
+                },
+                {"kind":"view","id":"131:5801","name":"Value","style":{"flexDirection":"row","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","height":40,"alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":12,"flexShrink":0,"width":64},
+                  "children": [
+                    {"kind":"text","id":"131:5802","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":14,"color":"#0f1f17"},
+                      "children": [
+                        "55"
+                      ]
+                    }
+                  ]
+                },
+                {"kind":"view","id":"131:5803","name":"Value","style":{"flexDirection":"row","backgroundColor":"#f9faf8","borderWidth":1,"borderColor":"#e6eae5","height":40,"alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":12,"flexShrink":0,"width":64},
+                  "children": [
+                    {"kind":"text","id":"131:5804","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":14,"color":"#0f1f17"},
+                      "children": [
+                        "8"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"kind":"view","id":"131:5807","name":"Add set","style":{"flexDirection":"row","backgroundColor":"#e3eee6","gap":8,"height":44,"alignItems":"center","justifyContent":"center","overflow":"hidden","borderRadius":999,"flexShrink":0,"width":319},
+              "children": [
+                {"kind":"view","id":"131:5718","name":"Lovable / Extension / Icon / plus","style":{"flexShrink":0,"width":18,"height":18},
+                  "children": [
+                    {"kind":"image","style":{"position":"absolute","left":0,"top":0,"right":0,"bottom":0,"width":"100%","height":"100%"},"asset":"a86bb480-9639-4753-b31f-a60edd09371a.svg"}
+                  ]
+                },
+                {"kind":"text","id":"131:5810","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":13,"color":"#14532d"},
+                  "children": [
+                    "Adaugă set"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"kind":"view","id":"131:5749","name":"Lovable / Extension / Button secondary","style":{"flexDirection":"row","backgroundColor":"white","borderWidth":1,"borderColor":"#e6eae5","height":48,"alignItems":"center","justifyContent":"center","paddingHorizontal":20,"borderRadius":999,"flexShrink":0,"width":351},
+          "children": [
+            {"kind":"text","id":"131:5750","style":{"fontFamily":"JakartaSemiBold","flexShrink":0,"fontSize":15,"color":"#14532d"},
+              "children": [
+                "Adaugă exercițiu"
+              ]
+            }
+          ]
+        },
+        {"kind":"text","id":"132:6121","style":{"fontFamily":"JakartaRegular","flexShrink":0,"fontSize":12,"color":"#6b7a71","width":351},
+          "children": [
+            "Seturile bifate intră în volumul antrenamentului."
+          ]
+        }
+      ]
+    }
+  ]
+}

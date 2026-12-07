@@ -12,6 +12,11 @@ class Workout extends Model
 
     protected $fillable = ['name'];
 
+    protected function casts(): array
+    {
+        return ['duration_seconds' => 'integer'];
+    }
+
     public function week()
     {
         return $this->belongsTo(Week::class);

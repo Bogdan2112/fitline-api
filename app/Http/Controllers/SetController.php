@@ -2,13 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Exercise;
-use App\Models\Set;
 use App\Http\Requests\StoreSetRequest;
 use App\Http\Requests\UpdateSetRequest;
+use App\Models\Exercise;
+use App\Models\Set;
 use Illuminate\Support\Facades\Gate;
-
 
 class SetController extends Controller
 {
@@ -32,10 +30,11 @@ class SetController extends Controller
         //     'kg' => 'required|numeric',
         //     'reps' => 'required|integer'
         // ]);
-        Gate::authorize('create', [Set::class, $exercise]); 
+        Gate::authorize('create', [Set::class, $exercise]);
+        abort_if($exercise->kind === 'cardio', 422, 'Pentru cardio se înregistrează durata, nu seturi cu greutăți.');
         $set = $exercise->sets()->create([
             'kg' => $request->kg,
-            'reps' => $request->reps
+            'reps' => $request->reps,
         ]);
 
         return response()->json($set, 201);
@@ -47,7 +46,8 @@ class SetController extends Controller
     public function show(Set $set)
     {
         Gate::authorize('view', $set);
-        return response()->json($set);   
+
+        return response()->json($set);
     }
 
     /**
@@ -63,13 +63,13 @@ class SetController extends Controller
         //     'reps' => 'sometimes|integer'
         // ]);
         Gate::authorize('update', $set);
-        if($request->has('kg')){
+        if ($request->has('kg')) {
             $set->kg = $request->kg;
         }
-        if($request->has('reps')){
+        if ($request->has('reps')) {
             $set->reps = $request->reps;
         }
-      
+
         $set->save();
 
         return response()->json($set);
@@ -84,7 +84,7 @@ class SetController extends Controller
         $set->delete();
 
         return response()->json([
-            'message' => 'Set deleted succesfully'
+            'message' => 'Set deleted succesfully',
         ]);
     }
 }

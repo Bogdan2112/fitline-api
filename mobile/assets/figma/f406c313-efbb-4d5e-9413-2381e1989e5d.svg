@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="72" height="18" viewBox="0 0 72 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Sistem">
+<path id="Vector" d="M1 15H4V11H1V15ZM6 15H9V8H6V15ZM11 15H14V5H11V15ZM16 15H19V1H16V15Z" fill="#10221A"/>
+<path id="Vector_2" d="M27 5C32.3333 0.333334 37.6667 0.333334 43 5M30 9C33.3333 6.33333 36.6667 6.33333 40 9M33 13C34.3333 11.6667 35.6667 11.6667 37 13" stroke-width="2" stroke="#10221A"/>
+<path id="Vector_3" d="M52 2H66C67.6569 2 69 3.34315 69 5V11C69 12.6569 67.6569 14 66 14H52C50.3431 14 49 12.6569 49 11V5C49 3.34315 50.3431 2 52 2Z" stroke="#10221A"/>
+<path id="Vector_4" d="M66 4H52C51.4477 4 51 4.44772 51 5V11C51 11.5523 51.4477 12 52 12H66C66.5523 12 67 11.5523 67 11V5C67 4.44772 66.5523 4 66 4Z" fill="#10221A"/>
+<g id="Vector_5">
+<path d="M71 6V10Z" fill="black"/>
+<path d="M71 6V10" stroke="#10221A"/>
+</g>
+</g>
+</svg>
