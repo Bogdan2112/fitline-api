@@ -1,14 +1,15 @@
 import { Image } from 'expo-image';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Linking, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, TextInput, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, TextInput, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { data, photoUrl } from './api';
 import { DesignFragment, DesignScreen } from './DesignScreen';
 import { designs } from './design';
+import { ExploreMap } from './ExploreMap';
 import { Segments } from './progress';
 import { Pagination } from './Pagination';
 import { usePagedResource } from './usePagedResource';
-import { useResource } from './useResource';
+import { useJsonResource, useResource } from './useResource';
 import { accessDescription, accessLabels, activeChips, categoryLabels, exploreQuery, money, sortLabels, withoutChip } from './exploreData';
 import { Button, Card, color, Copy, Empty, Notice, Row } from './ui';
 
@@ -110,28 +111,6 @@ function FilterSheet({ visible, close, mode, filters, apply, options, query }) {
     </View>
   </Modal>;
 }
-function MiniMap({ gyms, selected, select, mode, show }) {
-  const [error, setError] = useState('');
-  const chosen = gyms.find(gym => gym.id === selected) || gyms[0];
-  const spots = [[30, 18], [72, 16], [12, 38], [86, 38]];
-  const expand = () => {
-    const search = encodeURIComponent(`${chosen.address || chosen.name}, ${chosen.city}`);
-    void Linking.openURL(`https://www.google.com/maps/search/?api=1&query=${search}`).catch(() => setError('Nu putem deschide harta. Încearcă din nou.'));
-  };
-  if (!chosen) return null;
-  return <><View style={styles.map}>
-    <Image source={require('../assets/explore-map.svg')} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />
-    <Copy style={styles.mapLabel}>Schemă locații</Copy>
-    {gyms.slice(0, 4).map((gym, index) => <Pressable key={gym.id} accessibilityRole="button" accessibilityLabel={`Selectează ${gym.name}`} accessibilityState={{ selected: chosen.id === gym.id }} onPress={() => select(gym.id)} hitSlop={12}
-      style={[styles.pin, { left: `${spots[index][0]}%`, top: `${spots[index][1]}%`, backgroundColor: chosen.id === gym.id ? color.green : color.muted, transform: [{ scale: chosen.id === gym.id ? 1.2 : 1 }] }]} />)}
-    <Pressable accessibilityRole="button" accessibilityLabel="Extinde harta" onPress={expand} style={styles.expand}><Image source={require('../assets/explore-expand.svg')} style={{ width: 16, height: 16 }} accessible={false} /></Pressable>
-    <Pressable accessibilityRole="button" accessibilityLabel={mode === 'plans' ? `Vezi abonamentele ${chosen.name}` : `Vezi sala ${chosen.name}`} onPress={() => show(chosen)} style={({ pressed }) => [styles.mapCard, pressed && styles.pressed]}>
-      {chosen.photo_url ? <Image source={{ uri: photoUrl(chosen.photo_url) }} style={styles.mapPhoto} contentFit="cover" /> : <View style={[styles.mapPhoto, { backgroundColor: color.sage }]} />}
-      <View style={styles.fill}><Copy style={styles.rowTitle}>{chosen.name}</Copy><Copy style={styles.small} numberOfLines={1}>{chosen.address}</Copy><Copy style={styles.greenSmall}>{chosen.plans_count == null ? 'Vezi abonamentele' : `${chosen.plans_count} abonamente`}</Copy></View>
-      <View style={styles.roundArrow}><Copy style={styles.onGreen}>›</Copy></View>
-    </Pressable>
-  </View><Notice message={error} /></>;
-}
 function PlanCard({ plan, go }) {
   return <Card style={{ gap: 6 }}>
     <Copy style={styles.small}>{plan.gym.name}</Copy><Copy style={styles.planTitle}>{plan.name}</Copy>
@@ -164,19 +143,19 @@ export function Explore({ actions, go, back, params }) {
   const [sheet, setSheet] = useState(Boolean(params.filters));
   const [sorting, setSorting] = useState(false);
   const [sort, setSort] = useState('price_asc');
-  const [selected, setSelected] = useState(null);
   const debouncedQuery = useDebounced(query);
   const effective = mode === 'gyms' ? Object.fromEntries(Object.entries(filters).filter(([key]) => !['categories', 'duration_days', 'access'].includes(key))) : filters;
-  const path = `/v1/explore/${mode}?${exploreQuery({ ...effective, q: debouncedQuery.trim(), sort, per_page: 6 })}`;
+  const search = { ...effective, q: debouncedQuery.trim() };
+  const path = `/v1/explore/${mode}?${exploreQuery({ ...search, sort, per_page: 6 })}`;
   const resource = usePagedResource(path, 'explore', { append: false });
+  const mapLocations = useJsonResource(`/v1/explore/locations/${mode}?${exploreQuery(search)}`);
   const loadOptions = useCallback((api, signal) => api('/v1/explore/options', { signal }).then(data), []);
   const optionResource = useResource('explore-options', loadOptions);
   const options = optionResource.value || {};
   const chips = activeChips(effective, options);
-  const gyms = mode === 'gyms' ? resource.items : [...new Map(resource.items.map(plan => [plan.gym.id, plan.gym])).values()];
-  const changeMode = next => { setMode(next); setSelected(null); setSorting(false); };
+  const changeMode = next => { setMode(next); setSorting(false); };
   return <DesignScreen number={5} actions={actions} scrollKey={`${mode}-${resource.page}`} patches={{ [headerId]: { element: <Header back={back} mode={mode} /> } }}
-    refreshControl={<RefreshControl refreshing={resource.loading} onRefresh={resource.reload} tintColor={color.green} />}
+    refreshControl={<RefreshControl refreshing={resource.loading} onRefresh={() => { resource.reload(); mapLocations.reload(); }} tintColor={color.green} />}
     notice={<><Notice message={resource.error} retry={resource.retry} /><Notice message={optionResource.error} retry={optionResource.reload} /></>}>
     <View style={styles.body}>
       <Row style={{ gap: 10 }}><View style={styles.search}><Image source={require('../assets/explore-search.svg')} style={{ width: 18, height: 18 }} accessible={false} /><TextInput accessibilityLabel={mode === 'plans' ? 'Caută sală, abonament sau zonă' : 'Caută sală sau zonă'} placeholder={mode === 'plans' ? 'Caută sală, abonament sau zonă' : 'Caută sală sau zonă'} placeholderTextColor={color.muted} value={query} onChangeText={setQuery} autoCorrect={false} style={styles.searchInput} /></View>
@@ -188,7 +167,9 @@ export function Explore({ actions, go, back, params }) {
         <Pressable accessibilityRole="button" onPress={() => setFilters({})} style={styles.textButton}><Copy style={styles.small}>Șterge tot</Copy></Pressable>
       </ScrollView>}
       {resource.loading && !resource.items.length && <ActivityIndicator color={color.green} accessibilityLabel="Se încarcă rezultatele" />}
-      <MiniMap gyms={gyms} selected={selected} select={setSelected} mode={mode} show={gym => mode === 'plans' ? setFilters(value => ({ ...value, gym_ids: [gym.id] })) : go(6, { gym: gym.id })} />
+      <ExploreMap locations={mapLocations.value || []} mode={mode} loading={mapLocations.loading || Boolean(mapLocations.error)}
+        show={gym => mode === 'plans' ? setFilters(value => ({ ...value, gym_ids: [gym.id] })) : go(6, { gym: gym.id })} />
+      <Notice message={mapLocations.error} retry={mapLocations.reload} />
       <Row style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 4 }}><Copy variant="strong">{resource.total} {mode === 'plans' ? 'abonamente' : 'săli'}</Copy><Pressable accessibilityRole="button" accessibilityLabel="Sortează rezultatele" onPress={() => setSorting(!sorting)} style={styles.textButton}><Copy style={styles.small}>Sortează: <Copy style={styles.greenSmall}>{sortLabels[sort]} ⌄</Copy></Copy></Pressable></Row>
       {sorting && <View style={styles.wrap}>{Object.entries(sortLabels).map(([value, label]) => <Chip key={value} selected={sort === value} onPress={() => setSort(value)}>{label}</Chip>)}</View>}
       {resource.items.map(item => mode === 'plans' ? <PlanCard key={item.id} plan={item} go={go} /> : <GymCard key={item.id} gym={item} go={go} />)}
@@ -216,13 +197,6 @@ const styles = StyleSheet.create({
   greenText: { color: color.green, fontFamily: 'JakartaSemiBold', fontSize: 14 },
   greenSmall: { color: color.green, fontFamily: 'JakartaSemiBold', fontSize: 12, lineHeight: 18 },
   onGreen: { color: color.white },
-  map: { height: 180, borderRadius: 24, backgroundColor: color.sage, borderWidth: 1, borderColor: color.line, overflow: 'hidden' },
-  mapLabel: { position: 'absolute', top: 8, left: 12, fontSize: 10, color: color.forest },
-  pin: { position: 'absolute', width: 18, height: 18, borderRadius: 18, borderWidth: 3, borderColor: color.white },
-  expand: { position: 'absolute', right: 10, top: 8, width: 40, height: 40, backgroundColor: color.white, borderRadius: 40, borderWidth: 1, borderColor: color.line, alignItems: 'center', justifyContent: 'center' },
-  mapCard: { position: 'absolute', bottom: 12, left: 12, right: 12, padding: 8, borderRadius: 16, borderWidth: 1, borderColor: color.line, backgroundColor: color.white, flexDirection: 'row', alignItems: 'center', gap: 10, boxShadow: '0px 6px 14px rgba(20,83,45,0.12)' },
-  mapPhoto: { width: 48, height: 48, borderRadius: 10 }, rowTitle: { fontSize: 14, lineHeight: 20, fontFamily: 'JakartaBold' },
-  roundArrow: { width: 36, height: 36, backgroundColor: color.green, borderRadius: 36, justifyContent: 'center', alignItems: 'center' },
   textButton: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 2 },
   primaryCompact: { minHeight: 44, justifyContent: 'center', alignItems: 'center', backgroundColor: color.green, borderRadius: 44, paddingHorizontal: 18 },
   primaryText: { color: color.white, fontFamily: 'JakartaSemiBold', fontSize: 13 },

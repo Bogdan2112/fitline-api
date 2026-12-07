@@ -26,6 +26,8 @@ class Gym extends Model
         'is_active',
         'area',
         'facilities',
+        'latitude',
+        'longitude',
     ];
 
     protected function casts(): array
@@ -33,6 +35,8 @@ class Gym extends Model
         return [
             'is_active' => 'boolean',
             'facilities' => 'array',
+            'latitude' => 'float',
+            'longitude' => 'float',
         ];
     }
 

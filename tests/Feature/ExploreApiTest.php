@@ -18,6 +18,7 @@ class ExploreApiTest extends TestCase
     #[TestWith(['/api/v1/explore/plans'])]
     #[TestWith(['/api/v1/explore/gyms'])]
     #[TestWith(['/api/v1/explore/options'])]
+    #[TestWith(['/api/v1/explore/locations/plans'])]
     public function test_explore_requires_authentication(string $path): void
     {
         $this->getJson($path)->assertUnauthorized();
@@ -61,6 +62,29 @@ class ExploreApiTest extends TestCase
         $this->actingAs(User::factory()->create())->getJson('/api/v1/explore/gyms?'.http_build_query(['group_classes' => 1, 'areas' => ['Botanica'], 'q' => 'Arena', 'min_price' => 200, 'max_price' => 400]))
             ->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $gym->id)
             ->assertJsonPath('data.0.min_price_per_30_days', 300)->assertJsonPath('data.0.plans_count', 1);
+    }
+
+    public function test_plan_locations_include_each_matching_gym_once_across_result_pages(): void
+    {
+        $first = Gym::factory()->create(['name' => 'Demo Botanica', 'latitude' => 46.9888, 'longitude' => 28.8668]);
+        $second = Gym::factory()->create(['name' => 'Demo Centru', 'latitude' => 47.0245, 'longitude' => 28.8323]);
+        $noLocation = Gym::factory()->create();
+        $otherPlan = Gym::factory()->create(['latitude' => 47.0506, 'longitude' => 28.8564]);
+        $plans = MembershipPlan::factory()->state(['category' => 'full_access', 'currency' => 'MDL']);
+        $plans->count(2)->for($first)->create();
+        $plans->for($second)->create();
+        $plans->for($noLocation)->create();
+        $plans->for($otherPlan)->create(['category' => 'weekend']);
+        $query = http_build_query(['categories' => ['full_access'], 'per_page' => 1, 'page' => 2]);
+
+        $response = $this->actingAs(User::factory()->create())->getJson('/api/v1/explore/locations/plans?'.$query);
+
+        $response->assertOk()->assertJsonCount(2, 'data')
+            ->assertJsonPath('data.0.id', $first->id)
+            ->assertJsonPath('data.0.latitude', 46.9888)
+            ->assertJsonPath('data.0.longitude', 28.8668)
+            ->assertJsonPath('data.0.plans_count', 2)
+            ->assertJsonPath('data.1.id', $second->id);
     }
 
     public function test_access_filter_checks_both_membership_cutoff_and_real_gym_hours(): void

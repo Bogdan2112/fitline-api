@@ -19,20 +19,7 @@ class ExploreService
      */
     public function gyms(array $filters, int $perPage, int $page): LengthAwarePaginator
     {
-        $gyms = Gym::query();
-        $this->filterGyms($gyms, $filters);
-        if (! empty($filters['q'])) {
-            $term = '%'.trim($filters['q']).'%';
-            $gyms->where(function (Builder $query) use ($term): void {
-                $this->searchGym($query, $term);
-                $query->orWhereHas('membershipPlans', fn (Builder $plans): Builder => $plans->active()->where('name', 'like', $term));
-            });
-        }
-        if (array_filter(array_intersect_key($filters, array_flip(['categories', 'duration_days', 'min_price', 'max_price', 'access'])), fn (mixed $value): bool => $value !== null && $value !== [] && $value !== '')) {
-            $gyms->whereHas('membershipPlans', function (Builder $query) use ($filters): void {
-                $this->filterPlans($query, $filters);
-            });
-        }
+        $gyms = $this->matchingGyms($filters);
 
         $lowestPrice = MembershipPlan::query()->selectRaw('MIN(price_amount * 30.0 / duration_days)')->whereColumn('gym_id', 'gyms.id');
         $this->filterPlans($lowestPrice, $filters);
@@ -53,19 +40,7 @@ class ExploreService
      */
     public function plans(array $filters, int $perPage, int $page): LengthAwarePaginator
     {
-        $plans = MembershipPlan::query();
-        $this->filterPlans($plans, $filters);
-        $plans->whereHas('gym', function (Builder $query) use ($filters): void {
-            $this->filterGyms($query, $filters);
-        });
-        if (! empty($filters['q'])) {
-            $term = '%'.trim($filters['q']).'%';
-            $plans->where(function (Builder $query) use ($term): void {
-                $query->where('name', 'like', $term)->orWhereHas('gym', function (Builder $gym) use ($term): void {
-                    $this->searchGym($gym, $term);
-                });
-            });
-        }
+        $plans = $this->matchingPlans($filters);
         $plans->with(['gym.photos', 'gym.openingHours', 'gym' => function (BelongsTo $query) use ($filters): void {
             $query->withCount(['membershipPlans as active_plans_count' => fn (Builder $plans): Builder => $plans->active()->where('currency', $filters['currency'] ?? 'MDL')]);
         }]);
@@ -75,6 +50,24 @@ class ExploreService
         }
 
         return $plans->orderBy('name')->orderBy('id')->paginate($perPage, ['*'], 'page', $page)->appends($filters);
+    }
+
+    /** @param Filters $filters
+     * @return list<array{id: int, name: string, address: string, latitude: float, longitude: float, plans_count: int}>
+     */
+    public function locations(array $filters, string $mode): array
+    {
+        $gyms = $mode === 'plans'
+            ? Gym::query()->whereIn('gyms.id', $this->matchingPlans($filters)->select('gym_id'))
+            : $this->matchingGyms($filters);
+
+        return $gyms->whereNotNull('latitude')->whereNotNull('longitude')
+            ->select(['id', 'name', 'address', 'latitude', 'longitude'])
+            ->withCount(['membershipPlans as plans_count' => fn (Builder $plans): Builder => $plans->active()
+                ->where('currency', $filters['currency'] ?? 'MDL')->where('duration_days', '>', 0)])
+            ->orderBy('name')->orderBy('id')->get()
+            ->map(fn (Gym $gym): array => $gym->only(['id', 'name', 'address', 'latitude', 'longitude', 'plans_count']))
+            ->all();
     }
 
     /** @return array{gyms: array<int, array{id: int, name: string, city: string, area: ?string}>, areas: list<string>, facilities: list<string>} */
@@ -87,6 +80,49 @@ class ExploreService
             'areas' => $gyms->pluck('area')->filter()->unique()->sort()->values()->all(),
             'facilities' => $gyms->flatMap(fn (Gym $gym): array => $gym->facilities ?? [])->unique()->sort()->values()->all(),
         ];
+    }
+
+    /** @param Filters $filters
+     * @return Builder<Gym>
+     */
+    private function matchingGyms(array $filters): Builder
+    {
+        $gyms = Gym::query();
+        $this->filterGyms($gyms, $filters);
+        if (! empty($filters['q'])) {
+            $term = '%'.trim($filters['q']).'%';
+            $gyms->where(function (Builder $query) use ($term): void {
+                $this->searchGym($query, $term);
+                $query->orWhereHas('membershipPlans', fn (Builder $plans): Builder => $plans->active()->where('name', 'like', $term));
+            });
+        }
+        if (array_filter(array_intersect_key($filters, array_flip(['categories', 'duration_days', 'min_price', 'max_price', 'access'])), fn (mixed $value): bool => $value !== null && $value !== [] && $value !== '')) {
+            $gyms->whereHas('membershipPlans', function (Builder $query) use ($filters): void {
+                $this->filterPlans($query, $filters);
+            });
+        }
+
+        return $gyms;
+    }
+
+    /** @param Filters $filters
+     * @return Builder<MembershipPlan>
+     */
+    private function matchingPlans(array $filters): Builder
+    {
+        $plans = MembershipPlan::query();
+        $this->filterPlans($plans, $filters);
+        $plans->whereHas('gym', fn (Builder $gym) => $this->filterGyms($gym, $filters));
+        if (! empty($filters['q'])) {
+            $term = '%'.trim($filters['q']).'%';
+            $plans->where(function (Builder $query) use ($term): void {
+                $query->where('name', 'like', $term)->orWhereHas('gym', function (Builder $gym) use ($term): void {
+                    $this->searchGym($gym, $term);
+                });
+            });
+        }
+
+        return $plans;
     }
 
     /** @param Filters $filters */

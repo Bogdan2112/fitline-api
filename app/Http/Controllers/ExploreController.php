@@ -25,4 +25,9 @@ class ExploreController extends Controller
     {
         return response()->json(['data' => $service->options()]);
     }
+
+    public function locations(ExploreRequest $request, ExploreService $service, string $mode): JsonResponse
+    {
+        return response()->json(['data' => $service->locations($request->validated(), $mode)]);
+    }
 }

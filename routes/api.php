@@ -43,6 +43,8 @@ Route::prefix('v1')
         Route::get('/explore/gyms', [ExploreController::class, 'gyms'])->name('explore.gyms');
         Route::get('/explore/plans', [ExploreController::class, 'plans'])->name('explore.plans');
         Route::get('/explore/options', [ExploreController::class, 'options'])->name('explore.options');
+        Route::get('/explore/locations/{mode}', [ExploreController::class, 'locations'])
+            ->whereIn('mode', ['gyms', 'plans'])->name('explore.locations');
         Route::get('/journal/weeks', [JournalController::class, 'index'])->name('journal.weeks');
         Route::get('/weeks', [WeekController::class, 'index'])
             ->middleware(TraceRequest::class);
