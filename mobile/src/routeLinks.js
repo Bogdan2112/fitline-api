@@ -22,7 +22,6 @@ const named = {
   'Toate sălile Fitline': 5,
   'Explorează sălile': 5,
   'Vezi sălile': 5,
-  'Comută': 31,
   'Rezumat': 55,
   'Exerciții': 56,
   'Evoluția exercițiilor': 56,
@@ -68,6 +67,7 @@ export const previewLinks = {
 
 export function destination(screen, label, preview) {
   if (label in tabs) return tabs[label];
+  if (screen === 1 && label === 'Schimbă') return 31;
   if (preview) {
     const link = Object.entries(previewLinks[screen] || {}).find(([name]) => label.startsWith(name));
     if (link) return link[1];

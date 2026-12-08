@@ -8,6 +8,7 @@ use App\Models\GymPhoto;
 use App\Models\MembershipPlan;
 use App\Models\TrainingSession;
 use App\Models\User;
+use Database\Seeders\ExploreDemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -130,6 +131,39 @@ class ExploreApiTest extends TestCase
             ->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $match->id);
         $this->getJson('/api/v1/explore/locations/gyms?q=NoSuchGym')
             ->assertOk()->assertJsonCount(0, 'data');
+    }
+
+    public function test_seeded_map_locations_show_photos_and_weekly_opening_hours(): void
+    {
+        $storage = Storage::fake('public');
+        $this->seed(ExploreDemoSeeder::class);
+        $this->actingAs(User::factory()->create());
+
+        $response = $this->getJson('/api/v1/explore/locations/plans');
+
+        $response->assertOk()->assertJsonCount(5, 'data');
+        $storage->assertExists(['gyms/demo/reception.jpg', 'gyms/demo/fitness.jpg', 'gyms/demo/exterior.jpg']);
+        foreach (array_keys($response->json('data')) as $index) {
+            $response
+                ->assertJsonCount(7, "data.{$index}.opening_hours")
+                ->assertJsonPath("data.{$index}.opening_hours.0.opens_at", '07:00')
+                ->assertJsonPath("data.{$index}.photo_url", Storage::disk('public')->url('gyms/demo/reception.jpg'));
+        }
+    }
+
+    public function test_seeded_map_gym_details_show_recurring_classes_without_duplicates(): void
+    {
+        Storage::fake('public');
+        $this->seed(ExploreDemoSeeder::class);
+        $this->seed(ExploreDemoSeeder::class);
+        $gym = Gym::query()->where('name', 'Fitline Demo Buiucani')->sole();
+
+        $response = $this->actingAs(User::factory()->create())->getJson("/api/v1/gyms/{$gym->id}");
+
+        $response->assertOk()
+            ->assertJsonPath('data.weekly_schedule.*.day_of_week', [1, 2, 3, 4, 5, 6, 7])
+            ->assertJsonPath('data.weekly_schedule.4.name', 'HIIT & Conditioning')
+            ->assertJsonPath('data.weekly_schedule.4.starts_at', '18:00');
     }
 
     public function test_access_filter_checks_both_membership_cutoff_and_real_gym_hours(): void

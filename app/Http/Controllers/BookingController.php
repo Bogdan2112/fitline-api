@@ -50,6 +50,7 @@ class BookingController extends Controller
                 $request->user(),
                 $request->pageSize(),
                 $request->pageNumber(),
+                $request->boolean('active'),
             ),
         );
     }

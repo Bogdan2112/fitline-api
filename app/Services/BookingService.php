@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\TrainingSession;
 use App\Models\User;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -134,11 +135,17 @@ class BookingService
         User $user,
         int $perPage = 15,
         int $page = 1,
+        bool $activeOnly = false,
     ): LengthAwarePaginator {
         return $user->bookings()
             ->with(['trainingSession.gym', 'trainingSession.trainer'])
+            ->when($activeOnly, fn (Builder $bookings): Builder => $bookings->whereHas(
+                'trainingSession',
+                fn (Builder $sessions): Builder => $sessions->where('ends_at', '>', CarbonImmutable::now('UTC')),
+            ))
             ->orderByDesc('created_at')
             ->orderByDesc('id')
-            ->paginate($perPage, ['*'], 'page', $page);
+            ->paginate($perPage, ['*'], 'page', $page)
+            ->appends($activeOnly ? ['active' => 1] : []);
     }
 }

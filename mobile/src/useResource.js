@@ -1,7 +1,7 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { allPages, data } from './api';
-import { useSession } from './session';
+import { isBookingResource, useSession } from './session';
 
 const cacheLifetime = 30_000;
 const maxCachedResources = 80;
@@ -31,8 +31,8 @@ function loadResource(cache, key, load, api) {
 }
 
 export function useResource(key, load) {
-  const { api, resourceCache, journalRevision } = useSession();
-  const revision = key && key.startsWith('journal:') ? journalRevision : 0;
+  const { api, resourceCache, journalRevision, bookingRevision } = useSession();
+  const revision = isBookingResource(key) ? bookingRevision : key && key.startsWith('journal:') ? journalRevision : 0;
   const [state, setState] = useState(() => ({
     key, value: resourceCache.get(key)?.value ?? null, error: null, revision, refresh: 0,
   }));
@@ -77,4 +77,12 @@ export function useJsonResource(path, paginated = false) {
     ? allPages(api, path, signal)
     : api(path, { signal }).then(data), [path, paginated]);
   return useResource(path, load);
+}
+
+export function useBookings(enabled = true) {
+  const resource = useJsonResource(enabled ? '/v1/bookings?per_page=100' : null, true);
+  return {
+    ...resource,
+    hasSession: id => resource.value?.some(booking => booking.training_session_id === id) ?? false,
+  };
 }

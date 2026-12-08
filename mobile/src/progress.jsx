@@ -1,8 +1,8 @@
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
-import { allPages, data } from './api';
+import { data } from './api';
 import { DesignFragment, DesignScreen } from './DesignScreen';
-import { useResource } from './useResource';
+import { useBookings, useResource } from './useResource';
 import { useClock } from './useClock';
 import { Pagination } from './Pagination';
 import { Button, Card, color, Copy, Empty, Field, Notice, Row } from './ui';
@@ -282,11 +282,10 @@ export function Progress({ number, actions, go, params }) {
   const now = useClock();
   const load = useCallback((api, signal) => api('/v1/progress', { signal }).then(data), []);
   const resource = useResource('journal:progress', load);
-  const loadBookings = useCallback((api, signal) => allPages(api, '/v1/bookings?per_page=100', signal), []);
   const records = resource.value || [];
   const isExercise = [52, 58, 59].includes(number);
   const isCalendar = [28, 53].includes(number);
-  const bookingResource = useResource(isCalendar && 'journal:calendar-bookings', loadBookings);
+  const bookingResource = useBookings(isCalendar);
   const tab = isCalendar ? 53 : number === 56 || isExercise ? 56 : 55;
   return <DesignScreen number={number} actions={actions}
     refreshControl={<RefreshControl refreshing={resource.loading || bookingResource.loading} onRefresh={() => { resource.reload(); bookingResource.reload(); }} tintColor={color.green} />}

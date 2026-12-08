@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { ActivityIndicator, Keyboard, StyleSheet, View } from 'react-native';
 import { request } from './api';
-import { ClassDetail, Classes, Gym, Home, Memberships, Plan, Profile, Trainer } from './club';
+import { ClassDetail, Classes, Gym, GymAccess, Home, Memberships, MyBookings, Plan, Profile, Trainer } from './club';
 import { Explore } from './explore';
 import { DesignScreen } from './DesignScreen';
 import { Activity, Catalog, ExerciseForm, Journal, SetForm, Week, WeekForm, Workout, WorkoutForm } from './journal';
@@ -10,8 +10,8 @@ import { useSession } from './session';
 import { Body, Button, color, Copy, Field, Notice, Entry } from './ui';
 
 const liveScreens = {
-  1: Home, 2: Memberships, 3: Classes, 4: ClassDetail, 5: Explore, 6: Gym, 8: Journal,
-  9: WeekForm, 10: Catalog, 11: Activity, 12: Activity, 13: Profile, 15: Plan,
+  1: Home, 2: Memberships, 3: Classes, 4: ClassDetail, 5: Explore, 6: Gym, 7: GymAccess, 8: Journal,
+  9: WeekForm, 10: Catalog, 11: Activity, 12: Activity, 13: Profile, 14: MyBookings, 15: Plan,
   19: WorkoutForm, 20: Workout, 21: SetForm, 23: ExerciseForm, 24: WorkoutForm,
   25: Workout, 26: Workout, 27: Week, 28: Activity, 29: Home, 30: Plan, 31: Memberships,
   32: Plan, 33: Plan, 38: Trainer, 52: Activity, 53: Activity, 54: Activity, 55: Activity,
@@ -136,7 +136,7 @@ function Auth({ number, go, back, actions, notice, params }) {
     return actions(node, label, context);
   };
   return <DesignScreen number={number} actions={authActions} input={fields} busy={busy}
-    notice={<Notice message={message || (busy ? 'Se verifică datele…' : '') || notice || (params.registered ? 'Contul a fost creat. Te poți autentifica.' : '')} />} />;
+    notice={busy ? null : <Notice message={message || notice || (params.registered ? 'Contul a fost creat. Te poți autentifica.' : '')} />} />;
 }
 
 function ExploreFilters({ go, back, actions, params, development, notice }) {
@@ -219,8 +219,7 @@ export function MobileScreen({ number, params, go, back, preview = false }) {
     </View>;
   }
   const status = notice || (preview ? '' : 'În dezvoltare · Date demonstrative');
-  const patches = !preview && number === 7 ? { '113:2430': 'Cod QR indisponibil', '113:2419': 'Acces la sală' } : undefined;
-  return <DesignScreen number={number} actions={actions} input={fields} patches={patches}
+  return <DesignScreen number={number} actions={actions} input={fields}
     notice={<Notice message={status} />} />;
 }
 

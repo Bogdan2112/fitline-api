@@ -3,6 +3,10 @@ import { request, sessionStore } from './api';
 
 const SessionContext = createContext(null);
 
+export function isBookingResource(key) {
+  return /^\/v1\/(?:bookings(?:\?|$)|gyms\/\d+\/(?:trainers\/\d+\/)?training-sessions(?:[/?]|$))/.test(key);
+}
+
 export function SessionProvider({ children }) {
   const token = useRef(null);
   const [user, setUser] = useState(null);
@@ -10,6 +14,7 @@ export function SessionProvider({ children }) {
   const [startupError, setStartupError] = useState(null);
   const [activeGym, setActiveGym] = useState(null);
   const [journalRevision, setJournalRevision] = useState(0);
+  const [bookingRevision, setBookingRevision] = useState(0);
   const [resourceCache] = useState(() => new Map());
 
   const clear = useCallback(async () => {
@@ -81,9 +86,19 @@ export function SessionProvider({ children }) {
     setJournalRevision(value => value + 1);
   };
 
+  const invalidateBookings = () => {
+    for (const [key, entry] of resourceCache) {
+      if (!isBookingResource(key)) continue;
+      entry.controller.abort();
+      resourceCache.delete(key);
+    }
+    setBookingRevision(value => value + 1);
+  };
+
   return <SessionContext.Provider value={{
     user, loading, startupError, restore, clear, signIn, signOut, api,
     activeGym, setActiveGym, resourceCache, journalRevision, invalidateJournal,
+    bookingRevision, invalidateBookings,
   }}>{children}</SessionContext.Provider>;
 }
 

@@ -9,11 +9,13 @@ use Illuminate\Database\Seeder;
 
 class GymOpeningHourSeeder extends Seeder
 {
-    public function run(GymOpeningHourService $service): void
+    public function run(GymOpeningHourService $service, ?int $ownerId = null): void
     {
-        $gyms = Gym::query()->whereHas('owner', fn (Builder $query): Builder => $query->where('name', 'Proprietar Fitline Demo'))->get();
+        $gyms = $ownerId === null
+            ? Gym::query()->whereHas('owner', fn (Builder $query): Builder => $query->where('name', 'Proprietar Fitline Demo'))
+            : Gym::query()->where('owner_id', $ownerId);
 
-        foreach ($gyms as $gym) {
+        foreach ($gyms->get() as $gym) {
             $existingHours = $gym->openingHours()->get()->keyBy('day_of_week');
             $schedule = [];
 

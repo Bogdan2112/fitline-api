@@ -5,6 +5,7 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ExerciseController;
 use App\Http\Controllers\ExploreController;
 use App\Http\Controllers\GymController;
+use App\Http\Controllers\GymVisitController;
 use App\Http\Controllers\JournalController;
 use App\Http\Controllers\MembershipController;
 use App\Http\Controllers\MembershipPlanController;
@@ -96,6 +97,12 @@ Route::prefix('v1')
 
         Route::get('/gyms/{gym}', [GymController::class, 'show'])
             ->whereNumber('gym')->name('gyms.show');
+        Route::get('/gyms/{gym}/occupancy', [GymVisitController::class, 'show'])
+            ->whereNumber('gym')->name('gyms.occupancy');
+        Route::post('/gyms/{gym}/visit', [GymVisitController::class, 'store'])
+            ->whereNumber('gym')->name('gyms.visit.store');
+        Route::delete('/gyms/{gym}/visit', [GymVisitController::class, 'destroy'])
+            ->whereNumber('gym')->name('gyms.visit.destroy');
         Route::get('/gyms/{gym}/membership-plans', [MembershipPlanController::class, 'index'])
             ->whereNumber('gym')->name('membership-plans.index');
         Route::get('/gyms/{gym}/membership-plans/{membershipPlan}', [MembershipPlanController::class, 'show'])

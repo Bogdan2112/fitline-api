@@ -1,10 +1,11 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { Image } from 'expo-image';
+import { useFocusEffect } from 'expo-router';
 import { ActivityIndicator, Modal, Pressable, RefreshControl, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { allPages, data, photoUrl } from './api';
 import { eligibleMembership, membershipIsCurrent, sessionAvailability } from './bookingEligibility';
 import { DesignFragment, DesignScreen } from './DesignScreen';
-import { useJsonResource, useResource } from './useResource';
+import { useBookings, useJsonResource, useResource } from './useResource';
 import { useClock } from './useClock';
 import { classWeek, classScheduleMessage } from './classScheduleData';
 import { classBenefits, trainerName, trainerWeekSchedule } from './trainerData';
@@ -14,6 +15,7 @@ import { useSession } from './session';
 import { Body, Button, Card, color, Copy, Empty, Entry, FilterBar, Notice, Photo, Row, Tag } from './ui';
 
 const gymPath = id => `/v1/gyms/${id}`;
+const occupancyPath = id => `${gymPath(id)}/occupancy`;
 const membershipsPath = '/v1/memberships?per_page=100';
 const membershipStatus = { active: 'Activ', expired: 'Expirat', scheduled: 'Programat', cancelled: 'Anulat' };
 const days = ['Dum', 'Lun', 'Mar', 'Mie', 'Joi', 'Vin', 'Sâm'];
@@ -64,6 +66,17 @@ function useClubFrame(resource, notice) {
     notice: <Notice message={resource.error || notice} retry={resource.error ? resource.reload : undefined} />,
     refreshControl: <RefreshControl refreshing={resource.loading} onRefresh={resource.reload} tintColor={color.green} />,
   };
+}
+
+function useGymOccupancy(gymId) {
+  const resource = useJsonResource(gymId ? occupancyPath(gymId) : null);
+  const { reload } = resource;
+  useFocusEffect(useCallback(() => {
+    if (!gymId) return;
+    const timer = setInterval(reload, 10_000);
+    return () => clearInterval(timer);
+  }, [gymId, reload]));
+  return resource;
 }
 
 function ClubScreen({ number, actions, patches, frame, children, compact }) {
@@ -146,6 +159,7 @@ export function Home({ actions, go }) {
   const expired = memberships.find(m => m.status === 'expired');
   const gymId = current?.gym.id;
   const currentGym = useJsonResource(gymId ? gymPath(gymId) : null).value;
+  const occupancy = useGymOccupancy(gymId);
 
   if (resource.value === null) {
     return <ClubScreen number={1} actions={actions} frame={frame} compact>
@@ -183,6 +197,8 @@ export function Home({ actions, go }) {
   const interval = allowed ? `${hours.opens_at} – ${cutoff}` : 'Verifică detaliile abonamentului';
   const currentTime = currentGym ? classTime(now, currentGym.timezone) : '';
   const theme = membershipThemes[membershipThemeIndex(current)];
+  const percentage = occupancy.value?.percentage ?? 0;
+  const occupancyColor = percentage < 50 ? color.green : percentage < 75 ? '#d97706' : color.red;
   const patches = {
     '113:1681': { style: { height: undefined } },
     '113:1693': { style: { flexGrow: 0, flexBasis: 'auto' } },
@@ -194,7 +210,7 @@ export function Home({ actions, go }) {
     '113:1718': { style: { flexGrow: 1, flexShrink: 1, minWidth: 0 } },
     '113:1724': { style: { height: undefined, width: '100%' } },
     '113:1701': user.name.split(' ')[0],
-    '113:1696': panel(<Tag>{user.name.split(/\s+/).map(name => name[0]).slice(0, 2).join('').toUpperCase()}</Tag>),
+    '113:1696': false,
     '113:1719': { text: current.gym.name, style: { width: '100%' } },
     '113:1725': current.plan_name,
     '113:1732': dateLabel(current.ends_at, currentGym?.timezone),
@@ -202,17 +218,75 @@ export function Home({ actions, go }) {
     '113:1748': { style: { height: undefined, width: '100%' } },
     '113:1749': interval,
     '113:1753': allowed && currentTime >= hours.opens_at && currentTime < cutoff ? 'Deschis acum' : 'Acces conform programului',
-    '113:1767': false,
-    '113:1764': 'Ocupare sală · În dezvoltare',
+    '113:1766': panel(<View accessibilityRole="progressbar" accessibilityLabel="Ocupare sală"
+      aria-valuemin={0} aria-valuemax={100} aria-valuenow={occupancy.value ? percentage : undefined}
+      style={{ width: '100%', height: 6, borderRadius: 999, backgroundColor: color.line, overflow: 'hidden' }}>
+      <View style={{ width: `${percentage}%`, height: '100%', borderRadius: 999, backgroundColor: occupancyColor }} />
+    </View>),
     '113:1771': 'Program clase',
     '113:1774': panel(<View style={{ width: '100%', gap: 16 }}><Entry title="Vezi clasele disponibile" detail={current.gym.name} onPress={() => go(3, { gym: current.gym.id })} /><Button kind="secondary" onPress={() => go(5)}>Explorează sălile și abonamentele</Button></View>),
   };
   const homeActions = (node, label) => {
     if (node.id === '113:1719') return { press: () => go(32, { membership: current.id }), label: 'Detalii abonament' };
-    if (node.id === '113:1738') return { press: () => go(7), label: 'Cod QR Acces Sală' };
+    if (node.id === '113:1738') return { press: () => go(7, { gym: gymId }), label: 'Acces la sală' };
     return actions(node, label);
   };
   return <ClubScreen number={1} actions={homeActions} patches={patches} frame={frame} compact />;
+}
+
+export function GymAccess({ actions, back, params }) {
+  const { gym } = params;
+  const { api } = useSession();
+  const occupancy = useGymOccupancy(gym);
+  const location = useJsonResource(gym ? gymPath(gym) : null);
+  const submitting = useRef(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+  const inside = occupancy.value?.is_inside;
+  const frame = useClubFrame(occupancy.error ? occupancy : location.error ? location : occupancy, error);
+
+  const updateVisit = async () => {
+    if (inside == null || occupancy.loading || submitting.current) return;
+    submitting.current = true;
+    setBusy(true);
+    setError(null);
+    try {
+      await api(`${gymPath(gym)}/visit`, { method: inside ? 'DELETE' : 'POST' });
+    } catch (failure) {
+      setError(failure.message);
+    } finally {
+      occupancy.reload();
+      submitting.current = false;
+      setBusy(false);
+    }
+  };
+
+  return <ClubScreen number={7} actions={actions} frame={frame} compact>
+    <Body>
+      <Row>
+        <Pressable accessibilityRole="button" accessibilityLabel="Înapoi" onPress={back}
+          style={{ width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: color.line,
+            backgroundColor: color.white, alignItems: 'center', justifyContent: 'center' }}>
+          <Image source={require('../assets/figma/ef972f3a-8c04-4055-a82c-9bbdb53d2fab.svg')}
+            style={{ width: 20, height: 20 }} tintColor={color.green} accessible={false} />
+        </Pressable>
+        <View style={{ flex: 1 }}>
+          <Copy variant="heading">Acces la sală</Copy>
+          {location.value && <Copy variant="small">{location.value.name}</Copy>}
+        </View>
+      </Row>
+      {gym ? <Card style={{ gap: 16 }}>
+        <View style={{ alignSelf: 'center' }}>
+          <DesignFragment number={7} id="113:2420" />
+        </View>
+        {inside && <Copy variant="strong" style={{ textAlign: 'center' }}>Ești în sală</Copy>}
+        <Button kind={inside ? 'secondary' : 'primary'} busy={busy || occupancy.loading}
+          onPress={occupancy.error ? occupancy.reload : updateVisit}>
+          {occupancy.error ? 'Încearcă din nou' : inside ? 'Ieși din sală' : 'Intră în sală'}
+        </Button>
+      </Card> : <Empty title="Alege o sală din pagina Acasă" />}
+    </Body>
+  </ClubScreen>;
 }
 
 export function Memberships({ number, actions, go, back }) {
@@ -270,6 +344,7 @@ function MemberClasses({ actions, go, params }) {
   const [pickedDay, setPickedDay] = useState(params.date || null);
   const [weekOffset, setWeekOffset] = useState(0);
   const memberships = useJsonResource(membershipsPath, true);
+  const bookings = useBookings();
   const memberGyms = [...new Map((memberships.value || []).filter(record => membershipIsCurrent(record, now))
     .map(record => [String(record.gym.id), record.gym])).values()];
   const requestedGym = pickedGym || params.gym || activeGym;
@@ -290,11 +365,7 @@ function MemberClasses({ actions, go, params }) {
     '113:1979': { style: { flexGrow: 0, flexBasis: 'auto' } },
     '113:1980': { style: { paddingBottom: 20 } },
     '113:1981': panel(<View style={{ width: '100%', gap: 10 }}>
-      <Card style={{ padding: 0, overflow: 'hidden' }}>
-        <DesignFragment number={13} id="113:3209"
-          patches={{ '113:3209': { style: { width: '100%' } }, '113:3218': 'În dezvoltare' }}
-          actions={node => node.id === '113:3209' ? { press: () => go(14), label: 'Rezervări clase active' } : undefined} />
-      </Card>
+      <Entry title="Rezervările mele" onPress={() => go(14)} />
       <Row style={{ justifyContent: 'space-between', gap: 8 }}>
         <Pressable accessibilityRole="button" accessibilityLabel="Săptămâna curentă" disabled={offset === 0} onPress={() => { setWeekOffset(0); setPickedDay(null); }} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center', opacity: offset === 0 ? 0.3 : 1 }}><Copy style={{ color: color.green, fontSize: 22 }}>‹</Copy></Pressable>
         <View style={{ flex: 1, alignItems: 'center', gap: 2 }}><Copy variant="strong" style={{ fontSize: 13 }}>{offset === 0 ? 'Săptămâna curentă' : 'Săptămâna următoare'}</Copy><Copy variant="small">{dateLabel(monday + 'T12:00:00Z', 'UTC')} – {dateLabel(dayAt(monday, 6), 'UTC')}</Copy></View>
@@ -325,7 +396,8 @@ function MemberClasses({ actions, go, params }) {
     '113:2000': panel(<View style={{ width: '100%', paddingTop: 16 * ratio, gap: 10 * ratio }}>
       {selectedSessions.map(record => {
         const duration = Math.round((Date.parse(record.ends_at) - Date.parse(record.starts_at)) / 60000);
-        const availability = sessionAvailability(record, eligibleMembership(memberships.value || [], gym.value, record, now), now);
+        const availability = sessionAvailability({ ...record, is_booked: bookings.hasSession(record.id) },
+          eligibleMembership(memberships.value || [], gym.value, record, now), now);
         const muted = ['ended', 'started', 'cancelled', 'full'].includes(availability.state);
         const badgeColor = muted ? color.muted : color.green;
         return <DesignFragment key={record.id} number={3} id="113:2002"
@@ -387,20 +459,43 @@ function MemberClasses({ actions, go, params }) {
 }
 
 
-export function ClassDetail({ actions, go, params, development }) {
-  const { gym, session, timezone } = params;
+export function ClassDetail({ actions, go, params }) {
+  const { gym, session } = params;
+  const { api, invalidateBookings } = useSession();
+  const submitting = useRef(false);
+  const [busy, setBusy] = useState(false);
+  const [bookingError, setBookingError] = useState(null);
   const memberships = useJsonResource(membershipsPath, true);
+  const bookings = useBookings();
   const gymResource = useJsonResource(gym ? gymPath(gym) : null);
+  const timezone = gymResource.value?.timezone || params.timezone;
   const now = useClock();
-  const load = useCallback((api, signal) => api(gymPath(gym) + `/training-sessions/${session}`, { signal }).then(data), [gym, session]);
-  const resource = useResource(gym && session && `session-${gym}-${session}`, load);
+  const sessionPath = `${gymPath(gym)}/training-sessions/${session}`;
+  const resource = useJsonResource(sessionPath);
   const record = resource.value;
-  const frame = useClubFrame(resource.error ? resource : memberships.error ? memberships : gymResource.error ? gymResource : resource);
-  const eligible = params.source === 'membership' && !memberships.loading && !memberships.error
+  const frame = useClubFrame(resource.error ? resource : memberships.error ? memberships : gymResource.error ? gymResource : resource, bookingError);
+  const eligible = !memberships.loading && !memberships.error
     && !gymResource.loading && !gymResource.error
     && eligibleMembership(memberships.value || [], gymResource.value, record, now);
-  const availability = record ? sessionAvailability(record, eligible, now) : null;
+  const availability = record ? sessionAvailability({ ...record, is_booked: bookings.hasSession(record.id) }, eligible, now) : null;
   const canBook = availability?.canBook;
+  const reserve = async () => {
+    if (!canBook || submitting.current) return;
+    submitting.current = true;
+    setBusy(true);
+    setBookingError(null);
+    try {
+      const booking = data(await api(`${sessionPath}/bookings`, { method: 'POST', body: { membership_id: eligible.id } }));
+      invalidateBookings();
+      go(14, { confirmed: booking.id }, true);
+    } catch (error) {
+      setBookingError(error.message);
+      invalidateBookings();
+    } finally {
+      submitting.current = false;
+      setBusy(false);
+    }
+  };
   if (!record) return <ClubScreen number={4} actions={actions} frame={frame}>
     <Body><Tag onPress={() => go(3, { gym })}>Înapoi la program</Tag></Body>
   </ClubScreen>;
@@ -447,15 +542,79 @@ export function ClassDetail({ actions, go, params, development }) {
     '113:2143': false,
     '113:2172': false,
     '113:2177': false,
-    '113:2183': canBook ? undefined : panel(<View style={{ width: '100%', paddingHorizontal: 20, paddingVertical: 16 }}>
-      <Pressable accessibilityRole="button" accessibilityState={{ disabled: true }} disabled
-        style={{ minHeight: 48, borderRadius: 100, backgroundColor: color.line, alignItems: 'center', justifyContent: 'center' }}>
-        <Copy style={{ color: color.muted, fontFamily: 'JakartaSemiBold' }}>{availability.button}</Copy>
-      </Pressable>
+    '113:2183': panel(<View style={{ width: '100%', paddingHorizontal: 20, paddingVertical: 16 }}>
+      {canBook || busy ? <Button onPress={reserve} busy={busy}>Confirmă rezervarea</Button>
+        : availability.state === 'booked' ? <Button kind="secondary" onPress={() => go(14)}>Vezi rezervările mele</Button>
+        : <View accessibilityState={{ disabled: true }}
+          style={{ minHeight: 48, borderRadius: 100, backgroundColor: color.line, alignItems: 'center', justifyContent: 'center' }}>
+          <Copy style={{ color: color.muted, fontFamily: 'JakartaSemiBold' }}>{availability.button}</Copy>
+        </View>}
     </View>),
   };
-  return <ClubScreen number={4} actions={(node, label) => node.id === '113:2185'
-    ? (canBook ? { press: development } : undefined) : actions(node, label)} frame={frame} patches={patches} />;
+  return <ClubScreen number={4} actions={actions} frame={frame} patches={patches} />;
+}
+
+export function MyBookings({ actions, go, params }) {
+  const { api, invalidateBookings } = useSession();
+  const resource = useJsonResource('/v1/bookings?active=1&per_page=100', true);
+  const deadlines = useMemo(() => resource.value?.flatMap(({ training_session: session }) => [
+    Date.parse(session?.starts_at), Date.parse(session?.ends_at),
+  ]), [resource.value]);
+  const now = useClock(deadlines);
+  const cancelling = useRef(false);
+  const [selected, setSelected] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+  const bookings = (resource.value || []).filter(booking => Date.parse(booking.training_session?.ends_at) > now);
+  const confirmed = bookings.some(booking => String(booking.id) === String(params.confirmed));
+  const frame = useClubFrame(resource, error || (confirmed ? 'Rezervarea a fost confirmată.' : null));
+
+  const cancel = async id => {
+    if (cancelling.current) return;
+    cancelling.current = true;
+    setBusy(true);
+    setError(null);
+    try {
+      await api('/v1/bookings/' + id, { method: 'DELETE' });
+      setSelected(null);
+    } catch (failure) {
+      setError(failure.message);
+    } finally {
+      invalidateBookings();
+      cancelling.current = false;
+      setBusy(false);
+    }
+  };
+
+  return <ClubScreen number={14} actions={actions} frame={frame}>
+    <Body>
+      {resource.loading && !resource.value && <ActivityIndicator color={color.green} accessibilityLabel="Se încarcă rezervările" />}
+      {!resource.loading && !resource.error && !bookings.length && <>
+        <Empty title="Nu ai rezervări" />
+        <Button onPress={() => go(3, {}, true)}>Vezi programul claselor</Button>
+      </>}
+      {bookings.map(booking => {
+        const session = booking.training_session;
+        const timezone = session.gym?.timezone;
+        const upcoming = Date.parse(session.starts_at) > now;
+        const status = session.cancelled_at ? 'Clasă anulată' : upcoming ? 'Confirmată' : 'În desfășurare';
+        return <Card key={booking.id}>
+          <Row style={{ justifyContent: 'space-between' }}>
+            <Copy variant="heading" style={{ flex: 1 }}>{session.name}</Copy>
+            <Tag>{status}</Tag>
+          </Row>
+          <Copy variant="small">{session.gym?.name} · {dateLabel(session.starts_at, timezone)}</Copy>
+          <Copy variant="small">{classDetail(session, timezone)}</Copy>
+          <Button kind="secondary" onPress={() => go(4, { gym: session.gym_id, session: session.id, timezone })}>Detalii clasă</Button>
+          {upcoming && !session.cancelled_at && (selected === booking.id ? <>
+            <Copy variant="small">Vrei să anulezi rezervarea?</Copy>
+            <Button kind="danger" busy={busy || resource.loading} onPress={() => cancel(booking.id)}>Confirmă anularea</Button>
+            {!busy && <Button kind="secondary" onPress={() => setSelected(null)}>Păstrează rezervarea</Button>}
+          </> : <Button kind="danger" busy={busy} onPress={() => { setError(null); setSelected(booking.id); }}>Anulează rezervarea</Button>)}
+        </Card>;
+      })}
+    </Body>
+  </ClubScreen>;
 }
 
 function TrainerAvatar({ trainer, size = 80 }) {
@@ -470,6 +629,7 @@ export function Trainer({ actions, go, params }) {
   const now = useClock();
   const [pickedDay, setPickedDay] = useState(null);
   const memberships = useJsonResource(membershipsPath, true);
+  const bookings = useBookings();
   const sessionResource = useJsonResource(gym && !requestedTrainer && session ? `${gymPath(gym)}/training-sessions/${session}` : null);
   const trainerId = requestedTrainer || sessionResource.value?.trainer_id;
   const recordResource = useJsonResource(gym && trainerId ? `${gymPath(gym)}/trainers/${trainerId}` : null);
@@ -533,7 +693,8 @@ export function Trainer({ actions, go, params }) {
             })}
           </View>
           {schedule.sessions.map(item => {
-            const availability = sessionAvailability(item, eligibleMembership(memberships.value || [], gymResource.value, item, now), now);
+            const availability = sessionAvailability({ ...item, is_booked: bookings.hasSession(item.id) },
+              eligibleMembership(memberships.value || [], gymResource.value, item, now), now);
             const duration = Math.round((Date.parse(item.ends_at) - Date.parse(item.starts_at)) / 60000);
             const remaining = item.remaining_spots ?? (item.capacity != null && item.bookings_count != null ? Math.max(0, item.capacity - item.bookings_count) : null);
             const muted = !availability.canBook;
@@ -651,8 +812,11 @@ export function Profile({ actions, go, signOut, development }) {
     '113:3181': dateLabel(current?.ends_at),
     '113:3186': `${expires} zile`,
     '113:3189': `Toate abonamentele mele (${resource.value?.length || 0})`,
+    '113:3198': { style: { width: '100%' } },
     '113:3206': 'În dezvoltare',
-    '113:3209': false,
+    '113:3209': { style: { width: '100%' } },
+    '113:3216': 'Rezervările mele',
+    '113:3217': false,
     '113:3257': panel(<View style={{ width: '100%', marginTop: 20, gap: 8 }}>
       <Entry title="Explorează sălile" onPress={() => go(5)} />
       <Entry title="Istoric plăți" onPress={() => go(50)} />
@@ -662,6 +826,7 @@ export function Profile({ actions, go, signOut, development }) {
   const links = {
     '113:3145': [45, 'Editează profilul'],
     '113:3188': [2, 'Toate abonamentele mele'],
+    '113:3209': [14, 'Rezervările mele'],
     '113:3227': [45, 'Date personale și contact'],
     '113:3232': [48, 'Notificări și alerte'],
     '113:3247': [46, 'Securitate și cont'],

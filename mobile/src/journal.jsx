@@ -207,7 +207,8 @@ export function WorkoutForm({ number, actions, go, back, params }) {
   const patches = {
     '131:5741': number === 19 && editing ? 'Editează antrenamentul' : undefined,
     '132:5949': editing ? 'Actualizează denumirea din jurnal.' : 'Alege un nume și adaugă exercițiile.',
-    '131:5755': number === 19 && !params.name ? false : undefined,
+    '131:5755': number === 19
+      ? (params.name ? { style: { height: undefined, alignItems: 'center' } } : false) : undefined,
     '131:5758': number === 19 ? `Săptămâna: ${params.name || ''}` : 'Volum total: greutate × repetări pentru seturile înregistrate.',
     '132:5958': false,
     '131:5749': number === 19 && editing ? false : undefined,

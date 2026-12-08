@@ -460,6 +460,24 @@ class BookingApiTest extends TestCase
             ->assertJsonPath('meta.total', 0);
     }
 
+    public function test_active_bookings_disappear_at_the_session_end_but_remain_in_history(): void
+    {
+        $end = CarbonImmutable::parse('2026-11-30 18:30:00', 'Europe/Chisinau')->utc();
+        $this->travelTo($end->subSecond());
+        $user = User::factory()->create();
+        $session = TrainingSession::factory()->create(['starts_at' => $end->subHour(), 'ends_at' => $end]);
+        $booking = Booking::factory()->for($user)->for($session, 'trainingSession')->create();
+        Sanctum::actingAs($user);
+        $active = route('bookings.index', ['active' => 1]);
+
+        $this->getJson($active)->assertOk()->assertJsonPath('data.0.id', $booking->id);
+        $this->travelTo($end);
+
+        $this->getJson($active)->assertOk()->assertJsonPath('data', []);
+        $this->getJson(route('bookings.index'))->assertOk()->assertJsonPath('data.0.id', $booking->id);
+        $this->assertModelExists($booking);
+    }
+
     public function test_guest_cannot_list_bookings_and_receives_401(): void
     {
         $this->getJson(route('bookings.index'))->assertUnauthorized();
