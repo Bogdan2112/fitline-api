@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { ActivityIndicator, Keyboard, StyleSheet, View } from 'react-native';
 import { request } from './api';
-import { ClassDetail, Classes, Gym, Home, Memberships, Plan, Profile } from './club';
+import { ClassDetail, Classes, Gym, Home, Memberships, Plan, Profile, Trainer } from './club';
 import { Explore } from './explore';
 import { DesignScreen } from './DesignScreen';
 import { Activity, Catalog, ExerciseForm, Journal, SetForm, Week, WeekForm, Workout, WorkoutForm } from './journal';
@@ -14,12 +14,12 @@ const liveScreens = {
   9: WeekForm, 10: Catalog, 11: Activity, 12: Activity, 13: Profile, 15: Plan,
   19: WorkoutForm, 20: Workout, 21: SetForm, 23: ExerciseForm, 24: WorkoutForm,
   25: Workout, 26: Workout, 27: Week, 28: Activity, 29: Home, 30: Plan, 31: Memberships,
-  32: Plan, 33: Plan, 52: Activity, 53: Activity, 54: Activity, 55: Activity,
+  32: Plan, 33: Plan, 38: Trainer, 52: Activity, 53: Activity, 54: Activity, 55: Activity,
   56: Activity, 57: Activity, 58: Activity, 59: Activity,
 };
 
 const required = {
-  4: ['gym', 'session'], 6: ['gym'], 10: ['workout'], 20: ['workout'], 21: ['exercise'],
+  4: ['gym', 'session'], 38: ['gym'], 6: ['gym'], 10: ['workout'], 20: ['workout'], 21: ['exercise'],
   23: ['workout'], 24: ['workout'], 25: ['workout'], 26: ['workout'], 27: ['week'], 30: ['membership'],
 };
 

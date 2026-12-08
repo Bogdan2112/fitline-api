@@ -48,6 +48,8 @@ class WeeklyDemoScheduleSeeder extends Seeder
             $member = User::query()->where('email', 'member@fitline.example')->firstOrFail();
 
             foreach ($gyms as $gymIndex => $gym) {
+                $classTrainers = $gym->trainingSchedules()->whereNotNull('trainer_id')->pluck('trainer_id', 'name');
+                $registeredTrainers = $gym->trainers()->get()->keyBy('id');
                 $monday = CarbonImmutable::now($gym->timezone)->startOfWeek();
                 foreach (range(0, 55) as $offset) {
                     $day = $monday->addDays($offset);
@@ -55,11 +57,14 @@ class WeeklyDemoScheduleSeeder extends Seeder
                     foreach ($hours as $slot => $hour) {
                         $name = $classes[($day->dayOfWeekIso + $slot + $gymIndex) % count($classes)];
                         $trainer = $trainers[($gymIndex + $slot) % count($trainers)];
+                        $registeredTrainer = $registeredTrainers->get($classTrainers->get($name));
+                        $trainer = $registeredTrainer?->name ?? $trainer;
                         $startsAt = $day->setTime($hour, $slot === 0 ? 30 : 0)->utc();
                         $gym->trainingSessions()->firstOrCreate(['name' => $name, 'starts_at' => $startsAt], [
                             'description' => "Clasă demonstrativă de {$name}, cu durată de 50 minute. Antrenor: {$trainer}. Studio ".($slot + 1).'. Programul se repetă săptămânal.',
                             'ends_at' => $startsAt->addMinutes(50),
                             'capacity' => [12, 20, 16][$slot],
+                            'trainer_id' => $registeredTrainer?->id,
                         ]);
                     }
                 }

@@ -52,4 +52,18 @@ class ProgressApiTest extends TestCase
         $this->actingAs(User::factory()->create())->getJson('/api/v1/progress')
             ->assertOk()->assertExactJson(['data' => []]);
     }
+
+    public function test_history_includes_data_needed_by_six_month_and_year_charts(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-08 12:00:00', 'UTC'));
+        $user = User::factory()->create();
+        $week = Week::factory()->for($user)->create();
+        $older = Workout::factory()->for($week)->create(['created_at' => '2026-02-01 10:00:00', 'duration_seconds' => null]);
+        $recent = Workout::factory()->for($week)->create(['created_at' => '2026-07-01 10:00:00', 'duration_seconds' => 3600]);
+
+        $this->actingAs($user)->getJson('/api/v1/progress')->assertOk()
+            ->assertJsonPath('data.*.id', [$older->id, $recent->id])
+            ->assertJsonPath('data.0.duration_seconds', null)
+            ->assertJsonPath('data.1.duration_seconds', 3600);
+    }
 }

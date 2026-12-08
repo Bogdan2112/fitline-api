@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Booking;
 use App\Models\Gym;
+use App\Models\Trainer;
 use App\Models\TrainingSchedule;
 use App\Models\TrainingSession;
 use App\Models\User;
@@ -17,6 +18,36 @@ use Tests\TestCase;
 class TrainingScheduleServiceTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_generated_sessions_keep_the_rules_trainer(): void
+    {
+        $trainer = Trainer::factory()->create();
+        $schedule = TrainingSchedule::factory()->for($trainer->gym)->for($trainer)->create();
+
+        app(TrainingScheduleService::class)->generateForWeek($trainer->gym, CarbonImmutable::parse('2026-12-07', $trainer->gym->timezone));
+
+        $session = $schedule->trainingSessions()->sole();
+        $this->assertSame($trainer->id, $session->trainer_id);
+        $this->assertSame($trainer->gym_id, $session->gym_id);
+    }
+
+    public function test_generation_rejects_a_trainer_from_another_gym(): void
+    {
+        $trainer = Trainer::factory()->create();
+        $schedule = TrainingSchedule::factory()->for($trainer)->create();
+        $this->expectException(ValidationException::class);
+
+        app(TrainingScheduleService::class)->generateForWeek($schedule->gym, CarbonImmutable::parse('2026-12-07', $schedule->gym->timezone));
+    }
+
+    public function test_generation_rejects_an_inactive_trainer(): void
+    {
+        $trainer = Trainer::factory()->create(['is_active' => false]);
+        $schedule = TrainingSchedule::factory()->for($trainer->gym)->for($trainer)->create();
+        $this->expectException(ValidationException::class);
+
+        app(TrainingScheduleService::class)->generateForWeek($schedule->gym, CarbonImmutable::parse('2026-12-07', $schedule->gym->timezone));
+    }
 
     public function test_generates_only_selected_gyms_active_rules_with_local_dates_stored_in_utc(): void
     {

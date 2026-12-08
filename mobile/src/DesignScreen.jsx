@@ -125,9 +125,10 @@ export function DesignFragment({ number, id, patches, actions }) {
   }} />;
 }
 
-export function DesignScreen({ number, actions, input, patches, children, busy, refreshControl, notice, compact = false, scrollKey, footer }) {
-  const scrollRef = useRef(null);
-  useEffect(() => { scrollRef.current?.scrollTo({ y: 0, animated: false }); }, [scrollKey]);
+export function DesignScreen({ number, actions, input, patches, children, busy, refreshControl, notice, compact = false, scrollKey, footer, scrollContainerRef }) {
+  const localScrollRef = useRef(null);
+  const scrollRef = scrollContainerRef || localScrollRef;
+  useEffect(() => { scrollRef.current?.scrollTo({ y: 0, animated: false }); }, [scrollKey, scrollRef]);
   const window = useWindowDimensions();
   const width = Math.min(window.width, 440);
   const ratio = width / 393;

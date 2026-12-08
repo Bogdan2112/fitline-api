@@ -8,6 +8,7 @@ use App\Models\GymPhoto;
 use App\Models\Membership;
 use App\Models\MembershipPlan;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Gate;
 use Laravel\Sanctum\Sanctum;
@@ -17,6 +18,27 @@ use Tests\TestCase;
 class MembershipApiTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_membership_list_and_details_include_the_associated_gyms_hours_for_access_summary(): void
+    {
+        $gym = Gym::factory()->create(['timezone' => 'Europe/Chisinau']);
+        GymOpeningHour::factory()->for($gym)->create(['day_of_week' => 1, 'opens_at' => '07:00:00', 'closes_at' => '22:00:00']);
+        GymOpeningHour::factory()->for($gym)->create(['day_of_week' => 7, 'opens_at' => null, 'closes_at' => null]);
+        GymOpeningHour::factory()->create(['day_of_week' => 1, 'opens_at' => '10:00:00', 'closes_at' => '12:00:00']);
+        $plan = MembershipPlan::factory()->for($gym)->create();
+        $user = User::factory()->create();
+        $membership = Membership::factory()->for($user)->forPlan($plan, CarbonImmutable::now('UTC'))->create();
+        Sanctum::actingAs($user);
+
+        $this->getJson(route('memberships.index'))->assertOk()
+            ->assertJsonPath('data.0.gym.timezone', 'Europe/Chisinau')
+            ->assertJsonPath('data.0.gym.opening_hours.0.opens_at', '07:00')
+            ->assertJsonPath('data.0.gym.opening_hours.0.closes_at', '22:00')
+            ->assertJsonPath('data.0.gym.opening_hours.1.is_closed', true)
+            ->assertJsonCount(2, 'data.0.gym.opening_hours');
+        $this->getJson(route('memberships.show', ['membership' => $membership]))->assertOk()
+            ->assertJsonPath('data.gym.opening_hours.0.opens_at', '07:00');
+    }
 
     #[DataProvider('protectedPaths')]
     public function test_catalog_and_memberships_return_401_for_guests(string $path): void

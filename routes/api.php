@@ -10,6 +10,7 @@ use App\Http\Controllers\MembershipController;
 use App\Http\Controllers\MembershipPlanController;
 use App\Http\Controllers\ProgressController;
 use App\Http\Controllers\SetController;
+use App\Http\Controllers\TrainerController;
 use App\Http\Controllers\TrainingSessionController;
 use App\Http\Controllers\WeekController;
 use App\Http\Controllers\WokoutXCatalogController;
@@ -102,6 +103,12 @@ Route::prefix('v1')
         Route::get('/memberships', [MembershipController::class, 'index'])->name('memberships.index');
         Route::get('/gyms/{gym}/training-sessions', [TrainingSessionController::class, 'index'])
             ->whereNumber('gym')->name('training-sessions.index');
+        Route::get('/gyms/{gym}/trainers', [TrainerController::class, 'index'])
+            ->whereNumber('gym')->name('trainers.index');
+        Route::get('/gyms/{gym}/trainers/{trainer}', [TrainerController::class, 'show'])
+            ->whereNumber(['gym', 'trainer'])->scopeBindings()->name('trainers.show');
+        Route::get('/gyms/{gym}/trainers/{trainer}/training-sessions', [TrainerController::class, 'trainingSessions'])
+            ->whereNumber(['gym', 'trainer'])->scopeBindings()->name('trainers.training-sessions');
         Route::get('/gyms/{gym}/training-sessions/{trainingSession}', [TrainingSessionController::class, 'show'])
             ->whereNumber(['gym', 'trainingSession'])->scopeBindings()->name('training-sessions.show');
         Route::get('/memberships/{membership}', [MembershipController::class, 'show'])

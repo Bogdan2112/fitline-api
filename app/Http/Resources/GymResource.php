@@ -18,6 +18,8 @@ class GymResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'city' => $this->city,
+            'timezone' => $this->timezone,
+            'opening_hours' => GymOpeningHourResource::collection($this->whenLoaded('openingHours')),
         ];
     }
 }

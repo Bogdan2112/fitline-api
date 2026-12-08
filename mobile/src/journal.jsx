@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Platform, Pressable, RefreshControl, View } from 'react-native';
 import { data, list } from './api';
-import { DesignScreen } from './DesignScreen';
+import { DesignFragment, DesignScreen } from './DesignScreen';
 import { useSession } from './session';
 import { useResource } from './useResource';
 import { ProgressRow, Segments } from './progress';
@@ -81,8 +81,11 @@ export function Journal({ actions, go }) {
       <Row style={{ justifyContent: 'space-between' }}>
         <Copy variant="title" style={{ flex: 1, fontSize: 23, lineHeight: 32 }}>Jurnal antrenamente</Copy>
         <Pressable accessibilityRole="button" accessibilityLabel="Alege anul" accessibilityState={{ expanded: showYears }} onPress={() => setShowYears(!showYears)}
-          style={{ borderWidth: 1, borderColor: color.line, borderRadius: 24, paddingHorizontal: 16, minHeight: 44, justifyContent: 'center', backgroundColor: color.white }}>
-          <Copy variant="strong">{year}⌄</Copy>
+          style={{ borderWidth: 1, borderColor: color.line, borderRadius: 24, paddingHorizontal: 14, minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: color.white }}>
+          <Copy variant="strong">{year}</Copy>
+          <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ transform: [{ rotate: showYears ? '-90deg' : '90deg' }] }}>
+            <DesignFragment number={38} id="131:5736" />
+          </View>
         </Pressable>
       </Row>
       {showYears && <FilterBar>{Array.from({ length: 10 }, (_, index) => currentYear - index).map(value =>

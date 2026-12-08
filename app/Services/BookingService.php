@@ -136,7 +136,7 @@ class BookingService
         int $page = 1,
     ): LengthAwarePaginator {
         return $user->bookings()
-            ->with('trainingSession.gym')
+            ->with(['trainingSession.gym', 'trainingSession.trainer'])
             ->orderByDesc('created_at')
             ->orderByDesc('id')
             ->paginate($perPage, ['*'], 'page', $page);

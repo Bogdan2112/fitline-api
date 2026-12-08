@@ -7,6 +7,7 @@ use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class TrainingScheduleService
@@ -45,12 +46,13 @@ class TrainingScheduleService
                 }
 
                 Validator::make($schedule->only([
-                    'day_of_week', 'starts_at', 'duration_minutes', 'capacity',
+                    'day_of_week', 'starts_at', 'duration_minutes', 'capacity', 'trainer_id',
                 ]), [
                     'day_of_week' => ['required', 'integer', 'between:1,7'],
                     'starts_at' => ['required', 'date_format:H:i,H:i:s'],
                     'duration_minutes' => ['required', 'integer', 'between:1,65535'],
                     'capacity' => ['nullable', 'integer', 'between:1,65535'],
+                    'trainer_id' => ['nullable', Rule::exists('trainers', 'id')->where('gym_id', $gym->id)->where('is_active', true)],
                 ])->validate();
 
                 $day = $weekStart->addDays($schedule->day_of_week - 1);
@@ -71,6 +73,7 @@ class TrainingScheduleService
                     'starts_at' => $startsAt,
                     'ends_at' => $endsAt,
                     'capacity' => $schedule->capacity,
+                    'trainer_id' => $schedule->trainer_id,
                 ]);
                 $session->gym()->associate($gym);
                 $session->save();

@@ -15,7 +15,7 @@ class TrainingSchedule extends Model
 
     protected $fillable = [
         'name', 'description', 'day_of_week', 'starts_at',
-        'duration_minutes', 'capacity', 'is_active',
+        'duration_minutes', 'capacity', 'is_active', 'trainer_id',
     ];
 
     protected function casts(): array
@@ -31,6 +31,11 @@ class TrainingSchedule extends Model
     public function gym(): BelongsTo
     {
         return $this->belongsTo(Gym::class);
+    }
+
+    public function trainer(): BelongsTo
+    {
+        return $this->belongsTo(Trainer::class);
     }
 
     public function trainingSessions(): HasMany

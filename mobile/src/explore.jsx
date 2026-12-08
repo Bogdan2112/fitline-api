@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, TextInput, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { data, photoUrl } from './api';
 import { DesignFragment, DesignScreen } from './DesignScreen';
@@ -10,8 +10,9 @@ import { Segments } from './progress';
 import { Pagination } from './Pagination';
 import { usePagedResource } from './usePagedResource';
 import { useJsonResource, useResource } from './useResource';
-import { accessDescription, accessLabels, activeChips, categoryLabels, exploreQuery, money, sortLabels, withoutChip } from './exploreData';
+import { accessLabels, activeChips, categoryLabels, exploreQuery, money, sortLabels, withoutChip } from './exploreData';
 import { Button, Card, color, Copy, Empty, Notice, Row } from './ui';
+import { MembershipPlanCard as PlanCard } from './MembershipPlanCard';
 
 function findHeader(node) {
   if (typeof node === 'string') return null;
@@ -33,7 +34,7 @@ function useDebounced(value, delay = 250) {
 }
 function Header({ back, mode }) {
   return <View style={styles.header}>
-    <Pressable accessibilityRole="button" accessibilityLabel="Înapoi" onPress={back} style={styles.back}><DesignFragment number={55} id="114:1649" /></Pressable>
+    <Pressable accessibilityRole="button" accessibilityLabel="Înapoi" onPress={back} style={styles.back}><Image source={require('../assets/figma/ef972f3a-8c04-4055-a82c-9bbdb53d2fab.svg')} style={{ width: 20, height: 20 }} accessible={false} /></Pressable>
     <View style={styles.fill}><Copy style={styles.headerTitle}>Explorează</Copy><Copy style={styles.small}>{mode === 'plans' ? 'Găsește abonamentul potrivit' : 'Găsește sala potrivită'}</Copy></View>
     <DesignFragment number={55} id="I145:7510;131:5742" />
   </View>;
@@ -111,26 +112,37 @@ function FilterSheet({ visible, close, mode, filters, apply, options, query }) {
     </View>
   </Modal>;
 }
-function PlanCard({ plan, go }) {
-  return <Card style={{ gap: 6 }}>
-    <Copy style={styles.small}>{plan.gym.name}</Copy><Copy style={styles.planTitle}>{plan.name}</Copy>
-    <Row style={{ alignItems: 'baseline', gap: 6, flexWrap: 'wrap' }}><Copy style={styles.price}>{money(plan.price_amount / 100, plan.currency)}</Copy><Copy style={styles.small}>/ {plan.duration_days} zile</Copy></Row>
-    {plan.duration_days !== 30 && <Copy style={styles.small}>{money(plan.price_per_30_days, plan.currency)} / 30 zile</Copy>}
-    <Copy style={styles.small}>{accessDescription(plan)}</Copy>
-    <Row style={{ marginTop: 6, gap: 16, flexWrap: 'wrap' }}>
-      <Pressable accessibilityRole="button" onPress={() => go(plan.access_ends_at ? 33 : 32, { gym: plan.gym_id, plan: plan.id })} style={({ pressed }) => [styles.primaryCompact, pressed && styles.pressed]}><Copy style={styles.primaryText}>Vezi abonamentul</Copy></Pressable>
-      <Pressable accessibilityRole="button" onPress={() => go(6, { gym: plan.gym_id })} style={styles.textButton}><Copy style={styles.greenText}>Vezi sala</Copy></Pressable>
-    </Row>
-  </Card>;
+function SortMenu({ visible, anchor, value, choose, close }) {
+  const { width, height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const menuWidth = Math.min(210, width - 24);
+  const menuHeight = 178;
+  const left = Math.max(12, Math.min((anchor?.x || 0) + (anchor?.width || 0) - menuWidth, width - menuWidth - 12));
+  const below = (anchor?.y || 0) + (anchor?.height || 0) + 4;
+  const top = Math.max(insets.top + 8, below + menuHeight <= height - insets.bottom - 8 ? below : (anchor?.y || 0) - menuHeight - 4);
+  return <Modal visible={visible} transparent animationType="none" onRequestClose={close}>
+    <View style={{ flex: 1 }}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Închide sortarea" onPress={close} style={StyleSheet.absoluteFill} />
+      <View accessibilityViewIsModal style={[styles.sortMenu, { top, left, width: menuWidth }]}>
+        <Copy style={styles.sortCaption}>Sortează după</Copy>
+        {Object.entries(sortLabels).map(([key, label]) => <Pressable key={key} accessibilityRole="button" accessibilityLabel={label}
+          accessibilityState={{ selected: key === value }} onPress={() => choose(key)}
+          style={({ pressed }) => [styles.sortOption, key === value && styles.sortOptionSelected, pressed && styles.pressed]}>
+          <Copy style={[styles.sortOptionText, key === value && styles.greenSmall]}>{label}</Copy>
+          {key === value && <Copy style={{ color: color.green, fontSize: 14 }}>✓</Copy>}
+        </Pressable>)}
+      </View>
+    </View>
+  </Modal>;
 }
 function GymCard({ gym, go }) {
-  return <Card style={{ padding: 12 }}><Row style={{ alignItems: 'stretch' }}>
+  return <Card onPress={() => go(6, { gym: gym.id })} label={`Vezi sala ${gym.name}`} style={{ padding: 8, borderRadius: 20 }}><Row style={{ gap: 10 }}>
     {gym.photo_url ? <Image source={{ uri: photoUrl(gym.photo_url) }} contentFit="cover" style={styles.gymPhoto} /> : <View style={[styles.gymPhoto, { backgroundColor: color.sage }]} />}
-    <View style={[styles.fill, { gap: 5 }]}><Copy style={styles.gymTitle}>{gym.name}</Copy><Copy style={styles.small}>{[gym.city, gym.area].filter(Boolean).join(' · ')}</Copy>
-      <View style={[styles.wrap, { gap: 4 }]}>{gym.facilities.slice(0, 3).map(facility => <View key={facility} style={styles.facility}><Copy style={styles.facilityText}>{facility}</Copy></View>)}</View>
-      <Row style={{ marginTop: 4, justifyContent: 'space-between', flexWrap: 'wrap', gap: 4 }}>
-        <Copy style={styles.small}>{gym.min_price_per_30_days == null ? 'Fără oferte active' : `de la ${money(gym.min_price_per_30_days, gym.currency)} / 30 zile`}</Copy>
-        <Pressable accessibilityRole="button" accessibilityLabel={`Vezi sala ${gym.name}`} onPress={() => go(6, { gym: gym.id })} style={styles.primaryCompact}><Copy style={styles.primaryText}>Vezi sala</Copy></Pressable>
+    <View style={[styles.fill, { gap: 2 }]}><Text numberOfLines={1} style={styles.gymTitle}>{gym.name}</Text><Text numberOfLines={1} style={{ fontSize: 10, lineHeight: 14, color: color.muted }}>{[gym.city, gym.area].filter(Boolean).join(' · ')}</Text>
+      <View style={{ flexDirection: 'row', gap: 4, overflow: 'hidden' }}>{gym.facilities.slice(0, 3).map(facility => <View key={facility} style={styles.facility}><Copy style={styles.facilityText}>{facility}</Copy></View>)}</View>
+      <Row style={{ justifyContent: 'space-between', gap: 4 }}>
+        <Text numberOfLines={1} style={{ flex: 1, minWidth: 0, fontSize: 10, lineHeight: 16, color: color.muted }}>{gym.min_price_per_30_days == null ? 'Fără oferte active' : `de la ${money(gym.min_price_per_30_days, gym.currency)} / 30 zile`}</Text>
+        <Copy style={{ fontSize: 11, lineHeight: 16, fontFamily: 'JakartaSemiBold', color: color.green }}>Vezi sala ›</Copy>
       </Row>
     </View>
   </Row></Card>;
@@ -138,10 +150,20 @@ function GymCard({ gym, go }) {
 
 export function Explore({ actions, go, back, params }) {
   const [mode, setMode] = useState(params.mode === 'gyms' ? 'gyms' : 'plans');
-  const [query, setQuery] = useState('');
-  const [filters, setFilters] = useState({});
+  const [searches, setSearches] = useState({
+    plans: { query: '', filters: params.gym ? { gym_ids: [Number(params.gym)] } : {} },
+    gyms: { query: '', filters: {} },
+  });
+  const { query, filters } = searches[mode];
+  const setQuery = value => setSearches(previous => ({ ...previous, [mode]: { ...previous[mode], query: value } }));
+  const setFilters = value => setSearches(previous => ({ ...previous, [mode]: { ...previous[mode], filters: typeof value === 'function' ? value(previous[mode].filters) : value } }));
+  const scrollContainer = useRef(null);
+  const resultsY = useRef(0);
+  const pendingResultsScroll = useRef(false);
   const [sheet, setSheet] = useState(Boolean(params.filters));
   const [sorting, setSorting] = useState(false);
+  const [sortAnchor, setSortAnchor] = useState(null);
+  const sortButton = useRef(null);
   const [sort, setSort] = useState('price_asc');
   const debouncedQuery = useDebounced(query);
   const effective = mode === 'gyms' ? Object.fromEntries(Object.entries(filters).filter(([key]) => !['categories', 'duration_days', 'access'].includes(key))) : filters;
@@ -153,31 +175,56 @@ export function Explore({ actions, go, back, params }) {
   const optionResource = useResource('explore-options', loadOptions);
   const options = optionResource.value || {};
   const chips = activeChips(effective, options);
-  const changeMode = next => { setMode(next); setSorting(false); };
-  return <DesignScreen number={5} actions={actions} scrollKey={`${mode}-${resource.page}`} patches={{ [headerId]: { element: <Header back={back} mode={mode} /> } }}
+  useEffect(() => {
+    if (!pendingResultsScroll.current || resource.loading || mapLocations.loading) return;
+    const frame = requestAnimationFrame(() => {
+      pendingResultsScroll.current = false;
+      scrollContainer.current?.scrollTo({ y: resultsY.current, animated: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [resource.loading, mapLocations.loading, path]);
+  const showGymPlans = gym => {
+    pendingResultsScroll.current = !(filters.gym_ids?.length === 1 && filters.gym_ids[0] === gym.id);
+    setFilters(value => ({ ...value, gym_ids: [gym.id] }));
+    scrollContainer.current?.scrollTo({ y: resultsY.current, animated: true });
+  };
+  const changeMode = next => { pendingResultsScroll.current = false; setMode(next); setSorting(false); };
+  const toggleSort = () => {
+    if (mode === 'gyms' || sorting) { setSorting(!sorting); return; }
+    sortButton.current?.measureInWindow((x, y, width, height) => { setSortAnchor({ x, y, width, height }); setSorting(true); });
+  };
+  return <DesignScreen number={5} actions={actions} scrollKey={resource.page} scrollContainerRef={scrollContainer} patches={{ [headerId]: { element: <Header back={back} mode={mode} /> } }}
     refreshControl={<RefreshControl refreshing={resource.loading} onRefresh={() => { resource.reload(); mapLocations.reload(); }} tintColor={color.green} />}
     notice={<><Notice message={resource.error} retry={resource.retry} /><Notice message={optionResource.error} retry={optionResource.reload} /></>}>
     <View style={styles.body}>
+      <Segments options={[["plans", 'Abonamente'], ["gyms", 'Săli']]} value={mode} onChange={changeMode} />
       <Row style={{ gap: 10 }}><View style={styles.search}><Image source={require('../assets/explore-search.svg')} style={{ width: 18, height: 18 }} accessible={false} /><TextInput accessibilityLabel={mode === 'plans' ? 'Caută sală, abonament sau zonă' : 'Caută sală sau zonă'} placeholder={mode === 'plans' ? 'Caută sală, abonament sau zonă' : 'Caută sală sau zonă'} placeholderTextColor={color.muted} value={query} onChangeText={setQuery} autoCorrect={false} style={styles.searchInput} /></View>
         <Pressable accessibilityRole="button" accessibilityLabel="Filtre" onPress={() => setSheet(true)} style={styles.filterButton}><Image source={require('../assets/explore-filter.svg')} style={{ width: 20, height: 20 }} accessible={false} />{chips.length > 0 && <View style={styles.badge}><Copy style={styles.badgeText}>{chips.length}</Copy></View>}</Pressable>
       </Row>
-      <Segments options={[["plans", 'Abonamente'], ["gyms", 'Săli']]} value={mode} onChange={changeMode} />
       {!!chips.length && <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
         {chips.map(chip => <Pressable key={`${chip.key}-${chip.value ?? ''}`} accessibilityRole="button" accessibilityLabel={`Elimină filtrul ${chip.label}`} onPress={() => setFilters(value => withoutChip(value, chip))} style={styles.activeChip}><Copy style={styles.greenSmall}>{chip.label} ×</Copy></Pressable>)}
         <Pressable accessibilityRole="button" onPress={() => setFilters({})} style={styles.textButton}><Copy style={styles.small}>Șterge tot</Copy></Pressable>
       </ScrollView>}
       {resource.loading && !resource.items.length && <ActivityIndicator color={color.green} accessibilityLabel="Se încarcă rezultatele" />}
       <ExploreMap locations={mapLocations.value || []} mode={mode} loading={mapLocations.loading || Boolean(mapLocations.error)}
-        show={gym => mode === 'plans' ? setFilters(value => ({ ...value, gym_ids: [gym.id] })) : go(6, { gym: gym.id })} />
+        openGym={gym => go(6, { gym: gym.id })}
+        show={gym => mode === 'plans' ? showGymPlans(gym) : go(6, { gym: gym.id })} />
       <Notice message={mapLocations.error} retry={mapLocations.reload} />
-      <Row style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 4 }}><Copy variant="strong">{resource.total} {mode === 'plans' ? 'abonamente' : 'săli'}</Copy><Pressable accessibilityRole="button" accessibilityLabel="Sortează rezultatele" onPress={() => setSorting(!sorting)} style={styles.textButton}><Copy style={styles.small}>Sortează: <Copy style={styles.greenSmall}>{sortLabels[sort]} ⌄</Copy></Copy></Pressable></Row>
-      {sorting && <View style={styles.wrap}>{Object.entries(sortLabels).map(([value, label]) => <Chip key={value} selected={sort === value} onPress={() => setSort(value)}>{label}</Chip>)}</View>}
+      <View onLayout={event => { resultsY.current = event.nativeEvent.layout.y; }}><Row style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 4 }}>
+        <Copy variant="strong">{resource.loading ? 'Se actualizează…' : `${resource.total} ${mode === 'plans' ? 'abonamente' : 'săli'}`}</Copy>
+        <Pressable ref={sortButton} accessibilityRole="button" accessibilityLabel="Sortează rezultatele" accessibilityState={{ expanded: sorting }} onPress={toggleSort} style={styles.textButton}>
+          {mode === 'plans' ? <Row style={{ gap: 5 }}><Copy style={styles.greenSmall}>{sortLabels[sort]}</Copy><Image source={require('../assets/figma/f5577092-5ece-4e25-bac6-d6f5f858d60d.svg')} style={{ width: 14, height: 14, transform: [{ rotate: sorting ? '-90deg' : '90deg' }] }} accessible={false} /></Row> :
+            <Copy style={styles.small}>Sortează: <Copy style={styles.greenSmall}>{sortLabels[sort]} ⌄</Copy></Copy>}
+        </Pressable>
+      </Row></View>
+      {sorting && mode === 'gyms' && <View style={styles.wrap}>{Object.entries(sortLabels).map(([value, label]) => <Chip key={value} selected={sort === value} onPress={() => setSort(value)}>{label}</Chip>)}</View>}
       {resource.items.map(item => mode === 'plans' ? <PlanCard key={item.id} plan={item} go={go} /> : <GymCard key={item.id} gym={item} go={go} />)}
       {!resource.loading && !resource.error && !resource.items.length && <><Empty title="Niciun rezultat pentru filtrele alese" detail="Încearcă altă zonă, alt preț sau elimină o parte dintre filtre." /><Button kind="secondary" onPress={() => { setFilters({}); setQuery(''); }}>Resetează căutarea</Button></>}
       <Pagination page={resource.page} lastPage={resource.lastPage} busy={resource.loading} onChange={resource.goToPage} />
       {resource.loading && resource.items.length > 0 && <ActivityIndicator color={color.green} />}
     </View>
     <FilterSheet key={`${mode}-${sheet}`} visible={sheet} close={() => setSheet(false)} mode={mode} filters={effective} apply={setFilters} options={options} query={query} />
+    <SortMenu visible={sorting && mode === 'plans'} anchor={sortAnchor} value={sort} choose={value => { setSort(value); setSorting(false); }} close={() => setSorting(false)} />
   </DesignScreen>;
 }
 
@@ -200,12 +247,20 @@ const styles = StyleSheet.create({
   textButton: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 2 },
   primaryCompact: { minHeight: 44, justifyContent: 'center', alignItems: 'center', backgroundColor: color.green, borderRadius: 44, paddingHorizontal: 18 },
   primaryText: { color: color.white, fontFamily: 'JakartaSemiBold', fontSize: 13 },
-  planTitle: { fontFamily: 'JakartaBold', fontSize: 18, lineHeight: 26 },
-  price: { fontFamily: 'JakartaExtraBold', fontSize: 28, lineHeight: 38, letterSpacing: -0.5, color: color.forest },
-  gymTitle: { fontFamily: 'JakartaBold', fontSize: 16, lineHeight: 23 },
-  gymPhoto: { width: 92, minHeight: 124, borderRadius: 14 },
-  facility: { paddingHorizontal: 8, paddingVertical: 2, backgroundColor: color.sage, borderRadius: 20 },
-  facilityText: { fontSize: 10, lineHeight: 16, fontFamily: 'JakartaSemiBold', color: color.green },
+  planCard: { padding: 12, borderRadius: 24, minHeight: 84 },
+  planPhoto: { width: 52, height: 56, borderRadius: 15 },
+  photoPlaceholder: { backgroundColor: color.sage, alignItems: 'center', justifyContent: 'center' },
+  planTitle: { fontFamily: 'JakartaBold', fontSize: 14, lineHeight: 21, color: color.ink },
+  price: { fontFamily: 'JakartaExtraBold', fontSize: 16, lineHeight: 24, color: color.green, flexShrink: 0, maxWidth: 100 },
+  sortMenu: { position: 'absolute', backgroundColor: color.white, borderWidth: 1, borderColor: color.line, borderRadius: 14, padding: 6, boxShadow: '0px 8px 24px rgba(20,53,35,0.14)' },
+  sortCaption: { fontSize: 10, lineHeight: 16, color: color.muted, paddingHorizontal: 8, paddingVertical: 5 },
+  sortOption: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 8, minHeight: 44, borderRadius: 8 },
+  sortOptionSelected: { backgroundColor: '#f2f7f2' },
+  sortOptionText: { fontFamily: 'JakartaRegular', fontSize: 12, lineHeight: 18, color: color.ink },
+  gymTitle: { fontFamily: 'JakartaBold', fontSize: 14, lineHeight: 20, color: color.ink },
+  gymPhoto: { width: 56, height: 64, borderRadius: 12 },
+  facility: { paddingHorizontal: 6, paddingVertical: 1, backgroundColor: color.sage, borderRadius: 20 },
+  facilityText: { fontSize: 9, lineHeight: 13, fontFamily: 'JakartaSemiBold', color: color.green },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { minHeight: 40, borderRadius: 30, paddingHorizontal: 14, borderWidth: 1, borderColor: color.line, backgroundColor: color.white, justifyContent: 'center' },
   chipText: { fontSize: 13, fontFamily: 'JakartaSemiBold' }, selected: { backgroundColor: color.green, borderColor: color.green },

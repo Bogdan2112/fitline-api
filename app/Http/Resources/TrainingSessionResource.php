@@ -16,6 +16,8 @@ class TrainingSessionResource extends JsonResource
                 $this->whenLoaded('gym')
             ),
             'gym_id' => $this->gym_id,
+            'trainer_id' => $this->trainer_id,
+            'trainer' => new TrainerResource($this->whenLoaded('trainer')),
             'name' => $this->name,
             'description' => $this->description,
             'starts_at' => $this->starts_at->toISOString(),

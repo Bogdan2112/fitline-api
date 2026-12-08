@@ -1,165 +1,135 @@
 import { Image } from 'expo-image';
-import { useMemo, useState } from 'react';
-import { Linking, Modal, PanResponder, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { GoogleMapCanvas } from './GoogleMapCanvas';
+import { mapLocations } from './googleMaps';
+import { photoUrl } from './api';
+import { gymAddress, gymOpeningStatus } from './mapPreviewData';
+import { useClock } from './useClock';
 import { color, Copy } from './ui';
 
-const tileSize = 256;
-const minZoom = 9;
-const maxZoom = 18;
-const tileUrl = 'https://tile.openstreetmap.org';
-const tileHeaders = Platform.OS === 'web' ? undefined : { 'User-Agent': 'Fitline/1.0 (+https://github.com/Bogdan2112/fitline-api)' };
+const apiKey = process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY?.trim();
+const mapId = process.env.EXPO_PUBLIC_GOOGLE_MAPS_MAP_ID?.trim() || 'DEMO_MAP_ID';
 
-function project(latitude, longitude) {
-  const radians = Math.max(-85.0511, Math.min(85.0511, latitude)) * Math.PI / 180;
-  return { x: (longitude + 180) / 360, y: (1 - Math.asinh(Math.tan(radians)) / Math.PI) / 2 };
-}
-
-function fit(pins, width, height) {
-  if (!pins.length) return { ...project(47.025, 28.833), zoom: 12 };
-  const left = Math.min(...pins.map(pin => pin.x));
-  const right = Math.max(...pins.map(pin => pin.x));
-  const top = Math.min(...pins.map(pin => pin.y));
-  const bottom = Math.max(...pins.map(pin => pin.y));
-  let zoom = pins.length === 1 ? 14 : 13;
-  while (zoom > minZoom && ((right - left) * tileSize * 2 ** zoom > width - 86 || (bottom - top) * tileSize * 2 ** zoom > height - 64)) {
-    zoom--;
-  }
-  return { x: (left + right) / 2, y: (top + bottom) / 2, zoom };
-}
-
-function pan(camera, { dx, dy }) {
-  const scale = tileSize * 2 ** camera.zoom;
-  return {
-    ...camera,
-    x: Math.min(1, Math.max(0, camera.x - dx / scale)),
-    y: Math.min(1, Math.max(0, camera.y - dy / scale)),
-  };
-}
-
-function MapCanvas({ pins, chosen, select, expanded, toggle, camera, setCamera }) {
-  const [size, setSize] = useState({ width: 0, height: 0 });
-  const [offset, setOffset] = useState(null);
-  const start = useMemo(() => camera ?? fit(pins, size.width, size.height), [camera, pins, size]);
-  const view = offset ? pan(start, offset) : start;
-  const gesture = useMemo(() => PanResponder.create({
-    onMoveShouldSetPanResponderCapture: (_, { dx, dy }) => Math.hypot(dx, dy) > 5,
-    onPanResponderMove: (_, { dx, dy }) => setOffset({ dx, dy }),
-    onPanResponderRelease: (_, { dx, dy }) => {
-      setCamera(pan(start, { dx, dy }));
-      setOffset(null);
-    },
-    onPanResponderTerminate: () => setOffset(null),
-  }), [start, setCamera]);
-  const scale = tileSize * 2 ** view.zoom;
-  const left = Math.round(view.x * scale - size.width / 2);
-  const top = Math.round(view.y * scale - size.height / 2);
-  const tileCount = 2 ** view.zoom;
-  const tiles = [];
-
-  if (size.width && size.height) {
-    for (let x = Math.floor(left / tileSize); x < Math.ceil((left + size.width) / tileSize); x++) {
-      for (let y = Math.max(0, Math.floor(top / tileSize)); y < Math.min(tileCount, Math.ceil((top + size.height) / tileSize)); y++) {
-        const uri = `${tileUrl}/${view.zoom}/${(x + tileCount) % tileCount}/${y}.png`;
-        tiles.push(<Image key={`${view.zoom}/${x}/${y}`} source={{ uri, headers: tileHeaders }} accessible={false}
-          style={[styles.tile, { left: x * tileSize - left, top: y * tileSize - top }]} />);
-      }
-    }
-  }
-
-  const zoomBy = step => setCamera({ ...view, zoom: view.zoom + step });
-  return <View style={[styles.canvas, expanded && styles.fullCanvas]} onLayout={({ nativeEvent: { layout } }) => {
-    setSize({ width: layout.width, height: layout.height });
-  }}>
-    <View {...gesture.panHandlers} style={[StyleSheet.absoluteFill, Platform.OS === 'web' && styles.webGestures]}>
-      <View pointerEvents="none" style={StyleSheet.absoluteFill}>{tiles}</View>
-      {size.width > 0 && pins.map(pin => {
-        const x = pin.x * scale - left;
-        const y = pin.y * scale - top;
-        if (x < 0 || y < 0 || x > size.width || y > size.height) return null;
-        const selected = pin.id === chosen;
-        return <Pressable key={pin.id} accessibilityRole="button" accessibilityLabel={`Selectează ${pin.name}`}
-          accessibilityState={{ selected }} onPress={() => select(pin.id)} hitSlop={8}
-          style={[styles.pin, selected && styles.selectedPin, { left: x - 13, top: y - 13 }]}>
-          <View style={styles.pinCenter} />
-        </Pressable>;
-      })}
+function GymPreview({ gym, mode, close, visit, plans }) {
+  const now = useClock();
+  const hours = gymOpeningStatus(gym, now);
+  const [photoFailed, setPhotoFailed] = useState(false);
+  return <View style={styles.card} accessibilityLiveRegion="polite">
+    <View style={styles.cardHeading}>
+      {gym.photo_url && !photoFailed ? <Image source={{ uri: photoUrl(gym.photo_url) }} contentFit="cover" style={styles.photo} onError={() => setPhotoFailed(true)} accessible={false} />
+        : <View style={[styles.photo, { backgroundColor: color.sage, alignItems: 'center', justifyContent: 'center' }]}><Image source={require('../assets/map-location.svg')} style={{ width: 28, height: 28 }} accessible={false} /></View>}
+      <View style={{ flex: 1, minWidth: 0, gap: 8, paddingRight: 28 }}>
+        <Copy style={styles.gymName}>{gym.name}</Copy>
+        <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>
+          <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: hours.open ? color.green : color.muted }} />
+          <Copy style={[styles.address, { flex: 1, color: hours.open ? color.green : color.muted }]}>{hours.label}</Copy>
+        </View>
+      </View>
     </View>
-    <View style={styles.controls}>
-      <Pressable accessibilityRole="button" accessibilityLabel={expanded ? 'Închide harta extinsă' : 'Extinde harta'} onPress={toggle} style={styles.control}>
-        {expanded
-          ? <Copy style={styles.controlText}>×</Copy>
-          : <Image source={require('../assets/explore-expand.svg')} style={styles.expandIcon} accessible={false} />}
+    <Pressable accessibilityRole="button" accessibilityLabel="Închide detaliile sălii de pe hartă" onPress={close} style={styles.close}><Copy style={{ fontSize: 27, lineHeight: 30, color: color.muted }}>×</Copy></Pressable>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <Image source={require('../assets/map-location.svg')} style={{ width: 20, height: 20 }} accessible={false} />
+      <Copy style={[styles.address, { flex: 1, color: color.ink }]}>{gymAddress(gym)}</Copy>
+    </View>
+    {!!gym.facilities?.length && <View style={styles.facilities}>{gym.facilities.slice(0, 3).map(facility => <View key={facility} style={styles.facility}><Copy style={{ fontSize: 11, lineHeight: 16 }}>{facility}</Copy></View>)}</View>}
+    <View style={styles.actions}>
+      <Pressable accessibilityRole="button" onPress={visit} style={({ pressed }) => [styles.visit, pressed && { opacity: 0.8 }]}>
+        <Copy style={{ color: color.white, fontFamily: 'JakartaBold', textAlign: 'center', fontSize: 16 }}>Vezi sala</Copy>
       </Pressable>
-      <Pressable accessibilityRole="button" accessibilityLabel="Mărește harta" disabled={view.zoom === maxZoom}
-        onPress={() => zoomBy(1)} style={[styles.control, view.zoom === maxZoom && styles.disabled]}><Copy style={styles.controlText}>+</Copy></Pressable>
-      <Pressable accessibilityRole="button" accessibilityLabel="Micșorează harta" disabled={view.zoom === minZoom}
-        onPress={() => zoomBy(-1)} style={[styles.control, view.zoom === minZoom && styles.disabled]}><Copy style={styles.controlText}>−</Copy></Pressable>
     </View>
-    <Pressable accessibilityRole="link" onPress={() => void Linking.openURL('https://www.openstreetmap.org/copyright')}
-      style={styles.attribution}><Copy style={styles.attributionText}>© OpenStreetMap contributors</Copy></Pressable>
+    {mode === 'plans' && <Pressable accessibilityRole="button" onPress={plans} style={styles.planButton}><Copy variant="link" style={{ fontSize: 12 }}>Vezi abonamentele</Copy></Pressable>}
   </View>;
 }
 
-export function ExploreMap({ locations, mode, show, loading }) {
-  const key = locations.map(gym => `${gym.id}:${gym.latitude}:${gym.longitude}`).join('|');
-  return <MapPanel key={key} locations={locations} mode={mode} show={show} loading={loading} />;
+export function ExploreMap({ locations, mode, show, loading, openGym }) {
+  const pins = useMemo(() => mapLocations(locations), [locations]);
+  return <MapPanel locations={pins} mode={mode} show={show} openGym={openGym} loading={loading} />;
 }
 
-function MapPanel({ locations, mode, show, loading }) {
+function MapPanel({ locations, mode, show, openGym, loading }) {
   const [selected, setSelected] = useState(null);
   const [expanded, setExpanded] = useState(false);
-  const [camera, setCamera] = useState(null);
+  const [status, setStatus] = useState(apiKey ? 'loading' : 'unavailable');
+  const [attempt, setAttempt] = useState(0);
+  const [fitRequest, setFitRequest] = useState(0);
+  const mapFrame = useRef(null);
+  const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const pins = locations.map(gym => ({ ...gym, ...project(gym.latitude, gym.longitude) }));
-  const chosen = pins.find(pin => pin.id === selected);
-  const card = chosen && <Pressable accessibilityRole="button" accessibilityLabel={`${mode === 'plans' ? 'Vezi abonamentele' : 'Vezi sala'} ${chosen.name}`}
-    onPress={() => { setExpanded(false); show(chosen); }} style={styles.card}>
-    <View style={styles.cardText}>
-      <Copy variant="strong">{chosen.name}</Copy>
-      <Copy style={styles.address}>{chosen.address}</Copy>
-      {mode === 'plans' && <Copy style={styles.action}>{chosen.plans_count} {chosen.plans_count === 1 ? 'abonament' : 'abonamente'}</Copy>}
+  const closeExpanded = () => {
+    if (document.fullscreenElement === mapFrame.current) void document.exitFullscreen().catch(() => setExpanded(false));
+    setExpanded(false);
+  };
+  const toggleExpanded = () => {
+    if (expanded) { closeExpanded(); return; }
+    if (mapFrame.current?.requestFullscreen) {
+      void mapFrame.current.requestFullscreen().then(() => setExpanded(true)).catch(() => setExpanded(true));
+    } else setExpanded(true);
+  };
+  useEffect(() => {
+    const changed = () => { if (!document.fullscreenElement) setExpanded(false); };
+    document.addEventListener('fullscreenchange', changed);
+    return () => document.removeEventListener('fullscreenchange', changed);
+  }, []);
+  useEffect(() => {
+    if (!expanded) return;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const close = event => { if (event.key === 'Escape') setExpanded(false); };
+    window.addEventListener('keydown', close);
+    return () => { document.body.style.overflow = overflow; window.removeEventListener('keydown', close); };
+  }, [expanded]);
+  const chosen = locations.find(gym => gym.id === selected);
+  const mapHeight = width >= 768 ? 400 : Math.max(300, Math.min(360, height * 0.44));
+  const retry = () => { setStatus('loading'); setAttempt(value => value + 1); };
+  const selection = chosen && <GymPreview key={chosen.id} gym={chosen} mode={mode} close={() => setSelected(null)}
+    visit={() => { closeExpanded(); openGym(chosen); }} plans={() => { closeExpanded(); show(chosen); }} />;
+  const map = <View style={[styles.canvas, expanded ? styles.fullCanvas : { height: mapHeight }]}>
+    {apiKey && <GoogleMapCanvas key={attempt} locations={locations} apiKey={apiKey} mapId={mapId} fitRequest={fitRequest}
+      select={setSelected} selected={chosen?.id ?? null} ready={() => setStatus('ready')} fail={() => setStatus('error')} />}
+    {status !== 'ready' && <View style={styles.status}>
+      {status === 'loading' ? <><ActivityIndicator color={color.green} /><Copy style={styles.statusText}>Se încarcă harta…</Copy></> : <>
+        <Copy variant="strong">Google Maps</Copy>
+        <Copy style={styles.statusText}>Harta nu este disponibilă momentan.</Copy>
+        {apiKey && <Pressable accessibilityRole="button" onPress={retry} style={styles.planButton}><Copy variant="link">Încearcă din nou</Copy></Pressable>}
+      </>}
+    </View>}
+    {status === 'ready' && <Pressable accessibilityRole="button" accessibilityLabel="Arată toate rezultatele pe hartă" onPress={() => setFitRequest(value => value + 1)} style={styles.recenter}>
+      <Copy style={{ fontSize: 11, color: color.green, fontFamily: 'JakartaSemiBold' }}>Arată rezultatele</Copy>
+    </Pressable>}
+    <Pressable accessibilityRole="button" accessibilityLabel={expanded ? 'Închide harta extinsă' : 'Extinde harta'}
+      onPress={toggleExpanded} style={({ pressed }) => [styles.expand, pressed && { opacity: 0.7 }]}>
+      {expanded ? <Copy style={{ fontSize: 24, lineHeight: 28 }}>×</Copy> : <Image source={require('../assets/explore-expand.svg')} style={{ width: 18, height: 18 }} accessible={false} />}
+    </Pressable>
+  </View>;
+  return <View style={{ width: '100%', minWidth: 0, gap: 8 }}>
+    <View ref={mapFrame} accessibilityViewIsModal={expanded} style={[styles.frame, expanded && { height: height - insets.top - insets.bottom, borderRadius: 0 }]}>
+      {map}{selection}
     </View>
-    <View style={styles.arrow}><Copy style={styles.arrowText}>›</Copy></View>
-  </Pressable>;
-  const map = <MapCanvas pins={pins} chosen={selected} select={setSelected} camera={camera} setCamera={setCamera}
-    expanded={expanded} toggle={() => setExpanded(!expanded)} />;
-  return <View style={styles.frame}>
-    {expanded
-      ? <View style={styles.canvas} />
-      : map}
-    {!expanded && (card || (!loading && !pins.length && <Copy style={styles.empty}>Nu sunt săli cu locație pe hartă pentru rezultatele actuale.</Copy>))}
-    <Modal visible={expanded} onRequestClose={() => setExpanded(false)} animationType="fade">
-      <View accessibilityViewIsModal style={[styles.modal, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
-        {expanded && map}
-        {card}
-      </View>
-    </Modal>
+    {!loading && !locations.length && <Copy style={styles.empty}>Nu există săli cu locație pentru filtrele selectate</Copy>}
   </View>;
 }
 
 const styles = StyleSheet.create({
-  frame: { borderRadius: 24, overflow: 'hidden', borderWidth: 1, borderColor: color.line, backgroundColor: color.white },
-  canvas: { height: 254, overflow: 'hidden', backgroundColor: color.sage },
-  fullCanvas: { flex: 1, height: undefined },
+  frame: { width: '100%', minWidth: 0, borderRadius: 24, overflow: 'hidden', borderWidth: 1, borderColor: color.line, backgroundColor: color.sage },
+  canvas: { width: '100%', minWidth: 0, overflow: 'hidden', backgroundColor: color.sage, zIndex: 0 },
+  fullCanvas: { flex: 1 },
   modal: { flex: 1, backgroundColor: color.white },
-  webGestures: { touchAction: 'none', cursor: 'grab' },
-  tile: { position: 'absolute', width: tileSize, height: tileSize },
-  controls: { position: 'absolute', right: 10, top: 10, gap: 6 },
-  control: { width: 38, height: 38, borderRadius: 19, borderWidth: 1, borderColor: color.line, backgroundColor: color.white, alignItems: 'center', justifyContent: 'center' },
-  controlText: { fontSize: 22, lineHeight: 26 },
-  disabled: { opacity: 0.55 },
-  expandIcon: { width: 16, height: 16 },
-  pin: { position: 'absolute', width: 26, height: 26, borderRadius: 13, backgroundColor: color.green, borderWidth: 2, borderColor: color.white, alignItems: 'center', justifyContent: 'center', elevation: 3, boxShadow: '0 2px 5px #192d2566' },
-  selectedPin: { backgroundColor: color.forest, zIndex: 1, transform: [{ scale: 1.2 }] },
-  pinCenter: { width: 7, height: 7, borderRadius: 4, backgroundColor: color.white },
-  attribution: { position: 'absolute', bottom: 0, right: 0, paddingHorizontal: 5, backgroundColor: '#fffffff2' },
-  attributionText: { color: '#244e41', fontSize: 10, lineHeight: 16 },
-  card: { paddingVertical: 10, paddingHorizontal: 14, flexDirection: 'row', gap: 10, alignItems: 'center', backgroundColor: color.white },
-  cardText: { flex: 1 },
-  address: { color: color.muted, fontSize: 13 },
-  action: { color: color.green, fontSize: 13, fontFamily: 'JakartaSemiBold' },
-  arrow: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: color.green },
-  arrowText: { color: color.white, fontSize: 22, lineHeight: 26 },
-  empty: { paddingHorizontal: 14, paddingVertical: 10, color: color.muted, fontSize: 13 },
+  status: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', gap: 10, padding: 24, backgroundColor: color.sage },
+  statusText: { color: color.muted, fontSize: 13, textAlign: 'center' },
+  expand: { position: 'absolute', right: 12, top: 12, width: 44, height: 44, borderRadius: 14, borderWidth: 1, borderColor: color.line, backgroundColor: color.white, alignItems: 'center', justifyContent: 'center' },
+  recenter: { position: 'absolute', left: 12, top: 12, minHeight: 44, paddingHorizontal: 12, borderRadius: 14, borderWidth: 1, borderColor: color.line, backgroundColor: color.white, alignItems: 'center', justifyContent: 'center' },
+  card: { alignSelf: 'center', width: '94%', maxWidth: 480, marginTop: -24, marginBottom: 10, padding: 16, gap: 14, borderRadius: 24, backgroundColor: color.white, borderWidth: 1, borderColor: color.line, boxShadow: '0 4px 18px #0f1f1714', zIndex: 1 },
+  cardHeading: { flexDirection: 'row', gap: 12, alignItems: 'center' },
+  photo: { width: 76, height: 84, borderRadius: 16 },
+  gymName: { fontFamily: 'JakartaBold', fontSize: 18, lineHeight: 24, letterSpacing: -0.4 },
+  close: { position: 'absolute', top: 6, right: 3, width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  address: { color: color.muted, fontSize: 12, lineHeight: 18 },
+  facilities: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  facility: { borderRadius: 99, backgroundColor: color.cream, paddingVertical: 6, paddingHorizontal: 10 },
+  actions: { flexDirection: 'row', gap: 10 },
+  visit: { flex: 1, minWidth: 0, minHeight: 50, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 12, backgroundColor: color.green, alignItems: 'center', justifyContent: 'center' },
+  planButton: { minHeight: 44, paddingHorizontal: 12, alignItems: 'center', justifyContent: 'center' },
+  empty: { paddingHorizontal: 4, color: color.muted, fontSize: 12, lineHeight: 18 },
 });

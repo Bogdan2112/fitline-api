@@ -30,6 +30,7 @@ class GymService
         return $gym->load([
             'photos',
             'openingHours',
+            'trainingSchedules.trainer',
             'trainingSchedules' => fn (HasMany $query): HasMany => $query->where('is_active', true)
                 ->orderBy('day_of_week')->orderBy('starts_at')->orderBy('id'),
         ]);

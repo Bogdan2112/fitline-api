@@ -12,6 +12,8 @@ class TrainingScheduleResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'trainer_id' => $this->trainer_id,
+            'trainer' => new TrainerResource($this->whenLoaded('trainer')),
             'name' => $this->name,
             'description' => $this->description,
             'day_of_week' => $this->day_of_week,

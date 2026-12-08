@@ -1,13 +1,15 @@
 import { Image } from 'expo-image';
+import { Segments } from './progress';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Linking, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { allPages, data, photoUrl } from './api';
 import { DesignScreen } from './DesignScreen';
-import { accessDescription, money } from './exploreData';
+import { MembershipPlanCard } from './MembershipPlanCard';
 import { filterGymPlans } from './membershipPlanData';
+import { gymAddress, gymDirections } from './mapPreviewData';
 import { Pagination } from './Pagination';
 import { useResource } from './useResource';
-import { Button, Card, color, Copy, Empty, Field, FilterBar, Notice, Photo, Row, Tag } from './ui';
+import { Button, color, Copy, Empty, Field, Notice, Photo, Row } from './ui';
 
 const labels = ['Lun', 'Mar', 'Mie', 'Joi', 'Vin', 'Sâm', 'Dum'];
 const fullDays = ['Luni', 'Marți', 'Miercuri', 'Joi', 'Vineri', 'Sâmbătă', 'Duminică'];
@@ -96,7 +98,7 @@ export function WeeklySchedule({ schedule = [] }) {
       const entries = records.filter(record => { const hour = Number(record.starts_at.split(':')[0]); return hour >= from && hour < until; });
       return entries.length ? <View key={label} style={{ gap: 10 }}><Copy style={styles.period}>{label}</Copy>{entries.map(record => <View key={record.id} style={styles.classCard}>
         <View style={{ width: 54, gap: 2 }}><Copy style={{ color: color.green, fontFamily: 'JakartaBold', fontSize: 16 }}>{record.starts_at}</Copy><Copy style={{ fontSize: 11, color: color.muted }}>{record.duration_minutes} min</Copy></View>
-        <View style={{ flex: 1, gap: 2 }}><Copy style={{ fontFamily: 'JakartaSemiBold', fontSize: 14 }}>{record.name}</Copy>{record.description?.match(/Antrenor: ([^.]+)\./)?.[1] && <Copy style={{ fontSize: 11, color: color.muted }}>{record.description.match(/Antrenor: ([^.]+)\./)[1]}</Copy>}</View>
+        <View style={{ flex: 1, gap: 2 }}><Copy style={{ fontFamily: 'JakartaSemiBold', fontSize: 14 }}>{record.name}</Copy>{record.trainer?.name && <Copy style={{ fontSize: 11, color: color.muted }}>{record.trainer.name}</Copy>}</View>
       </View>)}</View> : null;
     })}
   </View>;
@@ -117,7 +119,7 @@ export function GymDetail({ actions, go, params, development }) {
   const matchingPlans = filterGymPlans(plans, planQuery, planDuration);
   const durations = [...new Set(plans.map(plan => plan.duration_days))].sort((a, b) => a - b);
   const displayedPage = Math.min(planPage, Math.max(1, Math.ceil(matchingPlans.length / 6)));
-  const searchMap = () => void Linking.openURL(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${gym.address || gym.name}, ${gym.city}`)}`).catch(development);
+  const searchMap = () => void Linking.openURL(gymDirections(gym)).catch(development);
   return <DesignScreen number={6} actions={actions} patches={{ 'I168:7990;131:5741': gym?.name || 'Detalii sală' }} notice={<Notice message={resource.error} retry={resource.reload} />} refreshControl={<RefreshControl refreshing={resource.loading} onRefresh={resource.reload} tintColor={color.green} />}>
     <View style={styles.body}>{gym && <>
       <Gallery key={`gallery-${gym.id}`} gym={gym} />
@@ -125,20 +127,20 @@ export function GymDetail({ actions, go, params, development }) {
       {!!gym.facilities?.length && <View style={styles.facilities}>{gym.facilities.map(facility => <View key={facility} style={styles.facility}><Copy style={{ fontSize: 13 }}>{facility}</Copy></View>)}</View>}
       {gym.description && <Copy style={{ fontSize: 15, lineHeight: 23 }}>{gym.description}</Copy>}
       <WeeklySchedule key={`schedule-${gym.id}`} schedule={gym.weekly_schedule} />
-      <Button kind="secondary" onPress={() => go(3, { gym: id, source: 'explore' })}>Vezi grila săptămânală completă</Button>
       <Copy variant="heading">Abonamente disponibile</Copy>
       <Field label="Caută abonamente" value={planQuery} change={value => { setPlanQuery(value); setPlanPage(1); }} placeholder="Full Time, Part Time, Weekend…" />
-      <FilterBar><Tag selected={!planDuration} onPress={() => { setPlanDuration(''); setPlanPage(1); }}>Toate duratele</Tag>{durations.map(duration => <Tag key={duration} selected={planDuration === duration} onPress={() => { setPlanDuration(duration); setPlanPage(1); }}>{duration} zile</Tag>)}</FilterBar>
+      <Segments options={[["", 'Toate'], ...durations.map(duration => [duration, duration % 30 === 0 ? `${duration / 30} ${duration === 30 ? 'lună' : 'luni'}` : `${duration} zile`])]}
+        value={planDuration} onChange={duration => { setPlanDuration(duration); setPlanPage(1); }} />
       <Copy variant="small">{matchingPlans.length} {matchingPlans.length === 1 ? 'abonament' : 'abonamente'}</Copy>
       {!!plans.length && !matchingPlans.length && <Empty title="Niciun abonament pentru filtrele alese" detail="Schimbă durata sau termenul căutat." />}
       {!plans.length && <Copy variant="small">Nu sunt abonamente disponibile momentan.</Copy>}
-      {matchingPlans.slice((displayedPage - 1) * 6, displayedPage * 6).map(plan => <Card key={plan.id} style={{ gap: 14, padding: 16 }}><Copy variant="heading">{plan.name}</Copy><Row style={{ alignItems: 'baseline', gap: 4 }}><Copy style={{ fontSize: 28, fontFamily: 'JakartaExtraBold', color: color.green }}>{money(Number(plan.price_amount) / 100, plan.currency)}</Copy><Copy variant="small">/ {plan.duration_days} zile</Copy></Row><Copy variant="small">{accessDescription(plan)}</Copy><Button onPress={() => go(plan.access_ends_at ? 33 : 32, { gym: id, plan: plan.id })}>Alege abonament</Button></Card>)}
+      <View style={{ gap: 14 }}>{matchingPlans.slice((displayedPage - 1) * 6, displayedPage * 6).map(plan => <MembershipPlanCard key={plan.id} plan={plan} gym={gym} go={go} spacious />)}</View>
       <Pagination page={displayedPage} lastPage={Math.ceil(matchingPlans.length / 6)} onChange={setPlanPage} />
       <Copy variant="heading">Locație și acces</Copy>
       <Pressable accessibilityRole="button" accessibilityLabel="Deschide adresa în hartă" onPress={searchMap} style={styles.map}>
         <Image source={require('../assets/figma/40212957-13a4-4c30-8ae1-e58a6cdbd864.svg')} style={{ position: 'absolute', width: 351, height: 160, alignSelf: 'center' }} />
         <View style={{ alignSelf: 'center', marginTop: 42, width: 40, height: 40 }}><Image source={require('../assets/figma/df2aa189-1f5f-4ced-94bf-740aad6f0fb7.svg')} style={{ width: 40, height: 40, position: 'absolute' }} /><Image source={require('../assets/figma/70a6578a-6aa6-4702-85a0-30dac4ecffb4.svg')} style={{ width: 32, height: 32, position: 'absolute', top: 4, left: 4 }} /><Image source={require('../assets/figma/f6f65139-f66a-4c13-87ce-929ee37b30f5.svg')} style={{ width: 8, height: 8, position: 'absolute', top: 16, left: 16 }} /></View>
-        <View style={styles.mapAddress}><Copy style={{ flex: 1, fontSize: 12 }}>{gym.address || gym.city}</Copy><Copy style={{ color: color.green, fontSize: 12 }}>Deschide</Copy></View>
+        <View style={styles.mapAddress}><Copy style={{ flex: 1, fontSize: 12 }}>{gymAddress(gym)}</Copy><Copy style={{ color: color.green, fontSize: 12 }}>Deschide</Copy></View>
       </Pressable>
       {gym.phone && <Button kind="secondary" onPress={() => Linking.openURL(`tel:${gym.phone}`).catch(development)}>Sună la sală</Button>}
     </>}</View>

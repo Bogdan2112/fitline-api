@@ -10,17 +10,18 @@ The API lives at the repository root. The member app lives in [mobile/](mobile/R
 
 | Area | Available |
 | --- | --- |
-| Authentication | Registration, bearer-token sign-in, current user and sign-out. |
-| Discovery | Gym/plan search, filters, sorting and numbered pagination. |
-| Gym details | Animated horizontal gallery, opening hours, facilities, recurring presentation schedule and searchable membership offers. |
-| Memberships | Own memberships, active gym selection, access rules and plan duration selection. Checkout is a preview; payment remains pending. |
+| Authentication | Registration, bearer-token sign-in, current user and sign-out. Web sessions survive refresh when browser storage is available. |
+| Discovery | One Explore page with independent gym/plan searches and filters, sorting and numbered pagination. Google Maps on web updates markers without recreating the map or resetting its camera. |
+| Gym details | Animated horizontal gallery, opening hours, facilities, recurring presentation schedule and compact membership offers that open the selected plan directly. |
+| Trainers | Gym-scoped profiles with photo, bio, experience, specialties and weekly classes linked by `trainer_id`. |
+| Memberships | Own memberships, active gym selection, consistent gym-based card backgrounds, access rules and plan duration selection. Checkout is a preview; payment remains pending. |
 | Classes | Generated sessions, remaining places, eligibility checks and current/next-week browsing. Presentation schedules do not show booking availability. |
 | Booking API | Create, list and cancel bookings with ownership and capacity checks. Final member-facing submission remains pending. |
 | Recurring sessions | Time-zone-aware generation for the current week and, from Friday, the next week. Reruns do not duplicate rule-based sessions. |
 | Journal | Weeks, workouts, strength exercises, cardio duration and sets; compact rows and numbered history pages. |
 | Exercise entry | Suggestion menu, custom exercises and automatic optional WorkoutX lookup; adding an exercise returns to the workout. |
 | Sets | Inline editing, empty new-set fields and comparison with the previous exercise session. |
-| Progress | Volume/time charts, exercise records, historical week navigation and compact activity calendar. Missing durations remain unknown. |
+| Progress | Daily bars for week/month volume and time; line charts for 3 months, 6 months and year. Exercise evolution offers weight/volume, historical week navigation and a compact activity calendar. Missing durations remain unknown. |
 
 ## Run the API
 
@@ -48,10 +49,15 @@ php artisan db:seed --class=WeeklyDemoScheduleSeeder --no-interaction
 php artisan db:seed --class=TrainingScheduleSeeder --no-interaction
 php artisan db:seed --class=GymPresentationDemoSeeder --no-interaction
 php artisan db:seed --class=ExploreDemoSeeder --no-interaction
+php artisan db:seed --class=TrainerSeeder --no-interaction
+php artisan db:seed --class=ChisinauGymLocationsSeeder --no-interaction
+php artisan db:seed --class=BaltiClassDescriptionsSeeder --no-interaction
 php artisan db:seed --class=WorkoutHistoryDemoSeeder --no-interaction
 ```
 
 Demo credentials: **member@fitline.example** / **password**. The weekly demo seeder prepopulates eight weeks of sessions; fixture data is separate from normal Friday generation.
+
+Run `php artisan migrate --no-interaction` before these seeders on an existing checkout. `TrainerSeeder` adds real trainer records and assigns schedules/sessions to them. The location seeder supplies illustrative Chișinău coordinates and local addresses for existing demo gyms; these are demonstration locations, not verified business addresses. The Bălți seeder updates descriptions on existing sessions and recurring schedules.
 
 ```bash
 php artisan training-sessions:generate --no-interaction
@@ -74,6 +80,21 @@ On PowerShell, use `npm.cmd ci` and `npm.cmd run web` if execution policy blocks
 
 WorkoutX requires `WORKOUTX_API_KEY` in the backend `.env`. History suggestions and custom exercise creation remain available without it.
 
+## Google Maps on web
+
+Copy `mobile/.env.example` to `mobile/.env`, preserving any existing local configuration, and set:
+
+```dotenv
+EXPO_PUBLIC_GOOGLE_MAPS_API_KEY=your_google_maps_key
+EXPO_PUBLIC_GOOGLE_MAPS_MAP_ID=DEMO_MAP_ID
+```
+
+Use a key with Maps JavaScript API enabled and website restrictions for your development/production origins. Supply your own map ID for deployment. Restart Expo after changing environment values (`npm.cmd run web -- --clear` on PowerShell). Never commit a populated `.env` or put an actual key in `.env.example`.
+
+Explore keeps one Google Maps instance while tabs, filters and results change. Selecting a marker shows the gym preview; “Vezi abonamentele” filters offers on the same page and keeps existing plan filters. Offer cards open concrete plan details; gym cards open gym details. “Arată rezultatele” explicitly fits the current markers. The initial empty map centers on Chișinău.
+
+Quota or authentication errors can make Google Maps unavailable; the search and result list remain usable. Native Android/iOS currently retain the previous OpenStreetMap implementation. Native Google Maps integration and physical-phone setup were deferred; `react-native-webview` has not been added.
+
 ## API entry points
 
 Sign in with `POST /api/login`. Authenticated requests use `Authorization: Bearer <token>` and `Accept: application/json`.
@@ -81,7 +102,10 @@ Sign in with `POST /api/login`. Authenticated requests use `Authorization: Beare
 | Request | Purpose |
 | --- | --- |
 | `GET /api/v1/explore/gyms`, `/explore/plans`, `/explore/options` | Filtered discovery and filter options. |
+| `GET /api/v1/explore/locations/{mode}` | Matching map locations for `gyms` or `plans`, with photo, opening hours, facilities and matching offer count. |
 | `GET /api/v1/gyms/{gym}` | Photos, opening hours, facilities and presentation schedule. |
+| `GET /api/v1/gyms/{gym}/trainers`, `/trainers/{trainer}` | Active trainer list and profile scoped to the gym. |
+| `GET /api/v1/gyms/{gym}/trainers/{trainer}/training-sessions` | That trainer's class schedule. |
 | `GET /api/v1/gyms/{gym}/membership-plans` | Available plans. |
 | `GET /api/v1/gyms/{gym}/training-sessions?date=YYYY-MM-DD` | Generated sessions for a local date. |
 | `GET /api/v1/gyms/{gym}/training-sessions?week=YYYY-MM-DD` | Sessions for the containing Monday–Sunday week. Use either `date` or `week`. |
@@ -101,7 +125,7 @@ npm run typecheck
 node --test src/*.test.js
 ```
 
-Latest verification, 7 December 2026: **218 backend tests / 749 assertions**, **25 frontend tests**, lint and typecheck passed. Backend tests use in-memory SQLite. Browser checks cover mobile widths; physical-device testing and real multi-process MySQL contention checks remain pending.
+Latest verification, 8 December 2026: **234 backend tests / 853 assertions**, **45 frontend tests**, Pint, lint, typecheck and web export passed. Backend tests use in-memory SQLite. Browser checks cover mobile widths, map filtering, camera preservation and direct plan navigation; physical-device testing and real multi-process MySQL contention checks remain pending.
 
 ## Remaining work
 
@@ -110,11 +134,11 @@ Latest verification, 7 December 2026: **218 backend tests / 749 assertions**, **
 - Active workout timer and measured-duration persistence. The UI currently displays recorded durations.
 - QR visits, check-in/check-out, occupancy and notifications.
 - Profile editing, password recovery and remaining account screens.
-- Physical-device validation; owner/staff CRM in a later phase.
+- Native Google Maps integration and physical-device validation; owner/staff CRM in a later phase.
 
 ## Design preview
 
-These are prototype images, not screenshots of the running app. Later screens also use [the current Figma file](https://www.figma.com/design/w3ujnm7neO9ClYD9SlZZZM/Untitled?node-id=0-1) and supplied HTML references.
+These are prototype images, not screenshots of the running app.
 
 | Home | Classes | Journal |
 | :---: | :---: | :---: |

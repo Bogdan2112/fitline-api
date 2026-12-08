@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ExploreRequest;
 use App\Http\Resources\ExploreGymResource;
+use App\Http\Resources\ExploreLocationResource;
 use App\Http\Resources\ExplorePlanResource;
 use App\Services\ExploreService;
 use Illuminate\Http\JsonResponse;
@@ -26,8 +27,8 @@ class ExploreController extends Controller
         return response()->json(['data' => $service->options()]);
     }
 
-    public function locations(ExploreRequest $request, ExploreService $service, string $mode): JsonResponse
+    public function locations(ExploreRequest $request, ExploreService $service, string $mode): AnonymousResourceCollection
     {
-        return response()->json(['data' => $service->locations($request->validated(), $mode)]);
+        return ExploreLocationResource::collection($service->locations($request->validated(), $mode));
     }
 }

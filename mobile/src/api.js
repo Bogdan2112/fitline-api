@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
+import { webSessionStore } from './webSessionStore';
 
 const sessionKey = 'fitline.session';
 const localHost = Platform.OS === 'android' ? '10.0.2.2' : '127.0.0.1';
@@ -62,9 +63,9 @@ export async function allPages(get, path, signal) {
 }
 
 export const sessionStore = {
-  read: () => Platform.OS === 'web' ? Promise.resolve(null) : SecureStore.getItemAsync(sessionKey),
-  save: (token) => Platform.OS === 'web' ? Promise.resolve() : SecureStore.setItemAsync(sessionKey, token),
-  clear: () => Platform.OS === 'web' ? Promise.resolve() : SecureStore.deleteItemAsync(sessionKey),
+  read: () => Platform.OS === 'web' ? webSessionStore.read() : SecureStore.getItemAsync(sessionKey),
+  save: (token) => Platform.OS === 'web' ? webSessionStore.save(token) : SecureStore.setItemAsync(sessionKey, token),
+  clear: () => Platform.OS === 'web' ? webSessionStore.clear() : SecureStore.deleteItemAsync(sessionKey),
 };
 
 export function photoUrl(url) {

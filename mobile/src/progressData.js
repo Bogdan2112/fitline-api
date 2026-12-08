@@ -37,7 +37,6 @@ export function summary(records) {
   };
 }
 export function timeline(records, days, now, metric, weekOffset = 0) {
-  const count = days === 7 ? 7 : days === 365 ? 12 : days === 90 ? 6 : 4;
   const end = new Date(now);
   end.setHours(0, 0, 0, 0);
   end.setDate(end.getDate() + 1);
@@ -48,22 +47,25 @@ export function timeline(records, days, now, metric, weekOffset = 0) {
     start.setTime(week.start.getTime());
     end.setTime(week.end.getTime());
   }
-  const width = (end - start) / count;
-  return Array.from({ length: count }, (_, index) => {
+  const daily = days === 7 || days === 30;
+  const count = daily ? days : days === 365 ? 12 : 6;
+  const points = [];
+  for (let index = 0; index < count; index++) {
     const fromDate = new Date(start);
+    fromDate.setDate(fromDate.getDate() + Math.floor(index * days / count));
     const toDate = new Date(start);
-    fromDate.setDate(start.getDate() + index);
-    toDate.setDate(start.getDate() + index + 1);
-    const from = days === 7 ? fromDate.getTime() : start.getTime() + index * width;
-    const to = days === 7 ? toDate.getTime() : start.getTime() + (index + 1) * width;
+    toDate.setDate(toDate.getDate() + Math.floor((index + 1) * days / count));
+    const from = fromDate.getTime();
+    const to = toDate.getTime();
     const items = records.filter(item => Date.parse(item.created_at) >= from && Date.parse(item.created_at) < to && Date.parse(item.created_at) <= now);
     const total = summary(items);
-    return {
-      label: days === 7 ? new Date(from).toLocaleDateString('ro-RO', { weekday: 'short' }) : days === 30 ? `S${index + 1}` : shortDate(from),
-      detail: days === 7 ? shortDate(from) : `${shortDate(from)} – ${shortDate(to - 1)}`,
-      value: from > now ? null : metric === 'time' ? (!items.length && days === 7 ? 0 : total.seconds) : total.volume,
-    };
-  });
+    points.push({
+      label: days === 7 ? ['D', 'L', 'Ma', 'Mi', 'J', 'V', 'S'][new Date(from).getDay()] : days === 30 ? String(new Date(from).getDate()) : days >= 180 ? new Date(from).toLocaleDateString('ro-RO', { month: 'short' }) : shortDate(from),
+      detail: daily ? shortDate(from) : `${shortDate(from)} – ${shortDate(Math.min(to - 1, now))}`,
+      value: from > now ? null : metric === 'time' ? (!items.length ? 0 : total.seconds) : total.volume,
+    });
+  }
+  return points;
 }
 export function exerciseGroups(records) {
   const groups = new Map();

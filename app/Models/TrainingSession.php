@@ -14,7 +14,7 @@ class TrainingSession extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name', 'description', 'starts_at', 'ends_at', 'capacity', 'cancelled_at',
+        'name', 'description', 'starts_at', 'ends_at', 'capacity', 'cancelled_at', 'trainer_id',
     ];
 
     protected function casts(): array
@@ -30,6 +30,11 @@ class TrainingSession extends Model
     public function gym(): BelongsTo
     {
         return $this->belongsTo(Gym::class);
+    }
+
+    public function trainer(): BelongsTo
+    {
+        return $this->belongsTo(Trainer::class);
     }
 
     public function trainingSchedule(): BelongsTo

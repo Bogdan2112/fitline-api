@@ -60,6 +60,7 @@ class GymApiTest extends TestCase
                 'id' => $activeGym->id,
                 'name' => $activeGym->name,
                 'city' => $activeGym->city,
+                'timezone' => $activeGym->timezone,
             ],
         ]);
     }

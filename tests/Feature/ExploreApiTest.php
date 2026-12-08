@@ -4,10 +4,12 @@ namespace Tests\Feature;
 
 use App\Models\Gym;
 use App\Models\GymOpeningHour;
+use App\Models\GymPhoto;
 use App\Models\MembershipPlan;
 use App\Models\TrainingSession;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
@@ -67,6 +69,8 @@ class ExploreApiTest extends TestCase
     public function test_plan_locations_include_each_matching_gym_once_across_result_pages(): void
     {
         $first = Gym::factory()->create(['name' => 'Demo Botanica', 'latitude' => 46.9888, 'longitude' => 28.8668]);
+        GymPhoto::factory()->for($first)->create(['path' => 'gyms/demo/fitness.jpg']);
+        GymOpeningHour::factory()->for($first)->create(['day_of_week' => 2, 'opens_at' => '07:00', 'closes_at' => '22:00']);
         $second = Gym::factory()->create(['name' => 'Demo Centru', 'latitude' => 47.0245, 'longitude' => 28.8323]);
         $noLocation = Gym::factory()->create();
         $otherPlan = Gym::factory()->create(['latitude' => 47.0506, 'longitude' => 28.8564]);
@@ -84,7 +88,48 @@ class ExploreApiTest extends TestCase
             ->assertJsonPath('data.0.latitude', 46.9888)
             ->assertJsonPath('data.0.longitude', 28.8668)
             ->assertJsonPath('data.0.plans_count', 2)
+            ->assertJsonPath('data.0.city', 'Chișinău')
+            ->assertJsonPath('data.0.timezone', 'Europe/Chisinau')
+            ->assertJsonPath('data.0.opening_hours.0.closes_at', '22:00')
+            ->assertJsonPath('data.0.photo_url', Storage::disk('public')->url('gyms/demo/fitness.jpg'))
+            ->assertJsonPath('data.1.photo_url', null)
             ->assertJsonPath('data.1.id', $second->id);
+    }
+
+    public function test_part_time_search_and_gym_selection_keep_the_same_matching_offers_on_the_map_and_in_the_list(): void
+    {
+        $first = Gym::factory()->create(['name' => 'Sala A', 'latitude' => 47.02, 'longitude' => 28.83]);
+        $second = Gym::factory()->create(['name' => 'Sala B', 'latitude' => 47.05, 'longitude' => 28.85]);
+        $match = MembershipPlan::factory()->for($first)->create(['name' => 'Part Time', 'category' => 'part_time', 'price_amount' => 40000, 'duration_days' => 30, 'currency' => 'MDL']);
+        MembershipPlan::factory()->for($first)->create(['category' => 'full_access', 'price_amount' => 40000, 'duration_days' => 30, 'currency' => 'MDL']);
+        MembershipPlan::factory()->for($first)->create(['category' => 'part_time', 'price_amount' => 90000, 'duration_days' => 90, 'currency' => 'MDL']);
+        MembershipPlan::factory()->for($second)->create(['name' => 'Part Time', 'category' => 'part_time', 'price_amount' => 35000, 'duration_days' => 30, 'currency' => 'MDL']);
+        $filters = ['categories' => ['part_time'], 'duration_days' => 30, 'min_price' => 300, 'max_price' => 450, 'q' => 'Part Time'];
+        $this->actingAs(User::factory()->create());
+
+        $this->getJson('/api/v1/explore/plans?'.http_build_query($filters))
+            ->assertOk()->assertJsonCount(2, 'data');
+        $this->getJson('/api/v1/explore/locations/plans?'.http_build_query($filters))
+            ->assertOk()->assertJsonCount(2, 'data')->assertJsonPath('data.0.plans_count', 1);
+        $filters['gym_ids'] = [$first->id];
+        $this->getJson('/api/v1/explore/plans?'.http_build_query($filters))
+            ->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $match->id);
+        $this->getJson('/api/v1/explore/locations/plans?'.http_build_query($filters))
+            ->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $first->id)->assertJsonPath('data.0.plans_count', 1);
+    }
+
+    public function test_gym_map_locations_follow_filters_and_exclude_missing_coordinates_and_inactive_gyms(): void
+    {
+        $match = Gym::factory()->create(['area' => 'Centru', 'latitude' => 47.0245, 'longitude' => 28.8323]);
+        Gym::factory()->create(['area' => 'Botanica', 'latitude' => 46.9888, 'longitude' => 28.8668]);
+        Gym::factory()->create(['area' => 'Centru']);
+        Gym::factory()->create(['area' => 'Centru', 'is_active' => false, 'latitude' => 47.03, 'longitude' => 28.84]);
+        $this->actingAs(User::factory()->create());
+
+        $this->getJson('/api/v1/explore/locations/gyms?'.http_build_query(['areas' => ['Centru']]))
+            ->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $match->id);
+        $this->getJson('/api/v1/explore/locations/gyms?q=NoSuchGym')
+            ->assertOk()->assertJsonCount(0, 'data');
     }
 
     public function test_access_filter_checks_both_membership_cutoff_and_real_gym_hours(): void

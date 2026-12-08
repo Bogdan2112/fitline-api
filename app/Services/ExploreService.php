@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Gym;
 use App\Models\MembershipPlan;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -53,21 +54,25 @@ class ExploreService
     }
 
     /** @param Filters $filters
-     * @return list<array{id: int, name: string, address: string, latitude: float, longitude: float, plans_count: int}>
+     * @return Collection<int, Gym>
      */
-    public function locations(array $filters, string $mode): array
+    public function locations(array $filters, string $mode): Collection
     {
         $gyms = $mode === 'plans'
             ? Gym::query()->whereIn('gyms.id', $this->matchingPlans($filters)->select('gym_id'))
             : $this->matchingGyms($filters);
 
         return $gyms->whereNotNull('latitude')->whereNotNull('longitude')
-            ->select(['id', 'name', 'address', 'latitude', 'longitude'])
-            ->withCount(['membershipPlans as plans_count' => fn (Builder $plans): Builder => $plans->active()
-                ->where('currency', $filters['currency'] ?? 'MDL')->where('duration_days', '>', 0)])
-            ->orderBy('name')->orderBy('id')->get()
-            ->map(fn (Gym $gym): array => $gym->only(['id', 'name', 'address', 'latitude', 'longitude', 'plans_count']))
-            ->all();
+            ->select(['id', 'name', 'city', 'address', 'timezone', 'facilities', 'latitude', 'longitude'])
+            ->with(['photos', 'openingHours'])
+            ->withCount(['membershipPlans as plans_count' => function (Builder $plans) use ($filters, $mode): void {
+                if ($mode === 'plans') {
+                    $plans->whereIn('membership_plans.id', $this->matchingPlans($filters)->select('membership_plans.id'));
+                } else {
+                    $plans->active()->where('currency', $filters['currency'] ?? 'MDL')->where('duration_days', '>', 0);
+                }
+            }])
+            ->orderBy('name')->orderBy('id')->get();
     }
 
     /** @return array{gyms: array<int, array{id: int, name: string, city: string, area: ?string}>, areas: list<string>, facilities: list<string>} */

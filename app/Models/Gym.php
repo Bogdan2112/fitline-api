@@ -70,6 +70,11 @@ class Gym extends Model
         return $this->hasMany(TrainingSchedule::class);
     }
 
+    public function trainers(): HasMany
+    {
+        return $this->hasMany(Trainer::class);
+    }
+
     #[Scope]
     protected function active(Builder $query): void
     {

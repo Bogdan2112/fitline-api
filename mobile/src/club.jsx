@@ -1,22 +1,29 @@
 import { useCallback, useState } from 'react';
-import { Modal, Pressable, RefreshControl, ScrollView, View, useWindowDimensions } from 'react-native';
+import { Image } from 'expo-image';
+import { ActivityIndicator, Modal, Pressable, RefreshControl, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { allPages, data, photoUrl } from './api';
 import { eligibleMembership, membershipIsCurrent, sessionAvailability } from './bookingEligibility';
 import { DesignFragment, DesignScreen } from './DesignScreen';
 import { useJsonResource, useResource } from './useResource';
 import { useClock } from './useClock';
 import { classWeek, classScheduleMessage } from './classScheduleData';
+import { classBenefits, trainerName, trainerWeekSchedule } from './trainerData';
+import { membershipAccessLabel, membershipThemeIndex } from './membershipDisplay';
 import { GymDetail, WeeklySchedule } from './gymDetail';
 import { useSession } from './session';
-import { Body, Button, Card, color, Copy, Empty, Entry, Field, FilterBar, Notice, Photo, Row, Tag } from './ui';
+import { Body, Button, Card, color, Copy, Empty, Entry, FilterBar, Notice, Photo, Row, Tag } from './ui';
 
 const gymPath = id => `/v1/gyms/${id}`;
 const membershipsPath = '/v1/memberships?per_page=100';
-const gymListPath = '/v1/gyms?per_page=100';
 const membershipStatus = { active: 'Activ', expired: 'Expirat', scheduled: 'Programat', cancelled: 'Anulat' };
 const days = ['Dum', 'Lun', 'Mar', 'Mie', 'Joi', 'Vin', 'Sâm'];
 const isoDays = [...days.slice(1), days[0]];
 const onWhite = { color: color.white };
+const membershipThemes = [
+  [color.forest, color.green], ['#c2410c', '#ea580c'], ['#115e59', '#0f766e'],
+  ['#1e40af', '#2563eb'], ['#6b21a8', '#9333ea'], ['#92400e', '#b45309'],
+].map(([from, to]) => ({ from, background: { uri: `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" preserveAspectRatio="none"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><path fill="url(#g)" d="M0 0h400v400H0z"/><g fill="#fff" transform="translate(0 240)"><path opacity=".07" d="M0 90C80 40 160 130 250 80S360 30 400 50V160H0z"/><path opacity=".06" d="M0 130C90 90 180 150 270 110S370 80 400 95V160H0z"/></g></svg>`)}` } }));
+const membershipClock = { uri: `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>')}` };
 const panel = element => ({ element });
 const classTime = (value, timeZone) => new Date(value).toLocaleTimeString('ro-RO', {
   hour: '2-digit', minute: '2-digit', ...(timeZone ? { timeZone } : {}),
@@ -63,11 +70,17 @@ function ClubScreen({ number, actions, patches, frame, children, compact }) {
   return <DesignScreen number={number} actions={actions} patches={patches} compact={compact} {...frame}>{children}</DesignScreen>;
 }
 
+function MembershipBackground({ theme }) {
+  return <Image accessible={false} pointerEvents="none" source={theme.background} contentFit="fill" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />;
+}
+
 function MembershipCard({ membership, selected, go, allowSelection, choose }) {
   const gym = membership.gym;
   const active = membership.status === 'active';
-  const foreground = active ? onWhite : undefined;
-  return <Card tone={active ? 'green' : undefined}>
+  const foreground = onWhite;
+  const theme = membershipThemes[membershipThemeIndex(membership)];
+  return <Card tone="green" style={{ backgroundColor: theme.from, borderColor: theme.from, overflow: 'hidden' }}>
+    <MembershipBackground theme={theme} />
     <Row><Tag>{selected ? 'Selectat curent' : membershipStatus[membership.status] || membership.status}</Tag></Row>
     <Copy variant="title" style={foreground}>{gym.name}</Copy>
     <Copy style={foreground}>{membership.plan_name}</Copy>
@@ -78,6 +91,46 @@ function MembershipCard({ membership, selected, go, allowSelection, choose }) {
     <Button kind="secondary" onPress={() => go(3, { gym: gym.id })}>Orar clase</Button>
     {allowSelection && active && !selected && <Button kind="secondary" onPress={choose}>Selectează acest abonament</Button>}
   </Card>;
+}
+
+function MembershipSwitchCard({ membership, selected, go, choose, now }) {
+  const theme = membershipThemes[membershipThemeIndex(membership)];
+  const daysRemaining = Math.max(0, Math.ceil((Date.parse(membership.ends_at) - now) / 86400000));
+  const secondary = { color: '#ffffffbf', fontSize: 12, lineHeight: 18 };
+  const buttonStyle = { flex: 1, minHeight: 44, borderRadius: 999, borderWidth: 1, borderColor: '#ffffff40',
+    backgroundColor: '#ffffff20', alignItems: 'center', justifyContent: 'center' };
+  return <View style={{ borderRadius: 28, borderWidth: 2, borderColor: selected ? '#10b981' : 'transparent', padding: 3 }}>
+    <View style={{ backgroundColor: theme.from, borderRadius: 24, overflow: 'hidden', padding: 20, gap: 16,
+      boxShadow: '0px 14px 30px -16px rgba(20,83,45,0.5)' }}>
+      <MembershipBackground theme={theme} />
+      <View style={{ gap: 4 }}>
+        <Row style={{ justifyContent: 'space-between', gap: 8 }}>
+          <Pressable accessibilityRole="button" accessibilityLabel={`Detalii abonament ${membership.gym.name}`} onPress={() => go(32, { membership: membership.id })}
+            style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: 44, justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}>
+            <Copy style={{ fontFamily: 'JakartaExtraBold', fontSize: 23, lineHeight: 30, letterSpacing: -0.5, color: color.white }}>{membership.gym.name} <Copy style={{ color: '#ffffffb3', fontSize: 23 }}>›</Copy></Copy>
+          </Pressable>
+          {selected && <View accessibilityLabel="Sala selectată" style={{ width: 32, height: 32, borderRadius: 32, borderWidth: 2, borderColor: color.white, backgroundColor: '#10b981', alignItems: 'center', justifyContent: 'center' }}><Copy style={{ color: color.white, fontFamily: 'JakartaBold', fontSize: 17 }}>✓</Copy></View>}
+        </Row>
+        <Copy style={{ fontSize: 14, lineHeight: 21, color: '#ffffffbf', fontFamily: 'JakartaMedium' }}>{membership.plan_name.replace(' — ', ' · ')}</Copy>
+      </View>
+      <Row style={{ borderTopWidth: 1, borderColor: '#ffffff33', paddingTop: 14, gap: 0, alignItems: 'stretch' }}>
+        <View style={{ flex: 1, gap: 3 }}><Copy style={secondary}>Expiră</Copy><Copy variant="strong" style={{ color: color.white, fontSize: 16 }}>{dateLabel(membership.ends_at, membership.gym.timezone)}</Copy></View>
+        <View style={{ flex: 1, gap: 3, borderLeftWidth: 1, borderColor: '#ffffff40', paddingLeft: 16 }}><Copy style={secondary}>Zile rămase</Copy><Copy variant="strong" style={{ color: color.white, fontSize: 16 }}>{daysRemaining} {daysRemaining === 1 ? 'zi' : 'zile'}</Copy></View>
+      </Row>
+      <Row style={{ gap: 6, alignItems: 'flex-start' }}>
+        <Image accessible={false} source={membershipClock} style={{ width: 15, height: 15, marginTop: 2 }} />
+        <Copy style={{ flex: 1, minWidth: 0, fontSize: 12, lineHeight: 19, color: '#ffffffd9' }}>{membershipAccessLabel(membership)}</Copy>
+      </Row>
+      <Row style={{ gap: 8 }}>
+        <Pressable accessibilityRole="button" accessibilityLabel={`Vezi sala ${membership.gym.name}`} onPress={() => go(6, { gym: membership.gym.id })} style={({ pressed }) => [buttonStyle, { opacity: pressed ? 0.7 : 1 }]}><Copy style={{ color: color.white, fontSize: 13, fontFamily: 'JakartaSemiBold' }}>Sală</Copy></Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel={`Orar clase ${membership.gym.name}`} onPress={() => go(3, { gym: membership.gym.id })} style={({ pressed }) => [buttonStyle, { opacity: pressed ? 0.7 : 1 }]}><Copy style={{ color: color.white, fontSize: 13, fontFamily: 'JakartaSemiBold' }}>Orar clase</Copy></Pressable>
+      </Row>
+      {!selected && <Pressable accessibilityRole="button" accessibilityLabel={`Folosește sala ${membership.gym.name}`} onPress={choose}
+        style={({ pressed }) => ({ minHeight: 44, borderRadius: 999, backgroundColor: color.white, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.8 : 1 })}>
+        <Copy style={{ fontFamily: 'JakartaBold', fontSize: 14, color: theme.from }}>Folosește această sală</Copy>
+      </Pressable>}
+    </View>
+  </View>;
 }
 
 export function Home({ actions, go }) {
@@ -93,6 +146,17 @@ export function Home({ actions, go }) {
   const expired = memberships.find(m => m.status === 'expired');
   const gymId = current?.gym.id;
   const currentGym = useJsonResource(gymId ? gymPath(gymId) : null).value;
+
+  if (resource.value === null) {
+    return <ClubScreen number={1} actions={actions} frame={frame} compact>
+      <View style={{ minHeight: 260, alignItems: 'center', justifyContent: 'center', gap: 12 }}>
+        {resource.loading && <>
+          <ActivityIndicator color={color.green} size="large" accessibilityLabel="Se încarcă pagina Acasă" />
+          <Copy variant="small">Se încarcă…</Copy>
+        </>}
+      </View>
+    </ClubScreen>;
+  }
 
   if (!current) {
     const patches = {
@@ -118,12 +182,13 @@ export function Home({ actions, go }) {
   const allowed = hours && !hours.is_closed && current.allowed_days?.includes(weekday) && hours.opens_at < cutoff;
   const interval = allowed ? `${hours.opens_at} – ${cutoff}` : 'Verifică detaliile abonamentului';
   const currentTime = currentGym ? classTime(now, currentGym.timezone) : '';
+  const theme = membershipThemes[membershipThemeIndex(current)];
   const patches = {
     '113:1681': { style: { height: undefined } },
     '113:1693': { style: { flexGrow: 0, flexBasis: 'auto' } },
     '113:1694': { style: { paddingBottom: 16 } },
-    '113:1706': { style: { backgroundColor: color.forest, height: undefined, padding: 20, width: '100%' } },
-    '113:1707': { style: { width: '100%', height: '100%' } },
+    '113:1706': { style: { backgroundColor: theme.from, experimental_backgroundImage: undefined, height: undefined, padding: 20, width: '100%' } },
+    '113:1707': panel(<MembershipBackground theme={theme} />),
     '113:1711': { style: { position: 'relative', left: undefined, top: undefined, width: '100%' } },
     '113:1717': { style: { width: '100%' } },
     '113:1718': { style: { flexGrow: 1, flexShrink: 1, minWidth: 0 } },
@@ -152,15 +217,26 @@ export function Home({ actions, go }) {
 
 export function Memberships({ number, actions, go, back }) {
   const { activeGym, setActiveGym } = useSession();
+  const now = useClock();
   const load = useCallback((api, signal) => allPages(api, membershipsPath, signal), []);
   const resource = useResource('my-memberships', load);
   const frame = useClubFrame(resource);
   const memberships = resource.value || [];
-  const selected = memberships.find(m => m.status === 'active' && m.gym.id === activeGym) ||
-    memberships.find(m => m.status === 'active');
+  const activeMemberships = memberships.filter(membership => membershipIsCurrent(membership, now));
+  const selected = activeMemberships.find(m => m.gym.id === activeGym) || activeMemberships[0];
+  if (number === 31) {
+    return <ClubScreen number={31} actions={actions} frame={frame} compact>
+      <Body>
+        {resource.value === null ? (resource.loading ? <ActivityIndicator color={color.green} accessibilityLabel="Se încarcă abonamentele" /> : null) :
+          <Copy style={{ color: color.muted, fontSize: 14, lineHeight: 21 }}>{activeMemberships.length ? `Ai ${activeMemberships.length} ${activeMemberships.length === 1 ? 'abonament activ' : 'abonamente active'}. Alege cu care lucrezi acum.` : 'Nu ai încă abonamente active.'}</Copy>}
+        {activeMemberships.map(membership => <MembershipSwitchCard key={membership.id} membership={membership}
+          selected={membership.id === selected?.id} go={go} now={now} choose={() => { setActiveGym(membership.gym.id); back(); }} />)}
+        <Button kind="secondary" onPress={() => go(5)}>+ Adaugă abonament</Button>
+      </Body>
+    </ClubScreen>;
+  }
   return <ClubScreen number={number} actions={actions} frame={frame}>
     <Body>
-      {number === 31 && <Copy variant="title">Alege sala activă</Copy>}
       {memberships.map(membership => <MembershipCard key={membership.id} membership={membership} go={go}
         selected={membership.id === selected?.id} allowSelection choose={() => {
           setActiveGym(membership.gym.id);
@@ -168,45 +244,6 @@ export function Memberships({ number, actions, go, back }) {
         }} />)}
       {!memberships.length && !resource.loading && !resource.error && <Empty title="Nu ai încă abonamente" />}
       <Button kind="secondary" onPress={() => go(5)}>Vezi oferte</Button>
-    </Body>
-  </ClubScreen>;
-}
-
-export function Explore({ actions, go, params, development }) {
-  const [query, setQuery] = useState('');
-  const [mode, setMode] = useState('Săli');
-  const [selectedGym, setSelectedGym] = useState(null);
-  const city = String(params.city || '');
-  const load = useCallback((api, signal) => allPages(api, gymListPath + (city ? `&city=${encodeURIComponent(city)}` : ''), signal), [city]);
-  const resource = useResource(`gyms-${city}`, load);
-  const frame = useClubFrame(resource);
-  const gyms = (resource.value || []).filter(gym =>
-    `${gym.name} ${gym.city}`.toLocaleLowerCase('ro').includes(query.trim().toLocaleLowerCase('ro')));
-  const planGymId = gyms.find(gym => gym.id === selectedGym?.id)?.id || gyms[0]?.id;
-  const planResource = useJsonResource(mode === 'Abonamente' && planGymId ? gymPath(planGymId) + '/membership-plans' : null, true);
-  return <ClubScreen number={5} actions={actions} frame={frame}>
-    <Body>
-      <Field label="Caută sală sau zonă" value={query} change={setQuery} placeholder="Caută sală sau zonă..." />
-      <FilterBar>
-        {['Abonamente', 'Săli'].map(tab => <Tag key={tab} selected={mode === tab} onPress={() => setMode(tab)}>{tab}</Tag>)}
-        <Tag onPress={() => go(34, { city })}>Filtre{city ? ` · ${city}` : ''}</Tag>
-        <Tag onPress={development}>Hartă</Tag>
-      </FilterBar>
-      {mode === 'Săli' && <>
-        <Copy variant="heading">Săli Fitline</Copy>
-        {gyms.map(gym => <Entry key={gym.id} title={gym.name} detail={gym.city} onPress={() => go(6, { gym: gym.id })} />)}
-      </>}
-      {mode === 'Abonamente' && <>
-        <Copy variant="heading">Abonamente disponibile</Copy>
-        <FilterBar>{gyms.map(gym => <Tag key={gym.id} selected={planGymId === gym.id} onPress={() => setSelectedGym(gym)}>{gym.name}</Tag>)}</FilterBar>
-        <Notice message={planResource.error} retry={planResource.reload} />
-        {(planResource.value || []).map(plan => <Entry key={plan.id} title={plan.name}
-          detail={price(plan)} onPress={() => go(plan.access_ends_at ? 33 : 32, { gym: plan.gym_id, plan: plan.id })} />)}
-      </>}
-      {!gyms.length && !resource.loading && !resource.error && <>
-        <Empty title="Căutare fără rezultate" detail="Încearcă alt nume sau alt oraș." />
-        <Button kind="secondary" onPress={() => { setQuery(''); go(5, {}, true); }}>Resetează filtrele</Button>
-      </>}
     </Body>
   </ClubScreen>;
 }
@@ -253,6 +290,11 @@ function MemberClasses({ actions, go, params }) {
     '113:1979': { style: { flexGrow: 0, flexBasis: 'auto' } },
     '113:1980': { style: { paddingBottom: 20 } },
     '113:1981': panel(<View style={{ width: '100%', gap: 10 }}>
+      <Card style={{ padding: 0, overflow: 'hidden' }}>
+        <DesignFragment number={13} id="113:3209"
+          patches={{ '113:3209': { style: { width: '100%' } }, '113:3218': 'În dezvoltare' }}
+          actions={node => node.id === '113:3209' ? { press: () => go(14), label: 'Rezervări clase active' } : undefined} />
+      </Card>
       <Row style={{ justifyContent: 'space-between', gap: 8 }}>
         <Pressable accessibilityRole="button" accessibilityLabel="Săptămâna curentă" disabled={offset === 0} onPress={() => { setWeekOffset(0); setPickedDay(null); }} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center', opacity: offset === 0 ? 0.3 : 1 }}><Copy style={{ color: color.green, fontSize: 22 }}>‹</Copy></Pressable>
         <View style={{ flex: 1, alignItems: 'center', gap: 2 }}><Copy variant="strong" style={{ fontSize: 13 }}>{offset === 0 ? 'Săptămâna curentă' : 'Săptămâna următoare'}</Copy><Copy variant="small">{dateLabel(monday + 'T12:00:00Z', 'UTC')} – {dateLabel(dayAt(monday, 6), 'UTC')}</Copy></View>
@@ -303,7 +345,7 @@ function MemberClasses({ actions, go, params }) {
             '113:2012': { style: { height: undefined } },
             '113:2013': { text: record.name, style: { color: muted ? color.muted : color.ink, fontSize: 16 } },
             '113:2014': { style: { height: undefined } },
-            '113:2015': { text: availability.reason || record.description?.match(/Antrenor: ([^.]+)\./)?.[1] || gym.value?.name || '',
+            '113:2015': { text: availability.reason || trainerName(record) || gym.value?.name || '',
               style: { color: availability.state === 'restricted' ? '#d97706' : color.muted } },
             '113:2016': panel(<View
               style={{ height: 44 * ratio, paddingHorizontal: (availability.canBook ? 20 : 16) * ratio,
@@ -363,19 +405,45 @@ export function ClassDetail({ actions, go, params, development }) {
     <Body><Tag onPress={() => go(3, { gym })}>Înapoi la program</Tag></Body>
   </ClubScreen>;
   const duration = Math.max(0, Math.round((Date.parse(record.ends_at) - Date.parse(record.starts_at)) / 60000));
+  const trainer = record.trainer;
+  const benefits = classBenefits(record.name);
   const patches = {
     '113:2105': 'Clasă de grup',
     '113:2107': record.name,
     '113:2110': `${duration} min`,
     '113:2111': false,
     '113:2113': false,
-    '113:2117': panel(<View style={{ width: '100%' }}><Card>
+    '113:2117': panel(<View style={{ width: '100%' }}><Card style={{ paddingHorizontal: 14, paddingVertical: 10, gap: 2, borderRadius: 20 }}>
       <Copy variant="strong">{dateLabel(record.starts_at, timezone)} · {classDetail(record, timezone)}</Copy>
       <Copy variant="small">{availability.badge}</Copy>
       {availability.reason && <Copy variant="small">{availability.reason}</Copy>}
     </Card></View>),
-    '113:2138': record.description ? { style: { height: undefined } } : false,
-    '113:2142': record.description || '',
+    '113:2138': panel(<View style={{ width: '100%', gap: 24 }}>
+      {trainer && <Card style={{ paddingHorizontal: 14, paddingVertical: 18, minHeight: 84, justifyContent: 'center', borderRadius: 20, gap: 0 }}
+        onPress={() => go(38, { gym, trainer: trainer.id, source: params.source })} label={`Vezi profilul: ${trainer.name}`}>
+        <Row style={{ gap: 10 }}>
+          <TrainerAvatar trainer={trainer} size={44} />
+          <View style={{ flex: 1, minWidth: 0, gap: 1 }}>
+            <Copy variant="strong" style={{ fontSize: 15 }}>{trainer.name}</Copy>
+            <Copy variant="small" style={{ fontSize: 12, lineHeight: 18 }}>{trainer.headline || 'Instructor clase de grup'}</Copy>
+          </View>
+        </Row>
+        <Copy variant="link" style={{ position: 'absolute', right: 14, bottom: 6, fontSize: 12, lineHeight: 16 }}>Vezi profilul ›</Copy>
+      </Card>}
+      {record.description && <View style={{ gap: 8 }}>
+        <Copy variant="heading">Despre antrenament</Copy>
+        <Copy style={{ lineHeight: 25 }}>{record.description}</Copy>
+      </View>}
+      {benefits.length > 0 && <View style={{ gap: 12 }}>
+        <Copy variant="heading">Beneficii</Copy>
+        <View style={{ gap: 16 }}>
+          {benefits.map(([, title, detail]) => <Row key={title} style={{ gap: 12, alignItems: 'flex-start' }}>
+            <View style={{ width: 5, height: 5, borderRadius: 3, backgroundColor: color.green, marginTop: 10 }} />
+            <View style={{ flex: 1, minWidth: 0, gap: 3 }}><Copy style={{ lineHeight: 25 }}>{title}</Copy>{detail && <Copy variant="small">{detail}</Copy>}</View>
+          </Row>)}
+        </View>
+      </View>}
+    </View>),
     '113:2143': false,
     '113:2172': false,
     '113:2177': false,
@@ -390,6 +458,120 @@ export function ClassDetail({ actions, go, params, development }) {
     ? (canBook ? { press: development } : undefined) : actions(node, label)} frame={frame} patches={patches} />;
 }
 
+function TrainerAvatar({ trainer, size = 80 }) {
+  return trainer.photo_url ? <Image source={{ uri: photoUrl(trainer.photo_url) }} contentFit="cover" style={{ width: size, height: size, borderRadius: size }} /> :
+    <View style={{ width: size, height: size, borderRadius: size, backgroundColor: color.sage, alignItems: 'center', justifyContent: 'center' }}>
+      <Copy variant="strong" style={{ fontSize: size / 3, color: color.green }}>{trainer.name.trim().split(/\s+/).map(part => part[0]).slice(0, 2).join('')}</Copy>
+    </View>;
+}
+
+export function Trainer({ actions, go, params }) {
+  const { gym, trainer: requestedTrainer, session, source } = params;
+  const now = useClock();
+  const [pickedDay, setPickedDay] = useState(null);
+  const memberships = useJsonResource(membershipsPath, true);
+  const sessionResource = useJsonResource(gym && !requestedTrainer && session ? `${gymPath(gym)}/training-sessions/${session}` : null);
+  const trainerId = requestedTrainer || sessionResource.value?.trainer_id;
+  const recordResource = useJsonResource(gym && trainerId ? `${gymPath(gym)}/trainers/${trainerId}` : null);
+  const gymResource = useJsonResource(gym ? gymPath(gym) : null);
+  const timezone = gymResource.value?.timezone;
+  const today = dateKey(new Date(now), timezone);
+  const monday = classWeek(today).monday;
+  const resource = useJsonResource(gym && trainerId && timezone ? `${gymPath(gym)}/trainers/${trainerId}/training-sessions?week=${monday}&per_page=100` : null, true);
+  const trainer = recordResource.value;
+  const name = trainer?.name;
+  const schedule = trainerWeekSchedule(resource.value || [], trainerId, now, today, timezone, pickedDay);
+  const loading = recordResource.loading || gymResource.loading || resource.loading || memberships.loading || sessionResource.loading;
+  const error = recordResource.error || gymResource.error || resource.error || memberships.error || sessionResource.error;
+  const reload = () => { recordResource.reload(); gymResource.reload(); resource.reload(); memberships.reload(); sessionResource.reload(); };
+  return <ClubScreen number={38} actions={actions} compact frame={{
+    notice: <Notice message={error} retry={reload} />,
+    refreshControl: <RefreshControl refreshing={loading} onRefresh={reload} tintColor={color.green} />,
+  }}>
+    <Body>
+      {!name ? <Empty title={loading ? 'Se încarcă profilul…' : 'Profilul antrenorului nu este disponibil'} /> : <>
+        <View style={{ alignItems: 'center', paddingTop: 20, gap: 12 }}>
+          <TrainerAvatar trainer={trainer} />
+          <Copy variant="title" style={{ fontSize: 26, lineHeight: 38, textAlign: 'center' }}>{name}</Copy>
+          <Copy style={{ fontFamily: 'JakartaSemiBold', fontSize: 13, color: color.forest, textAlign: 'center' }}>
+            {trainer.headline || `Antrenor · ${gymResource.value?.name || 'Fitline'}`}
+          </Copy>
+        </View>
+        <View style={{ gap: 10 }}>
+          <Copy variant="heading">Despre</Copy>
+          <View style={{ gap: 4 }}>
+            <Copy style={{ fontSize: 15, lineHeight: 24 }}>{trainer.bio || trainer.headline || `Antrenor la ${gymResource.value?.name || 'Fitline'}.`}</Copy>
+            {trainer.experience_years != null && <Copy style={{ fontSize: 15, lineHeight: 24 }}>
+              <Copy variant="strong">Experiență: </Copy><Copy style={{ color: color.muted }}>{trainer.experience_years}+ ani</Copy>
+            </Copy>}
+          </View>
+        </View>
+        {trainer.specialties?.length > 0 && <View style={{ gap: 12, marginTop: 12, marginBottom: 8 }}>
+          <Copy variant="heading">Specializări</Copy>
+          {trainer.specialties.map(specialty => <Row key={specialty} style={{ gap: 12, alignItems: 'flex-start' }}>
+            <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 18, alignItems: 'center' }}>
+              <Copy style={{ color: color.green, fontSize: 17, lineHeight: 24 }}>✓</Copy>
+            </View>
+            <Copy style={{ flex: 1, minWidth: 0, fontSize: 15, lineHeight: 24 }}>{specialty}</Copy>
+          </Row>)}
+        </View>}
+        <View style={{ gap: 16 }}>
+          <Copy variant="heading">Clasele din săptămâna asta</Copy>
+          <View style={{ flexDirection: 'row', gap: 6 }}>
+            {schedule.days.map(day => {
+              const active = day.key === schedule.selected;
+              const available = day.sessions.length > 0;
+              return <Pressable key={day.key} accessibilityRole="button"
+                accessibilityLabel={dayAt(day.key, 0).toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', timeZone: 'UTC' })}
+                accessibilityState={{ selected: active, disabled: !available }} disabled={!available} onPress={() => setPickedDay(day.key)}
+                style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: 58, borderRadius: 16, borderWidth: 1,
+                  borderColor: active ? color.green : color.line, backgroundColor: active ? color.green : color.white,
+                  alignItems: 'center', justifyContent: 'center', gap: 2, opacity: !available ? 0.4 : pressed ? 0.7 : 1 })}>
+                <Copy style={{ fontSize: 11, lineHeight: 16, color: active ? color.white : color.muted }}>{day.label}</Copy>
+                <Copy variant="strong" style={{ fontSize: 16, lineHeight: 23, color: active ? color.white : color.ink }}>{day.day}</Copy>
+              </Pressable>;
+            })}
+          </View>
+          {schedule.sessions.map(item => {
+            const availability = sessionAvailability(item, eligibleMembership(memberships.value || [], gymResource.value, item, now), now);
+            const duration = Math.round((Date.parse(item.ends_at) - Date.parse(item.starts_at)) / 60000);
+            const remaining = item.remaining_spots ?? (item.capacity != null && item.bookings_count != null ? Math.max(0, item.capacity - item.bookings_count) : null);
+            const muted = !availability.canBook;
+            const open = () => go(4, { gym, session: item.id, timezone, source: source || 'membership' });
+            const image = item.image_url ? { uri: photoUrl(item.image_url) } : /yoga|mobility|posture|stretch/i.test(item.name)
+              ? require('../assets/figma/e817914c-a7fd-4b73-b78e-11c04b46af14.jpg') : /pilates/i.test(item.name)
+                ? require('../assets/figma/2c33004f-df1b-48d4-8966-a9546dab372b.jpg') : require('../assets/figma/c99ca51c-298a-40a2-80ae-18dc79b5513b.jpg');
+            return <Card key={item.id} style={{ padding: 10, borderRadius: 24 }}>
+              <Row style={{ gap: 10 }}>
+                <Pressable accessibilityRole="button" accessibilityLabel={`Detalii ${item.name}`} onPress={open}
+                  style={({ pressed }) => ({ flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 10, opacity: pressed ? 0.7 : 1 })}>
+                  <Image source={image} contentFit="cover" style={{ width: 56, height: 62, borderRadius: 16, opacity: muted ? 0.65 : 1 }} />
+                  <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+                    <Copy style={{ fontSize: 12, lineHeight: 18, color: muted ? color.muted : color.green }}>{classDetail(item, timezone)}</Copy>
+                    <Text numberOfLines={1} style={{ fontFamily: 'JakartaBold', fontSize: 14, lineHeight: 21, color: muted ? color.muted : color.ink }}>{item.name}</Text>
+                    <Copy variant="small" style={{ fontSize: 11, lineHeight: 17 }}>{duration} min · <Copy style={{ fontSize: 11, lineHeight: 17,
+                      color: availability.canBook && remaining > 0 && remaining <= 3 ? '#d97706' : color.muted }}>{availability.badge}</Copy></Copy>
+                  </View>
+                </Pressable>
+                <Pressable accessibilityRole="button" accessibilityLabel={`${availability.state === 'full' ? 'Complet' : availability.button}: ${item.name}`}
+                  accessibilityState={{ disabled: !availability.canBook }} disabled={!availability.canBook} onPress={open}
+                  style={({ pressed }) => ({ minWidth: 78, minHeight: 44, paddingHorizontal: 12, borderRadius: 999,
+                    backgroundColor: availability.canBook ? color.green : color.sage, justifyContent: 'center', alignItems: 'center', opacity: pressed ? 0.7 : 1 })}>
+                  <Copy style={{ fontFamily: 'JakartaSemiBold', fontSize: 12, lineHeight: 18, color: availability.canBook ? color.white : color.muted }}>
+                    {availability.state === 'full' ? 'Complet' : availability.button}
+                  </Copy>
+                </Pressable>
+              </Row>
+            </Card>;
+          })}
+          {!schedule.sessions.length && !loading && !error && <Empty title="Nicio clasă programată săptămâna aceasta" detail="Clasele vor apărea aici când programul este publicat." />}
+        </View>
+        <Button onPress={() => go(3, { gym })}>Vezi programul claselor</Button>
+      </>}
+    </Body>
+  </ClubScreen>;
+}
+
 export function Plan({ number, actions, go, params, development }) {
   const { gym, membership, plan } = params;
   const load = useCallback(async (api, signal) => membership
@@ -400,6 +582,7 @@ export function Plan({ number, actions, go, params, development }) {
   const frame = useClubFrame(resource);
   const record = resource.value?.plan;
   const location = record?.gym ?? resource.value?.gym;
+  const theme = membershipThemes[membershipThemeIndex({ gym: location })];
   const choices = useJsonResource(gym && [15, 33].includes(number) ? gymPath(gym) + '/membership-plans' : null, true);
   const planFamily = record?.name?.split(' — ')[0];
   const periods = (choices.value || []).filter(item => item.name.split(' — ')[0] === planFamily)
@@ -409,7 +592,8 @@ export function Plan({ number, actions, go, params, development }) {
   return <ClubScreen number={number} actions={actions} frame={frame}>
     <Body>
       {record && <>
-        <Card tone="green">
+        <Card tone="green" style={{ backgroundColor: theme.from, borderColor: theme.from, overflow: 'hidden' }}>
+          <MembershipBackground theme={theme} />
           <Copy variant="small" style={onWhite}>{location?.name}</Copy>
           <Copy variant="title" style={onWhite}>{record.name || record.plan_name}</Copy>
           <Copy style={onWhite}>{price(record)} / {record.duration_days} zile</Copy>
@@ -468,7 +652,7 @@ export function Profile({ actions, go, signOut, development }) {
     '113:3186': `${expires} zile`,
     '113:3189': `Toate abonamentele mele (${resource.value?.length || 0})`,
     '113:3206': 'În dezvoltare',
-    '113:3218': 'În dezvoltare',
+    '113:3209': false,
     '113:3257': panel(<View style={{ width: '100%', marginTop: 20, gap: 8 }}>
       <Entry title="Explorează sălile" onPress={() => go(5)} />
       <Entry title="Istoric plăți" onPress={() => go(50)} />
@@ -478,7 +662,6 @@ export function Profile({ actions, go, signOut, development }) {
   const links = {
     '113:3145': [45, 'Editează profilul'],
     '113:3188': [2, 'Toate abonamentele mele'],
-    '113:3209': [14, 'Rezervările mele'],
     '113:3227': [45, 'Date personale și contact'],
     '113:3232': [48, 'Notificări și alerte'],
     '113:3247': [46, 'Securitate și cont'],
