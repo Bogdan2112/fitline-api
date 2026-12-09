@@ -7,6 +7,7 @@ import {
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { LoadingSession } from './MobileScreen';
 import { SessionProvider } from './session';
+import { ClassArtworkProvider } from './ClassArtwork';
 
 export function AppProviders({ children }) {
   const [ready, error] = useFonts({
@@ -19,6 +20,6 @@ export function AppProviders({ children }) {
   if (!ready && !error) return <LoadingSession />;
   return <SafeAreaProvider>
     <StatusBar style="dark" />
-    <SessionProvider>{children}</SessionProvider>
+    <ClassArtworkProvider><SessionProvider>{children}</SessionProvider></ClassArtworkProvider>
   </SafeAreaProvider>;
 }

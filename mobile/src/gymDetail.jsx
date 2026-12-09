@@ -6,10 +6,10 @@ import { allPages, data, photoUrl } from './api';
 import { DesignScreen } from './DesignScreen';
 import { MembershipPlanCard } from './MembershipPlanCard';
 import { filterGymPlans } from './membershipPlanData';
-import { gymAddress, gymDirections } from './mapPreviewData';
+import { gymDirections } from './mapPreviewData';
 import { Pagination } from './Pagination';
 import { useResource } from './useResource';
-import { Button, color, Copy, Empty, Field, Notice, Photo, Row } from './ui';
+import { color, Copy, Empty, Field, Notice, Photo, Row } from './ui';
 
 const labels = ['Lun', 'Mar', 'Mie', 'Joi', 'Vin', 'Sâm', 'Dum'];
 const fullDays = ['Luni', 'Marți', 'Miercuri', 'Joi', 'Vineri', 'Sâmbătă', 'Duminică'];
@@ -136,13 +136,6 @@ export function GymDetail({ actions, go, params, development }) {
       {!plans.length && <Copy variant="small">Nu sunt abonamente disponibile momentan.</Copy>}
       <View style={{ gap: 14 }}>{matchingPlans.slice((displayedPage - 1) * 6, displayedPage * 6).map(plan => <MembershipPlanCard key={plan.id} plan={plan} gym={gym} go={go} spacious />)}</View>
       <Pagination page={displayedPage} lastPage={Math.ceil(matchingPlans.length / 6)} onChange={setPlanPage} />
-      <Copy variant="heading">Locație și acces</Copy>
-      <Pressable accessibilityRole="button" accessibilityLabel="Deschide adresa în hartă" onPress={searchMap} style={styles.map}>
-        <Image source={require('../assets/figma/40212957-13a4-4c30-8ae1-e58a6cdbd864.svg')} style={{ position: 'absolute', width: 351, height: 160, alignSelf: 'center' }} />
-        <View style={{ alignSelf: 'center', marginTop: 42, width: 40, height: 40 }}><Image source={require('../assets/figma/df2aa189-1f5f-4ced-94bf-740aad6f0fb7.svg')} style={{ width: 40, height: 40, position: 'absolute' }} /><Image source={require('../assets/figma/70a6578a-6aa6-4702-85a0-30dac4ecffb4.svg')} style={{ width: 32, height: 32, position: 'absolute', top: 4, left: 4 }} /><Image source={require('../assets/figma/f6f65139-f66a-4c13-87ce-929ee37b30f5.svg')} style={{ width: 8, height: 8, position: 'absolute', top: 16, left: 16 }} /></View>
-        <View style={styles.mapAddress}><Copy style={{ flex: 1, fontSize: 12 }}>{gymAddress(gym)}</Copy><Copy style={{ color: color.green, fontSize: 12 }}>Deschide</Copy></View>
-      </Pressable>
-      {gym.phone && <Button kind="secondary" onPress={() => Linking.openURL(`tel:${gym.phone}`).catch(development)}>Sună la sală</Button>}
     </>}</View>
   </DesignScreen>;
 }
@@ -169,6 +162,4 @@ const styles = StyleSheet.create({
   period: { fontSize: 11, letterSpacing: 1.2, color: color.muted, fontFamily: 'JakartaSemiBold' },
   classCard: { flexDirection: 'row', gap: 12, paddingHorizontal: 16, paddingVertical: 12, minHeight: 70, borderWidth: 1, borderColor: color.line, borderRadius: 24, backgroundColor: color.white, alignItems: 'center' },
 
-  map: { height: 160, borderRadius: 24, overflow: 'hidden', backgroundColor: color.sage },
-  mapAddress: { position: 'absolute', left: 14, right: 14, bottom: 12, minHeight: 42, borderRadius: 16, backgroundColor: color.white, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 8 },
 });

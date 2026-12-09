@@ -34,7 +34,7 @@ The web map uses Maps JavaScript API. Restrict the key to the appropriate websit
 
 Explore keeps its map instance and camera while switching between independent gym/plan searches. Marker previews retain the gym card design; “Vezi abonamentele” filters the same result list, preserving the selected plan type, price and duration. Plan cards open the individual plan directly. “Arată rezultatele” fits the visible search results.
 
-Google Maps is currently integrated on web only. Native targets retain the existing OpenStreetMap map; adding a native Google Maps container and testing on a physical phone were deferred. No `react-native-webview` dependency has been installed.
+Android uses native Google Maps through `react-native-maps` 1.29.11; iOS uses its default native map provider. Marker selection opens a gym preview with details and, in plan mode, filtering on the same page. The map supports expansion and explicit result fitting while preserving the camera during filter changes. Expo Go supplies the native map configuration. A standalone Android build requires a separate Maps SDK for Android key/configuration; the web key alone does not configure it. Physical-device validation remains pending.
 
 ## Included
 
@@ -42,11 +42,15 @@ Google Maps is currently integrated on web only. Native targets retain the exist
 - Photo galleries, opening hours, presentation schedules and compact searchable offers.
 - Backend trainer profiles, specialties, experience and trainer-specific weekly classes.
 - Membership class schedule, current/next-week navigation and eligibility checks.
+- Class booking confirmation, upcoming/in-progress bookings under the profile and cancellation of upcoming bookings with confirmation. Booking changes invalidate cached booking and class data.
+- Manual gym entry/exit with API membership checks and occupancy refreshed every 10 seconds while the relevant screen is focused. Expired visits stop contributing to occupancy.
 - Compact workout journal, exercise suggestion menu, cardio and inline sets.
 - Week/month volume and time bars; 3-month, 6-month and year line charts; historical weeks, weight/volume exercise evolution and activity calendar.
 - Browser session persistence and consistent membership card backgrounds across screens.
 
-Payment, final booking submission, active workout timing, QR visits and remaining account actions are unfinished. Workout time displays recorded duration when available.
+Payment, active workout timing, QR scanning/validation and remaining account actions are unfinished. Gym entry/exit currently uses buttons; the QR artwork is not a working scanner or access credential. Workout time displays recorded duration when available.
+
+After pulling the bookings/visits update, run `php artisan migrate --no-interaction` from the repository root to create `gym_visits`. The occupancy percentage uses a reference capacity of 30 and includes a stable simulated baseline for designated local demo gyms; it is not a measured per-gym capacity.
 
 ## Checks
 

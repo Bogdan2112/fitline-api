@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { Image } from 'expo-image';
 import { useFocusEffect } from 'expo-router';
-import { ActivityIndicator, Modal, Pressable, RefreshControl, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { allPages, data, photoUrl } from './api';
 import { eligibleMembership, membershipIsCurrent, sessionAvailability } from './bookingEligibility';
 import { DesignFragment, DesignScreen } from './DesignScreen';
@@ -12,6 +12,7 @@ import { classBenefits, trainerName, trainerWeekSchedule } from './trainerData';
 import { membershipAccessLabel, membershipThemeIndex } from './membershipDisplay';
 import { GymDetail, WeeklySchedule } from './gymDetail';
 import { useSession } from './session';
+import { useClassArtwork } from './ClassArtwork';
 import { Body, Button, Card, color, Copy, Empty, Entry, FilterBar, Notice, Photo, Row, Tag } from './ui';
 
 const gymPath = id => `/v1/gyms/${id}`;
@@ -22,9 +23,13 @@ const days = ['Dum', 'Lun', 'Mar', 'Mie', 'Joi', 'Vin', 'Sâm'];
 const isoDays = [...days.slice(1), days[0]];
 const onWhite = { color: color.white };
 const membershipThemes = [
-  [color.forest, color.green], ['#c2410c', '#ea580c'], ['#115e59', '#0f766e'],
-  ['#1e40af', '#2563eb'], ['#6b21a8', '#9333ea'], ['#92400e', '#b45309'],
-].map(([from, to]) => ({ from, background: { uri: `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" preserveAspectRatio="none"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><path fill="url(#g)" d="M0 0h400v400H0z"/><g fill="#fff" transform="translate(0 240)"><path opacity=".07" d="M0 90C80 40 160 130 250 80S360 30 400 50V160H0z"/><path opacity=".06" d="M0 130C90 90 180 150 270 110S370 80 400 95V160H0z"/></g></svg>`)}` } }));
+  { from: color.forest, background: require('../assets/membership-green.svg') },
+  { from: '#c2410c', background: require('../assets/membership-orange.svg') },
+  { from: '#115e59', background: require('../assets/membership-teal.svg') },
+  { from: '#1e40af', background: require('../assets/membership-blue.svg') },
+  { from: '#6b21a8', background: require('../assets/membership-purple.svg') },
+  { from: '#92400e', background: require('../assets/membership-brown.svg') },
+];
 const membershipClock = { uri: `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>')}` };
 const panel = element => ({ element });
 const classTime = (value, timeZone) => new Date(value).toLocaleTimeString('ro-RO', {
@@ -80,11 +85,21 @@ function useGymOccupancy(gymId) {
 }
 
 function ClubScreen({ number, actions, patches, frame, children, compact }) {
-  return <DesignScreen number={number} actions={actions} patches={patches} compact={compact} {...frame}>{children}</DesignScreen>;
+  const screenPatches = number === 1 || number === 29 ? { ...patches, '115:2322': false } : patches;
+  return <DesignScreen number={number} actions={actions} patches={screenPatches} compact={compact} {...frame}>{children}</DesignScreen>;
 }
 
 function MembershipBackground({ theme }) {
-  return <Image accessible={false} pointerEvents="none" source={theme.background} contentFit="fill" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />;
+  return <Image accessible={false} pointerEvents="none" source={theme.background} contentFit="fill" style={StyleSheet.absoluteFill} />;
+}
+
+function MembershipAction({ children, label, onPress, style }) {
+  return <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}
+    style={({ pressed }) => [{ minHeight: 48, minWidth: 0, borderRadius: 999, borderWidth: 1,
+      borderColor: '#ffffff40', backgroundColor: '#ffffff20', paddingHorizontal: 12, paddingVertical: 10,
+      alignItems: 'center', justifyContent: 'center' }, style, pressed && { opacity: 0.7 }]}>
+    <Copy style={{ color: color.white, fontSize: 13, lineHeight: 20, fontFamily: 'JakartaSemiBold', textAlign: 'center' }}>{children}</Copy>
+  </Pressable>;
 }
 
 function MembershipCard({ membership, selected, go, allowSelection, choose }) {
@@ -99,9 +114,13 @@ function MembershipCard({ membership, selected, go, allowSelection, choose }) {
     <Copy style={foreground}>{membership.plan_name}</Copy>
     <Copy style={foreground}>Valabil până la {dateLabel(membership.ends_at)}</Copy>
     <Copy style={foreground}>{membership.access_ends_at ? `Acces până la ${membership.access_ends_at}` : 'Acces în programul sălii'}</Copy>
-    <Button kind="secondary" onPress={() => go(32, { membership: membership.id })}>Detalii abonament</Button>
-    <Button kind="secondary" onPress={() => go(6, { gym: gym.id })}>Detalii sală</Button>
-    <Button kind="secondary" onPress={() => go(3, { gym: gym.id })}>Orar clase</Button>
+    <View style={{ gap: 8, marginTop: 8 }}>
+      <MembershipAction label={`Detalii abonament ${gym.name}`} onPress={() => go(32, { membership: membership.id })}>Detalii abonament</MembershipAction>
+      <Row style={{ gap: 8, alignItems: 'stretch' }}>
+        <MembershipAction label={`Detalii sală ${gym.name}`} onPress={() => go(6, { gym: gym.id })} style={{ flex: 1 }}>Sală</MembershipAction>
+        <MembershipAction label={`Orar clase ${gym.name}`} onPress={() => go(3, { gym: gym.id })} style={{ flex: 1 }}>Orar clase</MembershipAction>
+      </Row>
+    </View>
     {allowSelection && active && !selected && <Button kind="secondary" onPress={choose}>Selectează acest abonament</Button>}
   </Card>;
 }
@@ -110,8 +129,6 @@ function MembershipSwitchCard({ membership, selected, go, choose, now }) {
   const theme = membershipThemes[membershipThemeIndex(membership)];
   const daysRemaining = Math.max(0, Math.ceil((Date.parse(membership.ends_at) - now) / 86400000));
   const secondary = { color: '#ffffffbf', fontSize: 12, lineHeight: 18 };
-  const buttonStyle = { flex: 1, minHeight: 44, borderRadius: 999, borderWidth: 1, borderColor: '#ffffff40',
-    backgroundColor: '#ffffff20', alignItems: 'center', justifyContent: 'center' };
   return <View style={{ borderRadius: 28, borderWidth: 2, borderColor: selected ? '#10b981' : 'transparent', padding: 3 }}>
     <View style={{ backgroundColor: theme.from, borderRadius: 24, overflow: 'hidden', padding: 20, gap: 16,
       boxShadow: '0px 14px 30px -16px rgba(20,83,45,0.5)' }}>
@@ -134,13 +151,13 @@ function MembershipSwitchCard({ membership, selected, go, choose, now }) {
         <Image accessible={false} source={membershipClock} style={{ width: 15, height: 15, marginTop: 2 }} />
         <Copy style={{ flex: 1, minWidth: 0, fontSize: 12, lineHeight: 19, color: '#ffffffd9' }}>{membershipAccessLabel(membership)}</Copy>
       </Row>
-      <Row style={{ gap: 8 }}>
-        <Pressable accessibilityRole="button" accessibilityLabel={`Vezi sala ${membership.gym.name}`} onPress={() => go(6, { gym: membership.gym.id })} style={({ pressed }) => [buttonStyle, { opacity: pressed ? 0.7 : 1 }]}><Copy style={{ color: color.white, fontSize: 13, fontFamily: 'JakartaSemiBold' }}>Sală</Copy></Pressable>
-        <Pressable accessibilityRole="button" accessibilityLabel={`Orar clase ${membership.gym.name}`} onPress={() => go(3, { gym: membership.gym.id })} style={({ pressed }) => [buttonStyle, { opacity: pressed ? 0.7 : 1 }]}><Copy style={{ color: color.white, fontSize: 13, fontFamily: 'JakartaSemiBold' }}>Orar clase</Copy></Pressable>
+      <Row style={{ gap: 8, alignItems: 'stretch' }}>
+        <MembershipAction label={`Detalii sală ${membership.gym.name}`} onPress={() => go(6, { gym: membership.gym.id })} style={{ flex: 1 }}>Sală</MembershipAction>
+        <MembershipAction label={`Orar clase ${membership.gym.name}`} onPress={() => go(3, { gym: membership.gym.id })} style={{ flex: 1 }}>Orar clase</MembershipAction>
       </Row>
-      {!selected && <Pressable accessibilityRole="button" accessibilityLabel={`Folosește sala ${membership.gym.name}`} onPress={choose}
+      {!selected && <Pressable accessibilityRole="button" accessibilityLabel={`Folosește acest abonament la ${membership.gym.name}`} onPress={choose}
         style={({ pressed }) => ({ minHeight: 44, borderRadius: 999, backgroundColor: color.white, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.8 : 1 })}>
-        <Copy style={{ fontFamily: 'JakartaBold', fontSize: 14, color: theme.from }}>Folosește această sală</Copy>
+        <Copy style={{ fontFamily: 'JakartaBold', fontSize: 14, color: theme.from }}>Folosește acest abonament</Copy>
       </Pressable>}
     </View>
   </View>;
@@ -400,15 +417,23 @@ function MemberClasses({ actions, go, params }) {
           eligibleMembership(memberships.value || [], gym.value, record, now), now);
         const muted = ['ended', 'started', 'cancelled', 'full'].includes(availability.state);
         const badgeColor = muted ? color.muted : color.green;
+        const showAvailabilityDot = availability.state === 'available' && Number.isFinite(record.remaining_spots);
         return <DesignFragment key={record.id} number={3} id="113:2002"
           patches={{
             '113:2005': panel(<Copy style={{ fontSize: 13 * ratio, lineHeight: 19.5 * ratio, fontFamily: 'JakartaBold', color: muted ? color.muted : color.green }}>
               {classDetail(record, timezone)} <Copy style={{ fontSize: 13 * ratio, fontFamily: 'JakartaMedium', color: color.muted }}>({duration} min)</Copy>
             </Copy>),
-            '113:2004': { style: { flex: 1, flexShrink: 1 } },
-            '113:2006': { style: { backgroundColor: muted ? color.line : availability.state === 'available' && record.capacity !== null ? color.mint : color.sage } },
-            '113:2007': availability.state === 'available' && Number.isFinite(record.remaining_spots) ? undefined : false,
-            '113:2008': { text: availability.badge, style: { color: badgeColor } },
+            '113:2003': { style: { flexWrap: 'wrap', gap: 6 } },
+            '113:2004': { style: { flexGrow: 1, flexShrink: 1, minWidth: 0 } },
+            '113:2006': panel(<View style={{ maxWidth: '100%', flexShrink: 0, alignSelf: 'center',
+              paddingHorizontal: 10 * ratio, paddingVertical: 4 * ratio, borderRadius: 999,
+              paddingLeft: (showAvailabilityDot ? 22 : 10) * ratio,
+              backgroundColor: muted ? color.line : availability.state === 'available' && record.capacity !== null ? color.mint : color.sage }}>
+              {showAvailabilityDot && <View style={{ position: 'absolute', left: 10 * ratio, top: '50%', marginTop: -3 * ratio,
+                width: 6 * ratio, height: 6 * ratio, borderRadius: 999, backgroundColor: '#10b981' }} />}
+              <Copy style={{ fontSize: 11 * ratio, lineHeight: 18 * ratio, fontFamily: 'JakartaBold',
+                color: badgeColor, textAlign: 'center' }}>{availability.badge}</Copy>
+            </View>),
             '113:2009': { style: { height: undefined, minHeight: 52 } },
             '113:2010': panel(<View style={{ width: 44 * ratio, height: 44 * ratio, borderRadius: 22 * ratio,
               backgroundColor: color.sage, alignItems: 'center', justifyContent: 'center' }}>
@@ -461,6 +486,7 @@ function MemberClasses({ actions, go, params }) {
 
 export function ClassDetail({ actions, go, params }) {
   const { gym, session } = params;
+  const artwork = useClassArtwork();
   const { api, invalidateBookings } = useSession();
   const submitting = useRef(false);
   const [busy, setBusy] = useState(false);
@@ -503,6 +529,9 @@ export function ClassDetail({ actions, go, params }) {
   const trainer = record.trainer;
   const benefits = classBenefits(record.name);
   const patches = {
+    '113:2089': { style: { height: undefined, width: '100%' } },
+    '113:2090': { style: { minHeight: 0, paddingBottom: 0 } },
+    '113:2092': panel(<Image source={artwork} accessible={false} contentFit="cover" priority="high" style={StyleSheet.absoluteFill} />),
     '113:2105': 'Clasă de grup',
     '113:2107': record.name,
     '113:2110': `${duration} min`,
@@ -820,7 +849,9 @@ export function Profile({ actions, go, signOut, development }) {
     '113:3257': panel(<View style={{ width: '100%', marginTop: 20, gap: 8 }}>
       <Entry title="Explorează sălile" onPress={() => go(5)} />
       <Entry title="Istoric plăți" onPress={() => go(50)} />
-      <Button kind="danger" onPress={signOut}>Deconectează-te de pe acest dispozitiv</Button>
+      <View style={{ alignSelf: 'center' }}>
+        <Button kind="danger" onPress={signOut}>Deconectează-te</Button>
+      </View>
     </View>),
   };
   const links = {

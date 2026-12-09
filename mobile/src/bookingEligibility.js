@@ -40,7 +40,7 @@ export function sessionAvailability(session, eligible, now = Date.now()) {
     : remaining === 1 ? '1 loc liber' : `${remaining} locuri libere`;
   if (session.cancelled_at) return { state: 'cancelled', badge: 'Anulată', button: 'Indisponibil', reason: 'Ședința a fost anulată.', canBook: false };
   if (Date.parse(session.ends_at) <= now) return { state: 'ended', badge: 'Încheiată', button: 'Indisponibil', reason: 'Ședința s-a încheiat. Nu mai este disponibilă.', canBook: false };
-  if (Date.parse(session.starts_at) <= now) return { state: 'started', badge: 'În desfășurare', button: 'Indisponibil', reason: 'Ședința a început. Înscrierile sunt închise.', canBook: false };
+  if (Date.parse(session.starts_at) <= now) return { state: 'started', badge: 'Indisponibil', button: 'Indisponibil', reason: 'Ședința a început. Înscrierile sunt închise.', canBook: false };
   if (session.is_booked === true) return { state: 'booked', badge: 'Rezervat', button: 'Rezervat', reason: 'Ai deja o rezervare la această ședință.', canBook: false };
   if (remaining === 0 || session.is_full === true) return { state: 'full', badge: 'Complet', button: '0 locuri', reason: 'Nu mai sunt locuri disponibile.', canBook: false };
   if (!eligible || session.can_book === false) return { state: 'restricted', badge: places, button: 'Indisponibil', reason: 'În afara condițiilor abonamentului', canBook: false };

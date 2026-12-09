@@ -16,7 +16,8 @@ The API lives at the repository root. The member app lives in [mobile/](mobile/R
 | Trainers | Gym-scoped profiles with photo, bio, experience, specialties and weekly classes linked by `trainer_id`. |
 | Memberships | Own memberships, active gym selection, consistent gym-based card backgrounds, access rules and plan duration selection. Checkout is a preview; payment remains pending. |
 | Classes | Generated sessions, remaining places, eligibility checks and current/next-week browsing. Presentation schedules do not show booking availability. |
-| Booking API | Create, list and cancel bookings with ownership and capacity checks. Final member-facing submission remains pending. |
+| Bookings | Members can confirm bookings from class details, view their upcoming/in-progress bookings and cancel upcoming classes with confirmation. Ownership, membership access and capacity checks run in the API. |
+| Gym visits | Manual check-in/check-out with membership access validation, one active gym per member and automatic visit expiry at the access cutoff. Home shows occupancy, refreshed every 10 seconds while focused. QR scanning is not implemented. |
 | Recurring sessions | Time-zone-aware generation for the current week and, from Friday, the next week. Reruns do not duplicate rule-based sessions. |
 | Journal | Weeks, workouts, strength exercises, cardio duration and sets; compact rows and numbered history pages. |
 | Exercise entry | Suggestion menu, custom exercises and automatic optional WorkoutX lookup; adding an exercise returns to the workout. |
@@ -39,6 +40,8 @@ php artisan serve --no-interaction
 ```
 
 Configure the database in `.env` before migrations. For an existing installation, keep the current environment and migrate without resetting the database.
+
+The 8 December evening update adds `2026_12_08_191825_create_gym_visits_table`; run `php artisan migrate --no-interaction` after pulling it to create the visit table.
 
 ## Local demo data
 
@@ -93,7 +96,7 @@ Use a key with Maps JavaScript API enabled and website restrictions for your dev
 
 Explore keeps one Google Maps instance while tabs, filters and results change. Selecting a marker shows the gym preview; “Vezi abonamentele” filters offers on the same page and keeps existing plan filters. Offer cards open concrete plan details; gym cards open gym details. “Arată rezultatele” explicitly fits the current markers. The initial empty map centers on Chișinău.
 
-Quota or authentication errors can make Google Maps unavailable; the search and result list remain usable. Native Android/iOS currently retain the previous OpenStreetMap implementation. Native Google Maps integration and physical-phone setup were deferred; `react-native-webview` has not been added.
+Quota or authentication errors can make the web map unavailable; the search and result list remain usable. Android now uses native Google Maps through `react-native-maps` 1.29.11, including markers, gym details, plan filtering and an expanded map. iOS uses its default native map provider. Expo Go supplies the native map configuration; a standalone Android build needs its own Maps SDK for Android key and signing restrictions. Physical-device validation of this integration remains pending.
 
 ## API entry points
 
@@ -110,6 +113,11 @@ Sign in with `POST /api/login`. Authenticated requests use `Authorization: Beare
 | `GET /api/v1/gyms/{gym}/training-sessions?date=YYYY-MM-DD` | Generated sessions for a local date. |
 | `GET /api/v1/gyms/{gym}/training-sessions?week=YYYY-MM-DD` | Sessions for the containing Monday–Sunday week. Use either `date` or `week`. |
 | `GET /api/v1/memberships`, `/bookings` | Own memberships and bookings. |
+| `GET /api/v1/bookings?active=1` | Own bookings whose sessions have not ended, including sessions in progress. |
+| `POST /api/v1/gyms/{gym}/training-sessions/{trainingSession}/bookings` | Reserve a class using `membership_id`. |
+| `DELETE /api/v1/bookings/{booking}` | Cancel an own upcoming booking. |
+| `GET /api/v1/gyms/{gym}/occupancy` | Current visit count, whether the member is inside and occupancy percentage. |
+| `POST`, `DELETE /api/v1/gyms/{gym}/visit` | Check in or check out manually. |
 | `GET /api/v1/journal/weeks?year=2026&per_page=6` | Paginated journal summaries. |
 | `GET /api/v1/progress` | Own workout history from the last year. |
 | `GET /api/v1/exercises/{exercise}/previous` | Previous matching exercise session. |
@@ -125,14 +133,16 @@ npm run typecheck
 node --test src/*.test.js
 ```
 
-Latest verification, 8 December 2026: **234 backend tests / 853 assertions**, **45 frontend tests**, Pint, lint, typecheck and web export passed. Backend tests use in-memory SQLite. Browser checks cover mobile widths, map filtering, camera preservation and direct plan navigation; physical-device testing and real multi-process MySQL contention checks remain pending.
+Recorded verification before the 8 December evening update: **234 backend tests / 853 assertions**, **45 frontend tests**, Pint, lint, typecheck and web export passed. These are historical results, not a verification of the later bookings/visits update. Backend tests use in-memory SQLite. Browser checks covered mobile widths, map filtering, camera preservation and direct plan navigation; physical-device testing and real multi-process MySQL contention checks remain pending.
+
+Occupancy uses a reference capacity of 30. In the local environment, designated demo gyms add a stable simulated baseline to the percentage; `count` remains the real active visit count. The percentage is an indicator, not a configured physical capacity for each gym.
 
 ## Remaining work
 
 - Membership payment simulator, purchase and activation.
-- Final member-facing booking submission and simultaneous last-place request verification.
+- Simultaneous last-place booking request verification against a real multi-process database setup.
 - Active workout timer and measured-duration persistence. The UI currently displays recorded durations.
-- QR visits, check-in/check-out, occupancy and notifications.
+- QR scanning and validation, per-gym occupancy capacity configuration and notifications.
 - Profile editing, password recovery and remaining account screens.
 - Native Google Maps integration and physical-device validation; owner/staff CRM in a later phase.
 

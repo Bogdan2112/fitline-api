@@ -36,7 +36,7 @@ function GymPreview({ gym, mode, close, visit, plans }) {
     {!!gym.facilities?.length && <View style={styles.facilities}>{gym.facilities.slice(0, 3).map(facility => <View key={facility} style={styles.facility}><Copy style={{ fontSize: 11, lineHeight: 16 }}>{facility}</Copy></View>)}</View>}
     <View style={styles.actions}>
       <Pressable accessibilityRole="button" onPress={visit} style={({ pressed }) => [styles.visit, pressed && { opacity: 0.8 }]}>
-        <Copy style={{ color: color.white, fontFamily: 'JakartaBold', textAlign: 'center', fontSize: 16 }}>Vezi sala</Copy>
+        <Copy style={{ color: color.white, fontFamily: 'JakartaBold', textAlign: 'center', fontSize: 16 }}>Detalii sală</Copy>
       </Pressable>
     </View>
     {mode === 'plans' && <Pressable accessibilityRole="button" onPress={plans} style={styles.planButton}><Copy variant="link" style={{ fontSize: 12 }}>Vezi abonamentele</Copy></Pressable>}

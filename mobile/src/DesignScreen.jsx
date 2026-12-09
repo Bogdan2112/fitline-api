@@ -1,10 +1,11 @@
 import { Image } from 'expo-image';
-import { Fragment, useEffect, useMemo, useRef } from 'react';
+import { Fragment, useContext, useEffect, useMemo, useRef } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { artwork, designs } from './design';
 import { tabs } from './routeLinks';
 import { color } from './ui';
+import { MainNavigationContext } from './MainNavigation';
 
 const cream = '#f9faf8';
 const drawerScreen = new Set([7, 9, 21, 22, 23, 30, 31, 34, 37]);
@@ -37,7 +38,7 @@ function scaled(style, ratio, kind) {
   for (const [name, value] of Object.entries(style)) {
     result[name] = typeof value === 'number' && lengths.test(name) ? value * ratio : value;
   }
-  if (kind === 'text') result.includeFontPadding = false;
+  if (kind === 'text') result.includeFontPadding = style.includeFontPadding ?? false;
   return result;
 }
 
@@ -58,6 +59,10 @@ function Layer({ node, context, fieldLabel, tabSelected }) {
     ...patch?.style,
     ...(tabSelected !== undefined ? { backgroundColor: tabSelected ? color.sage : 'transparent' } : {}),
     ...(context.selectedTabContent && node.kind === 'text' ? { color: color.forest } : {}),
+    ...(Platform.OS === 'android' && context.inNavigation && node.kind === 'text'
+      ? { lineHeight: Math.max(node.style?.lineHeight || 0, 20), paddingBottom: 2, includeFontPadding: true } : {}),
+    ...(Platform.OS === 'android' && tabSelected !== undefined
+      ? { height: undefined, minHeight: 52, paddingVertical: 4 } : {}),
   }, ratio, node.kind);
   const field = input?.(node, label, fieldLabel);
   if (field) {
@@ -126,6 +131,7 @@ export function DesignFragment({ number, id, patches, actions }) {
 }
 
 export function DesignScreen({ number, actions, input, patches, children, busy, refreshControl, notice, compact = false, scrollKey, footer, scrollContainerRef }) {
+  const navigationLayout = useContext(MainNavigationContext);
   const localScrollRef = useRef(null);
   const scrollRef = scrollContainerRef || localScrollRef;
   useEffect(() => { scrollRef.current?.scrollTo({ y: 0, animated: false }); }, [scrollKey, scrollRef]);
@@ -139,6 +145,7 @@ export function DesignScreen({ number, actions, input, patches, children, busy, 
   const drawer = drawerScreen.has(number) && !children;
   const pinnedHeader = drawer ? null : top;
   const pinnedNav = drawer ? null : nav;
+  const sharedNavigation = Boolean(navigationLayout && pinnedNav);
   const ignored = useMemo(() => new Set([pinnedHeader, pinnedNav, system]), [pinnedHeader, pinnedNav, system]);
   const tabRoute = number === 29 ? tabs.Acasă : number;
   const explicitTab = Object.keys(tabs).find(label => tabs[label] === tabRoute);
@@ -147,10 +154,13 @@ export function DesignScreen({ number, actions, input, patches, children, busy, 
   const context = { ratio, patches, actions, input, busy, ignore: ignored, navigation: nav, activeTab };
   const fixedContext = { ...context, ignore: new Set() };
   const footerContext = pinnedNav && !drawer
-    ? { ...fixedContext, patches: { ...patches, [pinnedNav.id]: { style: { width: '100%', minHeight: 58, height: 58, paddingBottom: 7 } } } }
+    ? { ...fixedContext, inNavigation: true, patches: { ...patches, [pinnedNav.id]: { style: {
+      width: '100%', minHeight: Platform.OS === 'android' ? 68 : 58,
+      height: Platform.OS === 'android' ? undefined : 58, paddingBottom: 7,
+    } } } }
     : fixedContext;
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={styles.safe} edges={sharedNavigation ? ['top', 'left', 'right'] : undefined}>
       <KeyboardAvoidingView style={[styles.frame, { width }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         {pinnedHeader && <Layer node={pinnedHeader} context={fixedContext} />}
         {notice}
@@ -167,7 +177,8 @@ export function DesignScreen({ number, actions, input, patches, children, busy, 
           ))}
         </ScrollView>
         {footer}
-        {pinnedNav && <Layer node={pinnedNav} context={footerContext} />}
+        {sharedNavigation && <View style={{ height: navigationLayout.height }} />}
+        {pinnedNav && !sharedNavigation && <Layer node={pinnedNav} context={footerContext} />}
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

@@ -1,25 +1,28 @@
-import { Redirect, router, useLocalSearchParams } from 'expo-router';
+import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback } from 'react';
+import { BackHandler, Platform } from 'react-native';
 import { LoadingSession, MobileScreen, sessionDestination } from '../../MobileScreen';
-import { screenTitles, tabs } from '../../routeLinks';
+import { screenTitles } from '../../routeLinks';
 import { useSession } from '../../session';
-
-const mainTabs = new Set(Object.values(tabs));
+import { handleMainTabBack, navigateToScreen } from '../../navigation';
 
 export default function ScreenRoute() {
   const { user, loading, startupError } = useSession();
   const params = useLocalSearchParams();
+  const number = Number(params.number);
+  useFocusEffect(useCallback(() => {
+    if (Platform.OS !== 'android' || !user || loading) return;
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => handleMainTabBack(router, number));
+    return () => subscription.remove();
+  }, [number, user, loading]));
   if (loading) return <LoadingSession />;
   if (startupError) return <Redirect href="/" />;
-  const number = Number(params.number);
   if (!Number.isInteger(number) || !screenTitles[number - 1]) return <Redirect href="/" />;
   const redirect = sessionDestination(number, user);
   if (redirect) return <Redirect href={`/screen/${redirect}`} />;
 
   const go = (next, nextParams = {}, replace = false) => {
-    const target = { pathname: '/screen/[number]', params: { ...nextParams, number: String(next) } };
-    if (replace && (mainTabs.has(next) || next === 17)) router.dismissTo(target);
-    else if (replace) router.replace(target);
-    else router.push(target);
+    navigateToScreen(router, number, next, nextParams, replace);
   };
   const back = () => router.canGoBack() ? router.back() : go(user ? 1 : 17, {}, true);
   return <MobileScreen key={JSON.stringify(params)} number={number} params={params} go={go} back={back} />;

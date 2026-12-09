@@ -166,7 +166,6 @@ function Summary({ records, range, setRange, now, go, initialTime }) {
         ? <BarChart key={`${range}-${metric}-${weekOffset}`} points={points} metric={metric} format={value => metric === 'time' ? duration(value) : `${formatNumber(value)} kg`} />
         : <LineChart key={`${range}-${metric}`} points={points} format={value => metric === 'time' ? duration(value) : `${formatNumber(value)} kg`} />)
         : <Empty title="Încă nu sunt date în această perioadă" detail={metric === 'time' ? 'Durata apare pentru antrenamentele cu timp înregistrat.' : 'Salvează un antrenament pentru a vedea evoluția.'} />}
-      {metric === 'volume' && <Copy style={styles.caption}>Date din antrenamentele salvate în jurnal</Copy>}
     </Card>
     <ProgressRow title="Evoluția exercițiilor" detail="Recorduri, greutăți și istoricul seturilor" onPress={() => go(56)} />
     <ProgressRow title="Activitatea pe zile" detail="Calendar și antrenamente salvate" onPress={() => go(53)} />

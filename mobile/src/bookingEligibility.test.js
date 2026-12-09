@@ -56,6 +56,7 @@ test('full, already booked and restricted sessions cannot offer a reservation', 
 test('cancelled, started and ended classes override availability and booking state', () => {
   assert.equal(sessionAvailability({ ...session, cancelled_at: session.starts_at }, true, now).state, 'cancelled');
   assert.equal(sessionAvailability(session, true, Date.parse(session.starts_at)).state, 'started');
+  assert.equal(sessionAvailability(session, true, Date.parse(session.starts_at)).badge, 'Indisponibil');
   assert.equal(sessionAvailability({ ...session, is_booked: true }, true, Date.parse(session.ends_at)).state, 'ended');
   assert.equal(sessionAvailability(session, true, Date.parse(session.ends_at)).canBook, false);
 });
