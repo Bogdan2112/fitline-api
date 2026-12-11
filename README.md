@@ -14,12 +14,12 @@ The API lives at the repository root. The member app lives in [mobile/](mobile/R
 | Discovery | One Explore page with independent gym/plan searches and filters, sorting and numbered pagination. Google Maps on web updates markers without recreating the map or resetting its camera. |
 | Gym details | Animated horizontal gallery, opening hours, facilities, recurring presentation schedule and compact membership offers that open the selected plan directly. |
 | Trainers | Gym-scoped profiles with photo, bio, experience, specialties and weekly classes linked by `trainer_id`. |
-| Memberships | Own memberships, active gym selection, consistent gym-based card backgrounds, access rules and plan duration selection. Checkout is a preview; payment remains pending. |
+| Memberships | Own memberships, active gym selection, consistent gym-based card backgrounds, access rules and plan duration selection. Local test checkout creates orders and activates a demo membership after approval. |
 | Classes | Generated sessions, remaining places, eligibility checks and current/next-week browsing. Presentation schedules do not show booking availability. |
 | Bookings | Members can confirm bookings from class details, view their upcoming/in-progress bookings and cancel upcoming classes with confirmation. Ownership, membership access and capacity checks run in the API. |
 | Gym visits | Manual check-in/check-out with membership access validation, one active gym per member and automatic visit expiry at the access cutoff. Home shows occupancy, refreshed every 10 seconds while focused. QR scanning is not implemented. |
 | Recurring sessions | Time-zone-aware generation for the current week and, from Friday, the next week. Reruns do not duplicate rule-based sessions. |
-| Journal | Weeks, workouts, strength exercises, cardio duration and sets; compact rows and numbered history pages. |
+| Journal | Explicitly named calendar weeks, workouts, strength exercises, cardio duration and sets; compact rows and numbered history pages. Weeks end on Monday at 00:00 Europe/Chisinau; an unstarted current week shows an action to create it. |
 | Exercise entry | Suggestion menu, custom exercises and automatic optional WorkoutX lookup; adding an exercise returns to the workout. |
 | Sets | Inline editing, empty new-set fields and comparison with the previous exercise session. |
 | Progress | Daily bars for week/month volume and time; line charts for 3 months, 6 months and year. Exercise evolution offers weight/volume, historical week navigation and a compact activity calendar. Missing durations remain unknown. |
@@ -42,6 +42,48 @@ php artisan serve --no-interaction
 Configure the database in `.env` before migrations. For an existing installation, keep the current environment and migrate without resetting the database.
 
 The 8 December evening update adds `2026_12_08_191825_create_gym_visits_table`; run `php artisan migrate --no-interaction` after pulling it to create the visit table.
+
+## Agent handoff: local purchase flow (11 December 2026)
+
+The implementation is on `codex/lucru-oficiu`. Preserve any unpushed work from another computer before merging this branch. The checkout is a **local simulator**, not a maib sandbox integration: no bank is contacted and no money is charged.
+
+After pulling/merging, run `php artisan migrate --no-interaction` to apply `2026_12_11_094627_create_membership_orders_table`. Do not reset the existing database. Enable the simulator in the **backend** `.env`:
+
+```dotenv
+TEST_PAYMENTS_ENABLED=true
+TEST_PAYMENTS_GYM_ID=3
+```
+
+Then run `php artisan config:clear --no-interaction` and reload the member app. On the office database, gym ID `3` is **Fitline Botanica**. Check the actual gym ID on another database and configure it accordingly. `.env`, database contents and generated `output/` files are not pushed; `.env.example` leaves test payments disabled by default. Existing active plans are reused; no additional seeding is required to test checkout.
+
+### Purchase and activation
+
+1. Open Fitline Botanica, choose a membership plan and duration, then continue with the test payment.
+2. The API creates a `pending` order belonging to the authenticated user. Price, currency, duration and access conditions are copied from the server-side plan, not accepted from the client.
+3. The local payment form accepts only the two fictitious cards below. The frontend sends a `test_card` identifier; it does not send the entered card number, expiry or CVV. The test-payment endpoint rejects those raw card fields.
+4. An accepted card changes the order to `paid` and creates one membership with `is_demo=true`, starting at approval. A declined card changes it to `failed`; cancelling changes it to `cancelled`. Neither failure nor cancellation activates a membership.
+5. Confirmation opens membership details (screen `32`), not the legacy expired-membership screen (`30`). The details header also reflects the actual membership status.
+6. Membership/order caches are invalidated after payment. Orders can be reopened under **Profile → Payment history** (screen `50`); pending orders can be completed. Retry after refusal/cancellation creates a new order through checkout.
+
+| Fictitious card | Result | Expiry | CVV |
+| --- | --- | --- | --- |
+| `4242 4242 4242 4242` | Approved | `12/30` | `123` |
+| `4000 0000 0000 0002` | Declined | `12/30` | `123` |
+
+The form also offers buttons to fill these test cards. Never use real card details. Repeated confirmation is idempotent: it does not create duplicate memberships. Only the order owner can read/pay it. Creation and payment are restricted to the configured test gym in `local`/`testing`, even if the flag is enabled in production. An active Weekend membership can still deny Friday access: membership validity and allowed access days are separate checks.
+
+### Code map and verification
+
+- Backend: `MembershipOrder`, `MembershipOrderService`, `MembershipOrderController`, payment form requests, `MembershipOrderResource`, and `services.test_payments`.
+- Frontend: `mobile/src/payments.jsx` (checkout, payment form, history), `paymentData.js` (fictitious-card validation), `session.jsx` / resource hooks (cache invalidation), and `MembershipBackground.jsx` (shared membership/payment artwork). The plan details no longer show the gym photo below the membership card.
+- Journal: `JournalService`, `JournalWeekResource`, and `mobile/src/journal.jsx`. The calendar interval is anchored to week creation, not the first workout. The current-week summary is supplied in `meta.current_week`, independently of history pagination/year filters. Delete confirmations now use the shared custom dialog.
+- Focused checks: `php artisan test --compact tests/Feature/MembershipOrderApiTest.php tests/Feature/JournalApiTest.php`, plus `node --test src/paymentData.test.js src/membershipDisplay.test.js src/navigation.test.js` from `mobile/`.
+
+The latest payment checks passed **15 backend tests / 92 assertions** and **2 card-validation tests**. Lint, typecheck, Pint and web export passed during implementation; subsequent membership-navigation/background/photo changes passed lint/typecheck, with 12 navigation/display tests passing for the details fix. These are scoped results, not a claim that the entire current suite was rerun. The user confirmed approval, refusal, cancellation and correct active-membership details in the app.
+
+### Next step: processor sandbox
+
+No maib API client, hosted checkout, signed callback or bank credentials are implemented. Do not describe the local simulator as a bank integration. Before replacing it, obtain test access from maib and confirm support for Fitline connecting multiple gyms, each receiving its own payments. Keep secrets in the backend environment. A real integration must verify the processor confirmation, order, amount and currency before activation, preserve idempotency and expose an HTTPS callback reachable by the processor. See the [official maib integration steps](https://docs.maibmerchants.md/e-commerce/ro/etape-si-cerinte-pentru-integrare/etapele-integrarii).
 
 ## Local demo data
 
@@ -110,6 +152,10 @@ Sign in with `POST /api/login`. Authenticated requests use `Authorization: Beare
 | `GET /api/v1/gyms/{gym}/trainers`, `/trainers/{trainer}` | Active trainer list and profile scoped to the gym. |
 | `GET /api/v1/gyms/{gym}/trainers/{trainer}/training-sessions` | That trainer's class schedule. |
 | `GET /api/v1/gyms/{gym}/membership-plans` | Available plans. |
+| `POST /api/v1/gyms/{gym}/membership-plans/{membershipPlan}/orders` | Create an own pending order for the configured local test gym. |
+| `GET /api/v1/membership-orders`, `/membership-orders/{order}` | Own paginated purchase history and order details. |
+| `POST /api/v1/membership-orders/{order}/test-payment` | Pay with `test_card`: `test_approved` or `test_declined`. Local simulator only. |
+| `POST /api/v1/membership-orders/{order}/simulate` | Local outcome endpoint (`approved`, `declined`, `cancelled`); the current form uses it for cancellation. |
 | `GET /api/v1/gyms/{gym}/training-sessions?date=YYYY-MM-DD` | Generated sessions for a local date. |
 | `GET /api/v1/gyms/{gym}/training-sessions?week=YYYY-MM-DD` | Sessions for the containing Monday–Sunday week. Use either `date` or `week`. |
 | `GET /api/v1/memberships`, `/bookings` | Own memberships and bookings. |
@@ -139,12 +185,12 @@ Occupancy uses a reference capacity of 30. In the local environment, designated 
 
 ## Remaining work
 
-- Membership payment simulator, purchase and activation.
+- Processor sandbox integration, verified payment callbacks and eventual real payments to each gym. Local simulated purchase/activation is implemented.
 - Simultaneous last-place booking request verification against a real multi-process database setup.
 - Active workout timer and measured-duration persistence. The UI currently displays recorded durations.
 - QR scanning and validation, per-gym occupancy capacity configuration and notifications.
 - Profile editing, password recovery and remaining account screens.
-- Native Google Maps integration and physical-device validation; owner/staff CRM in a later phase.
+- Physical-device validation of native Google Maps; owner/staff CRM in a later phase.
 
 ## Design preview
 

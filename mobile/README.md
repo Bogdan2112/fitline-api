@@ -47,8 +47,25 @@ Android uses native Google Maps through `react-native-maps` 1.29.11; iOS uses it
 - Compact workout journal, exercise suggestion menu, cardio and inline sets.
 - Week/month volume and time bars; 3-month, 6-month and year line charts; historical weeks, weight/volume exercise evolution and activity calendar.
 - Browser session persistence and consistent membership card backgrounds across screens.
+- Local membership checkout with fictitious cards, approval/refusal/cancellation, demo membership activation and paginated payment history. Payment summaries reuse the membership background.
+- Named Monday–Sunday journal weeks in Europe/Chisinau, an unstarted-week prompt and custom delete confirmations. The week-name input uses a full-width field without the decorative cursor/pencil.
 
-Payment, active workout timing, QR scanning/validation and remaining account actions are unfinished. Gym entry/exit currently uses buttons; the QR artwork is not a working scanner or access credential. Workout time displays recorded duration when available.
+Bank payment integration, active workout timing, QR scanning/validation and remaining account actions are unfinished. Local simulated payment is implemented. Gym entry/exit currently uses buttons; the QR artwork is not a working scanner or access credential. Workout time displays recorded duration when available.
+
+## Test the membership purchase flow
+
+Follow the [agent handoff in the root README](../README.md#agent-handoff-local-purchase-flow-11-december-2026) for the migration and backend configuration. On the office database the configured test gym is **Fitline Botanica** (ID `3`); other gyms show that test purchase is unavailable. Backend `.env` changes and database contents must be configured separately on another computer.
+
+Open the gym → choose plan and duration → continue with test payment. Use the form's card selectors or enter these fictitious values:
+
+| Number | Expiry / CVV | Result |
+| --- | --- | --- |
+| `4242 4242 4242 4242` | `12/30` / `123` | Approved; one active demo membership is added. |
+| `4000 0000 0000 0002` | `12/30` / `123` | Declined; no membership is created. |
+
+“Renunță la plată” cancels the pending order. The result page links to membership details and payment history. Profile → “Istoric plăți” lists the authenticated user's orders, including pending orders that can be resumed. Retrying a failed/cancelled payment goes through a new checkout order.
+
+This page is a **local Fitline simulator**, not a bank page. Only a fictitious-card identifier is sent to the API; card number, expiry and CVV are not sent. Do not enter real card details. There is no maib integration or real charge yet. Implementation entry points are `payments.jsx`, `paymentData.js`, `MembershipBackground.jsx`, and the membership cache invalidation in `session.jsx` / resource hooks.
 
 After pulling the bookings/visits update, run `php artisan migrate --no-interaction` from the repository root to create `gym_visits`. The occupancy percentage uses a reference capacity of 30 and includes a stable simulated baseline for designated local demo gyms; it is not a measured per-gym capacity.
 
