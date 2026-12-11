@@ -8,6 +8,7 @@ use App\Http\Controllers\GymController;
 use App\Http\Controllers\GymVisitController;
 use App\Http\Controllers\JournalController;
 use App\Http\Controllers\MembershipController;
+use App\Http\Controllers\MembershipOrderController;
 use App\Http\Controllers\MembershipPlanController;
 use App\Http\Controllers\ProgressController;
 use App\Http\Controllers\SetController;
@@ -108,6 +109,15 @@ Route::prefix('v1')
         Route::get('/gyms/{gym}/membership-plans/{membershipPlan}', [MembershipPlanController::class, 'show'])
             ->whereNumber(['gym', 'membershipPlan'])->scopeBindings()->name('membership-plans.show');
         Route::get('/memberships', [MembershipController::class, 'index'])->name('memberships.index');
+        Route::post('/gyms/{gym}/membership-plans/{membershipPlan}/orders', [MembershipOrderController::class, 'store'])
+            ->whereNumber(['gym', 'membershipPlan'])->scopeBindings()->name('membership-orders.store');
+        Route::get('/membership-orders', [MembershipOrderController::class, 'index'])->name('membership-orders.index');
+        Route::get('/membership-orders/{order}', [MembershipOrderController::class, 'show'])
+            ->whereNumber('order')->name('membership-orders.show');
+        Route::post('/membership-orders/{order}/simulate', [MembershipOrderController::class, 'simulate'])
+            ->whereNumber('order')->name('membership-orders.simulate');
+        Route::post('/membership-orders/{order}/test-payment', [MembershipOrderController::class, 'payTest'])
+            ->whereNumber('order')->name('membership-orders.test-payment');
         Route::get('/gyms/{gym}/training-sessions', [TrainingSessionController::class, 'index'])
             ->whereNumber('gym')->name('training-sessions.index');
         Route::get('/gyms/{gym}/trainers', [TrainerController::class, 'index'])

@@ -1,10 +1,10 @@
 import { useCallback, useState } from 'react';
 import { useResource } from './useResource';
-import { useSession } from './session';
+import { isMembershipResource, useSession } from './session';
 
 export function usePagedResource(path, prefix, { append = true } = {}) {
-  const { resourceCache, journalRevision } = useSession();
-  const revision = prefix.startsWith('journal:') ? journalRevision : 0;
+  const { resourceCache, journalRevision, membershipRevision } = useSession();
+  const revision = isMembershipResource(prefix) ? membershipRevision : prefix.startsWith('journal:') ? journalRevision : 0;
   const [paging, setPaging] = useState({ path, revision, page: 1, previous: [] });
   const current = paging.path === path && paging.revision === revision ? paging : { path, revision, page: 1, previous: [] };
   const url = `${path}${path.includes('?') ? '&' : '?'}page=${current.page}`;

@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 export const color = {
   cream: '#f9faf8', white: '#fff', ink: '#0f1f17', muted: '#6b7a71', line: '#e6eae5',
@@ -29,7 +29,7 @@ export function Button({ children, onPress, kind = 'primary', busy = false }) {
   return <Pressable accessibilityRole="button" disabled={busy} accessibilityState={{ disabled: busy }}
     onPress={onPress} style={({ pressed }) => [styles.button, styles[kind], pressed && styles.pressed]}>
     {busy ? <ActivityIndicator color={kind === 'primary' ? color.white : color.green} /> :
-      <Copy style={kind === 'primary' ? styles.buttonLight : kind === 'danger' ? styles.buttonDanger : styles.buttonText}>{children}</Copy>}
+      <Copy style={[styles.buttonLabel, kind === 'primary' ? styles.buttonLight : kind === 'danger' ? styles.buttonDanger : styles.buttonText]}>{children}</Copy>}
   </Pressable>;
 }
 
@@ -41,6 +41,34 @@ export function Field({ label, value, change, placeholder, keyboard, onSubmit, s
       autoCapitalize={keyboard ? 'none' : 'sentences'} secureTextEntry={secure}
       onSubmitEditing={onSubmit} style={styles.field} />
   </View>;
+}
+
+export function DeleteConfirmation({ name, onCancel, onConfirm }) {
+  const details = {
+    'săptămâna': 'Toate antrenamentele, exercițiile și seturile din această săptămână vor fi șterse.',
+    'antrenamentul': 'Exercițiile și seturile din acest antrenament vor fi șterse.',
+    'exercițiul': 'Exercițiul și toate seturile lui vor fi șterse.',
+    'setul': 'Greutatea și repetările înregistrate pentru acest set vor fi șterse.',
+  };
+  return <Modal visible={Boolean(name)} transparent animationType="fade" onRequestClose={onCancel}>
+    <View style={styles.dialogBackdrop}>
+      <ScrollView accessibilityViewIsModal contentContainerStyle={styles.dialog} style={styles.dialogScroll} bounces={false}>
+        <View accessible={false} style={styles.deleteIcon}>
+          <View style={styles.binHandle} /><View style={styles.binLid} />
+          <View style={styles.binBody}><View style={styles.binLine} /><View style={styles.binLine} /></View>
+        </View>
+        <View style={styles.dialogCopy}>
+          <Copy variant="heading" style={styles.dialogTitle}>Ștergi {name}?</Copy>
+          <Copy style={styles.dialogDescription}>{details[name]}</Copy>
+          <Copy variant="small" style={styles.dialogHint}>Această acțiune nu poate fi anulată.</Copy>
+        </View>
+        <Pressable accessibilityRole="button" onPress={onConfirm} style={({ pressed }) => [styles.deleteAction, pressed && styles.pressed]}>
+          <Copy style={[styles.buttonLabel, styles.buttonLight]}>Da, șterge {name}</Copy>
+        </Pressable>
+        <Button kind="secondary" onPress={onCancel}>Păstrează {name}</Button>
+      </ScrollView>
+    </View>
+  </Modal>;
 }
 
 export function Tag({ children, selected = false, onPress }) {
@@ -108,6 +136,7 @@ const styles = StyleSheet.create({
   primary: { backgroundColor: color.green, borderColor: color.green },
   secondary: { backgroundColor: color.white, borderColor: color.line },
   danger: { backgroundColor: color.white, borderColor: color.red },
+  buttonLabel: { width: '100%', textAlign: 'center', flexShrink: 1 },
   buttonText: { color: color.green, fontFamily: 'JakartaSemiBold' },
   buttonLight: { color: color.white, fontFamily: 'JakartaSemiBold' },
   buttonDanger: { color: color.red, fontFamily: 'JakartaSemiBold' },
@@ -125,4 +154,17 @@ const styles = StyleSheet.create({
   notice: { marginHorizontal: 20, marginVertical: 8, padding: 12, backgroundColor: color.amber, borderRadius: 14, gap: 4 },
   photo: { width: '100%', height: 205, borderRadius: 22 },
   pressed: { opacity: 0.65 },
+  dialogBackdrop: { flex: 1, backgroundColor: 'rgba(15,31,23,0.48)', justifyContent: 'center', alignItems: 'center', padding: 24 },
+  dialogScroll: { width: '100%', maxWidth: 360, maxHeight: '90%', flexGrow: 0, borderRadius: 28, backgroundColor: color.white },
+  dialog: { padding: 24, gap: 12 },
+  deleteIcon: { width: 56, height: 56, borderRadius: 18, backgroundColor: '#fceeea', alignSelf: 'center', alignItems: 'center', justifyContent: 'center', marginBottom: 6 },
+  binHandle: { width: 10, height: 5, borderWidth: 2, borderBottomWidth: 0, borderColor: color.red, borderTopLeftRadius: 3, borderTopRightRadius: 3 },
+  binLid: { width: 26, height: 2, backgroundColor: color.red, borderRadius: 1, marginBottom: 3 },
+  binBody: { width: 20, height: 20, borderWidth: 2, borderTopWidth: 0, borderColor: color.red, borderBottomLeftRadius: 4, borderBottomRightRadius: 4, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 4 },
+  binLine: { width: 2, height: 10, borderRadius: 1, backgroundColor: color.red },
+  dialogCopy: { gap: 10, marginBottom: 12 },
+  dialogTitle: { textAlign: 'center', fontSize: 23, lineHeight: 30 },
+  dialogDescription: { textAlign: 'center', color: color.muted },
+  dialogHint: { textAlign: 'center', fontSize: 12 },
+  deleteAction: { minHeight: 50, paddingHorizontal: 16, paddingVertical: 12, borderRadius: 26, backgroundColor: color.red, justifyContent: 'center', alignItems: 'center' },
 });

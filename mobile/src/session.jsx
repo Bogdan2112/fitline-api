@@ -7,6 +7,10 @@ export function isBookingResource(key) {
   return /^\/v1\/(?:bookings(?:\?|$)|gyms\/\d+\/(?:trainers\/\d+\/)?training-sessions(?:[/?]|$))/.test(key);
 }
 
+export function isMembershipResource(key) {
+  return key === 'my-memberships' || /^(?:plan-|\/v1\/memberships(?:[/?]|$)|\/v1\/membership-orders(?:[/?]|$)|membership-orders:)/.test(key);
+}
+
 export function SessionProvider({ children }) {
   const token = useRef(null);
   const [user, setUser] = useState(null);
@@ -15,6 +19,7 @@ export function SessionProvider({ children }) {
   const [activeGym, setActiveGym] = useState(null);
   const [journalRevision, setJournalRevision] = useState(0);
   const [bookingRevision, setBookingRevision] = useState(0);
+  const [membershipRevision, setMembershipRevision] = useState(0);
   const [resourceCache] = useState(() => new Map());
 
   const clear = useCallback(async () => {
@@ -95,10 +100,20 @@ export function SessionProvider({ children }) {
     setBookingRevision(value => value + 1);
   };
 
+  const invalidateMemberships = () => {
+    for (const [key, entry] of resourceCache) {
+      if (!isMembershipResource(key)) continue;
+      entry.controller.abort();
+      resourceCache.delete(key);
+    }
+    setMembershipRevision(value => value + 1);
+  };
+
   return <SessionContext.Provider value={{
     user, loading, startupError, restore, clear, signIn, signOut, api,
     activeGym, setActiveGym, resourceCache, journalRevision, invalidateJournal,
     bookingRevision, invalidateBookings,
+    membershipRevision, invalidateMemberships,
   }}>{children}</SessionContext.Provider>;
 }
 

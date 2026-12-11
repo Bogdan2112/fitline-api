@@ -1,7 +1,7 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { allPages, data } from './api';
-import { isBookingResource, useSession } from './session';
+import { isBookingResource, isMembershipResource, useSession } from './session';
 
 const cacheLifetime = 30_000;
 const maxCachedResources = 80;
@@ -31,8 +31,8 @@ function loadResource(cache, key, load, api) {
 }
 
 export function useResource(key, load) {
-  const { api, resourceCache, journalRevision, bookingRevision } = useSession();
-  const revision = isBookingResource(key) ? bookingRevision : key && key.startsWith('journal:') ? journalRevision : 0;
+  const { api, resourceCache, journalRevision, bookingRevision, membershipRevision } = useSession();
+  const revision = isMembershipResource(key) ? membershipRevision : isBookingResource(key) ? bookingRevision : key && key.startsWith('journal:') ? journalRevision : 0;
   const [state, setState] = useState(() => ({
     key, value: resourceCache.get(key)?.value ?? null, error: null, revision, refresh: 0,
   }));

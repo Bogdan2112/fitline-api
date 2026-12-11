@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Platform, Pressable, RefreshControl, View } from 'react-native';
+import { ActivityIndicator, Pressable, RefreshControl, View } from 'react-native';
 import { data, list } from './api';
 import { DesignFragment, DesignScreen } from './DesignScreen';
 import { useSession } from './session';
@@ -10,7 +10,7 @@ import { usePagedResource } from './usePagedResource';
 import { Pagination } from './Pagination';
 import { WorkoutDetail } from './workoutDetail';
 import { ExercisePicker } from './ExercisePicker';
-import { Body, Button, Card, color, Copy, Empty, Entry, Field, FilterBar, Notice, Row, Tag } from './ui';
+import { Body, Button, Card, color, Copy, DeleteConfirmation, Empty, Entry, Field, FilterBar, Notice, Row, Tag } from './ui';
 
 const weekPath = id => `/v1/weeks/${id}`;
 const workoutPath = id => `/v1/workouts/${id}`;
@@ -21,23 +21,12 @@ const volume = value => new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 
 const panel = element => ({ element });
 const setCount = workout => workout.exercises?.reduce((sum, exercise) => sum + (exercise.sets?.length || 0), 0) ?? 0;
 
-function confirmDelete(name, onConfirm) {
-  const title = `Ștergi ${name}?`;
-  if (Platform.OS === 'web') {
-    if (globalThis.confirm(title)) onConfirm();
-    return;
-  }
-  Alert.alert(title, 'Datele asociate vor fi șterse.', [
-    { text: 'Renunță', style: 'cancel' },
-    { text: 'Șterge', style: 'destructive', onPress: onConfirm },
-  ]);
-}
-
 function useMutation() {
   const { api, invalidateJournal } = useSession();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   const running = useRef(false);
+  const [deletion, setDeletion] = useState(null);
 
   const execute = async (path, method, body, done) => {
     if (running.current) return;
@@ -55,15 +44,20 @@ function useMutation() {
       running.current = false;
     }
   };
-  return { execute, busy, error, setError };
+  const confirmDelete = (name, onConfirm) => setDeletion({ name, onConfirm });
+  const confirmation = deletion && <DeleteConfirmation name={deletion.name} onCancel={() => setDeletion(null)} onConfirm={() => {
+    setDeletion(null);
+    deletion.onConfirm();
+  }} />;
+  return { execute, busy, error, setError, confirmDelete, confirmation };
 }
 
 function JournalScreen({ number, actions, resource, mutation, children, patches, input, scrollKey }) {
-  return <DesignScreen number={number} actions={actions} busy={mutation?.busy} patches={patches} input={input} scrollKey={scrollKey}
+  return <><DesignScreen number={number} actions={actions} busy={mutation?.busy} patches={patches} input={input} scrollKey={scrollKey}
     notice={<Notice message={mutation?.error || resource?.error} retry={resource?.error && !mutation?.error ? resource.reload : undefined} />}
     refreshControl={resource ? <RefreshControl refreshing={resource.loading} onRefresh={resource.reload} tintColor={color.green} /> : undefined}>
     {children}
-  </DesignScreen>;
+  </DesignScreen>{mutation?.confirmation}</>;
 }
 
 export function Journal({ actions, go }) {
@@ -72,10 +66,9 @@ export function Journal({ actions, go }) {
   const [showYears, setShowYears] = useState(false);
   const resource = usePagedResource(`/v1/journal/weeks?year=${year}&per_page=6`, 'journal:history', { append: false });
   const weeks = resource.items;
-  const current = weeks.find(week => week.is_current);
-  const startWeek = current || resource.firstItems.find(week => week.is_current) || resource.firstItems.find(week => !week.workouts_count);
+  const current = resource.value?.meta?.current_week;
   const title = week => week.name.startsWith('Demo · ') ? 'Rutina săptămânală' : week.name;
-  const span = week => `${shortDate(week.starts_on + 'T12:00:00')} – ${shortDate(week.ends_on + 'T12:00:00')} ${year}`;
+  const span = week => `${shortDate(week.starts_on + 'T12:00:00')} – ${shortDate(week.ends_on + 'T12:00:00')} ${week.ends_on.slice(0, 4)}`;
   return <JournalScreen number={8} actions={actions} resource={resource} scrollKey={`${year}-${resource.page}`}>
     <Body>
       <Row style={{ justifyContent: 'space-between' }}>
@@ -90,10 +83,15 @@ export function Journal({ actions, go }) {
       </Row>
       {showYears && <FilterBar>{Array.from({ length: 10 }, (_, index) => currentYear - index).map(value =>
         <Tag key={value} selected={year === value} onPress={() => { setYear(value); setShowYears(false); }}>{value}</Tag>)}</FilterBar>}
-      <Button busy={resource.loading} onPress={() => go(startWeek ? 19 : 9, startWeek ? { week: startWeek.id, name: startWeek.name } : { start: 1 })}>Începe antrenamentul</Button>
+      {current && <Button busy={resource.loading} onPress={() => go(19, { week: current.id, name: current.name })}>Începe antrenamentul</Button>}
       {resource.loading && !weeks.length && <ActivityIndicator color={color.green} accessibilityLabel="Se încarcă jurnalul" />}
+      <Copy variant="heading">Săptămâna curentă</Copy>
+      {!current && !resource.loading && !resource.error && <Card tone="sage">
+        <Copy variant="strong">Încă nu ai început săptămâna</Copy>
+        <Copy variant="small">Alege o denumire pentru săptămâna aceasta. Perioada de luni până duminică se stabilește automat.</Copy>
+        <Button onPress={() => go(9)}>Începe săptămâna</Button>
+      </Card>}
       {current && <>
-        <Copy variant="heading">Săptămâna curentă</Copy>
         <Card style={{ borderTopColor: color.green, borderTopWidth: 4 }}>
           <Row style={{ justifyContent: 'space-between' }}><Copy variant="heading" style={{ flex: 1 }}>{title(current)}</Copy><Tag>În curs</Tag></Row>
           <Copy variant="small">{span(current)} · {current.workouts_count} {current.workouts_count === 1 ? 'antrenament' : 'antrenamente'}</Copy>
@@ -108,13 +106,12 @@ export function Journal({ actions, go }) {
       </>}
       <Row style={{ justifyContent: 'space-between' }}><Copy variant="heading">Istoric săptămâni</Copy><Copy variant="small">{resource.total} săptămâni</Copy></Row>
       {!weeks.length && !resource.loading && !resource.error && <Empty title="Jurnalul tău este gol în acest an" detail="Alege alt an sau creează o săptămână." />}
-      {weeks.filter(week => week !== current).map(week => <Card key={week.id} onPress={() => go(27, { week: week.id })} label={title(week)}>
+      {weeks.filter(week => week.id !== current?.id).map(week => <Card key={week.id} onPress={() => go(27, { week: week.id })} label={title(week)}>
         <Row><View style={{ flex: 1, gap: 4 }}><Copy variant="strong">{title(week)}</Copy><Copy variant="small">{span(week)}</Copy>
           <Copy style={{ color: color.green, fontSize: 13 }}>{week.workouts_count} {week.workouts_count === 1 ? 'antrenament' : 'antrenamente'}{week.duration_seconds == null ? '' : ` · ${duration(week.duration_seconds)} total`}</Copy></View><Copy style={{ color: color.green }}>›</Copy></Row>
       </Card>)}
       <Pagination page={resource.page} lastPage={resource.lastPage} busy={resource.loading} onChange={resource.goToPage} />
       {resource.loading && weeks.length > 0 && <ActivityIndicator color={color.green} />}
-      <Button kind="secondary" onPress={() => go(9)}>Săptămână nouă</Button>
       <Entry title="Istoric activitate" onPress={() => go(28)} />
     </Body>
   </JournalScreen>;
@@ -141,6 +138,8 @@ export function WeekForm({ actions, go, back, params }) {
     '113:2641': false,
     '113:2653': false,
     '113:2673': params.week ? 'Editează săptămâna' : 'O săptămână nouă',
+    '113:2680': false,
+    '113:2681': false,
     '113:2685': false,
     '115:1843': mutation.busy ? 'Se salvează…' : params.week ? 'Salvează modificările' : params.start ? 'Începe antrenamentul' : 'Creează săptămâna',
   };
@@ -150,9 +149,13 @@ export function WeekForm({ actions, go, back, params }) {
     if (node.id === '113:2615') return undefined;
     return actions(node, label);
   };
-  const input = node => node.id === '113:2679' ? {
+  const input = node => node.id === '113:2678' ? {
     label: 'Denumirea săptămânii', placeholder: 'Ex. Revenire la sală', value: name, change: setName,
-    submit, capitalization: 'sentences', style: { fontSize: 16 },
+    submit, capitalization: 'sentences', style: {
+      position: 'relative', width: '100%', minWidth: 0, height: '100%',
+      left: undefined, top: undefined, fontSize: 16, lineHeight: 24,
+      includeFontPadding: false, textAlignVertical: 'center', color: color.ink,
+    },
   } : undefined;
   return <JournalScreen number={9} actions={formActions} mutation={mutation} input={input} patches={patches} />;
 }
@@ -180,7 +183,7 @@ export function Week({ actions, go, params }) {
           onPress={() => go(26, { workout: workout.id })} />)}
         <Pagination page={workoutPage} lastPage={Math.ceil(record.workouts.length / 6)} onChange={setWorkoutPage} />
         <Button kind="secondary" onPress={() => go(9, { week, name: record.name })}>Editează săptămâna</Button>
-        <Button kind="danger" onPress={() => confirmDelete('săptămâna', () => mutation.execute(weekPath(week), 'DELETE', undefined, () => go(8, {}, true)))}>
+        <Button kind="danger" onPress={() => mutation.confirmDelete('săptămâna', () => mutation.execute(weekPath(week), 'DELETE', undefined, () => go(8, {}, true)))}>
           Șterge săptămâna
         </Button>
       </>}
@@ -239,8 +242,8 @@ export function WorkoutForm({ number, actions, go, back, params }) {
 
 export function Workout(props) {
   const mutation = useMutation();
-  return <WorkoutDetail {...props} mutation={mutation} onDelete={() => confirmDelete('antrenamentul', () =>
-    mutation.execute(workoutPath(props.params.workout), 'DELETE', undefined, () => props.go(8, {}, true)))} />;
+  return <><WorkoutDetail {...props} mutation={mutation} onDelete={() => mutation.confirmDelete('antrenamentul', () =>
+    mutation.execute(workoutPath(props.params.workout), 'DELETE', undefined, () => props.go(8, {}, true)))} />{mutation.confirmation}</>;
 }
 
 export function SetForm({ actions, back, params, development }) {
@@ -272,7 +275,7 @@ export function SetForm({ actions, back, params, development }) {
       <Field label="Repetări" value={repsValue} change={value => { setChangedReps(true); setReps(value); }} keyboard="number-pad" />
       <Entry title="Note de execuție" detail="Opțional" onPress={development} />
       <Button onPress={submit} busy={mutation.busy || (Boolean(id) && !current)}>Salvează setul</Button>
-      {id && <Button kind="danger" onPress={() => confirmDelete('setul', () => mutation.execute(setPath(id), 'DELETE', undefined, back))}>Șterge setul</Button>}
+      {id && <Button kind="danger" onPress={() => mutation.confirmDelete('setul', () => mutation.execute(setPath(id), 'DELETE', undefined, back))}>Șterge setul</Button>}
       <Button kind="secondary" onPress={back}>Renunță</Button>
     </Body>
   </JournalScreen>;
@@ -312,7 +315,7 @@ export function ExerciseForm({ actions, back, params }) {
       {kind === 'cardio' && <><Field label="Durată (minute)" value={minutesValue} change={setMinutes} keyboard="decimal-pad" placeholder="Ex. 20 sau 2,5" onSubmit={submit} />
         <Copy variant="small">Înregistrează timpul efectuat. Pentru cardio nu se adaugă greutăți sau repetări.</Copy></>}
       <Button onPress={submit} busy={mutation.busy || (Boolean(id) && !current)}>Salvează exercițiul</Button>
-      {id && <Button kind="danger" onPress={() => confirmDelete('exercițiul', () => mutation.execute(exercisePath(id), 'DELETE', undefined, back))}>Șterge exercițiul</Button>}
+      {id && <Button kind="danger" onPress={() => mutation.confirmDelete('exercițiul', () => mutation.execute(exercisePath(id), 'DELETE', undefined, back))}>Șterge exercițiul</Button>}
       <Button kind="secondary" onPress={back}>Renunță</Button>
     </Body>
   </JournalScreen>;

@@ -10,10 +10,12 @@ import { useClock } from './useClock';
 import { classWeek, classScheduleMessage } from './classScheduleData';
 import { classBenefits, trainerName, trainerWeekSchedule } from './trainerData';
 import { membershipAccessLabel, membershipThemeIndex } from './membershipDisplay';
+import { MembershipBackground, membershipThemes } from './MembershipBackground';
 import { GymDetail, WeeklySchedule } from './gymDetail';
 import { useSession } from './session';
+import { TestCheckout } from './payments';
 import { useClassArtwork } from './ClassArtwork';
-import { Body, Button, Card, color, Copy, Empty, Entry, FilterBar, Notice, Photo, Row, Tag } from './ui';
+import { Body, Button, Card, color, Copy, Empty, Entry, FilterBar, Notice, Row, Tag } from './ui';
 
 const gymPath = id => `/v1/gyms/${id}`;
 const occupancyPath = id => `${gymPath(id)}/occupancy`;
@@ -22,14 +24,6 @@ const membershipStatus = { active: 'Activ', expired: 'Expirat', scheduled: 'Prog
 const days = ['Dum', 'Lun', 'Mar', 'Mie', 'Joi', 'Vin', 'Sâm'];
 const isoDays = [...days.slice(1), days[0]];
 const onWhite = { color: color.white };
-const membershipThemes = [
-  { from: color.forest, background: require('../assets/membership-green.svg') },
-  { from: '#c2410c', background: require('../assets/membership-orange.svg') },
-  { from: '#115e59', background: require('../assets/membership-teal.svg') },
-  { from: '#1e40af', background: require('../assets/membership-blue.svg') },
-  { from: '#6b21a8', background: require('../assets/membership-purple.svg') },
-  { from: '#92400e', background: require('../assets/membership-brown.svg') },
-];
 const membershipClock = { uri: `data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>')}` };
 const panel = element => ({ element });
 const classTime = (value, timeZone) => new Date(value).toLocaleTimeString('ro-RO', {
@@ -87,10 +81,6 @@ function useGymOccupancy(gymId) {
 function ClubScreen({ number, actions, patches, frame, children, compact }) {
   const screenPatches = number === 1 || number === 29 ? { ...patches, '115:2322': false } : patches;
   return <DesignScreen number={number} actions={actions} patches={screenPatches} compact={compact} {...frame}>{children}</DesignScreen>;
-}
-
-function MembershipBackground({ theme }) {
-  return <Image accessible={false} pointerEvents="none" source={theme.background} contentFit="fill" style={StyleSheet.absoluteFill} />;
 }
 
 function MembershipAction({ children, label, onPress, style }) {
@@ -762,7 +752,7 @@ export function Trainer({ actions, go, params }) {
   </ClubScreen>;
 }
 
-export function Plan({ number, actions, go, params, development }) {
+export function Plan({ number, actions, go, params }) {
   const { gym, membership, plan } = params;
   const load = useCallback(async (api, signal) => membership
     ? { plan: await api(`/v1/memberships/${membership}`, { signal }).then(data) }
@@ -772,6 +762,12 @@ export function Plan({ number, actions, go, params, development }) {
   const frame = useClubFrame(resource);
   const record = resource.value?.plan;
   const location = record?.gym ?? resource.value?.gym;
+  const detailTitle = { expired: 'Abonament expirat', cancelled: 'Abonament anulat', scheduled: 'Abonament programat' }[record?.status] || 'Detalii abonament';
+  const patches = membership ? {
+    '131:5741': detailTitle,
+    'I133:6443;131:5741': detailTitle,
+    'I133:6533;131:5741': detailTitle,
+  } : undefined;
   const theme = membershipThemes[membershipThemeIndex({ gym: location })];
   const choices = useJsonResource(gym && [15, 33].includes(number) ? gymPath(gym) + '/membership-plans' : null, true);
   const planFamily = record?.name?.split(' — ')[0];
@@ -779,7 +775,7 @@ export function Plan({ number, actions, go, params, development }) {
     .sort((left, right) => left.duration_days - right.duration_days);
   const fullAccess = (choices.value || []).find(item => !item.access_ends_at && item.allowed_days?.length === 7
     && item.duration_days === record?.duration_days);
-  return <ClubScreen number={number} actions={actions} frame={frame}>
+  return <ClubScreen number={number} actions={actions} frame={frame} patches={patches}>
     <Body>
       {record && <>
         <Card tone="green" style={{ backgroundColor: theme.from, borderColor: theme.from, overflow: 'hidden' }}>
@@ -788,7 +784,6 @@ export function Plan({ number, actions, go, params, development }) {
           <Copy variant="title" style={onWhite}>{record.name || record.plan_name}</Copy>
           <Copy style={onWhite}>{price(record)} / {record.duration_days} zile</Copy>
         </Card>
-        {record.image_url && <Photo uri={photoUrl(record.image_url)} label={record.name} />}
         {number === 15 && <>
           <Copy variant="heading">Durată</Copy>
           <FilterBar>{(periods.length ? periods : [record]).map(item => <Tag key={item.id}
@@ -805,8 +800,7 @@ export function Plan({ number, actions, go, params, development }) {
         <Entry title="Interval de acces" detail={record.access_ends_at ? `Până la ${record.access_ends_at}` : 'În programul de funcționare'} />
         {number === 15 ? <>
           <Entry title="Total de plată" detail={price(record)} />
-          <Entry title="Metodă de plată" detail="Card bancar" onPress={development} />
-          <Button onPress={development}>Plătește {price(record)}</Button>
+          <TestCheckout plan={record} go={go} />
         </> : <>
           {plan && <Button onPress={() => go(15, { gym, plan })}>Alege perioada și continuă</Button>}
           {number === 33 && fullAccess && <Button kind="secondary" onPress={() => go(32, { gym, plan: fullAccess.id })}>Compară cu Full Access</Button>}

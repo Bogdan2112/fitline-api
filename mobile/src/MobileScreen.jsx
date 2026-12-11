@@ -7,11 +7,12 @@ import { DesignScreen } from './DesignScreen';
 import { Activity, Catalog, ExerciseForm, Journal, SetForm, Week, WeekForm, Workout, WorkoutForm } from './journal';
 import { destination, publicScreens, screenTitles, tabs } from './routeLinks';
 import { useSession } from './session';
+import { Payment, PaymentHistory } from './payments';
 import { Body, Button, color, Copy, Field, Notice, Entry } from './ui';
 
 const liveScreens = {
   1: Home, 2: Memberships, 3: Classes, 4: ClassDetail, 5: Explore, 6: Gym, 7: GymAccess, 8: Journal,
-  9: WeekForm, 10: Catalog, 11: Activity, 12: Activity, 13: Profile, 14: MyBookings, 15: Plan,
+  9: WeekForm, 10: Catalog, 11: Activity, 12: Activity, 13: Profile, 14: MyBookings, 15: Plan, 16: Payment, 50: PaymentHistory,
   19: WorkoutForm, 20: Workout, 21: SetForm, 23: ExerciseForm, 24: WorkoutForm,
   25: Workout, 26: Workout, 27: Week, 28: Activity, 29: Home, 30: Plan, 31: Memberships,
   32: Plan, 33: Plan, 38: Trainer, 52: Activity, 53: Activity, 54: Activity, 55: Activity,

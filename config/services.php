@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'test_payments' => [
+        'enabled' => env('TEST_PAYMENTS_ENABLED', false),
+        'gym_id' => env('TEST_PAYMENTS_GYM_ID'),
+    ],
 
     /*
     |--------------------------------------------------------------------------

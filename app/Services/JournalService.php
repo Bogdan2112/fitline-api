@@ -17,13 +17,27 @@ class JournalService
     {
         $start = CarbonImmutable::create($year, 1, 1, 0, 0, 0, 'Europe/Chisinau')->utc();
         $end = $start->setTimezone('Europe/Chisinau')->addYear()->utc();
+
+        return $this->summaries($user)->where('created_at', '>=', $start)->where('created_at', '<', $end)
+            ->orderByDesc('workouts_max_created_at')->orderByDesc('created_at')->orderByDesc('id')
+            ->paginate($perPage, ['weeks.*'], 'page', $page)->appends(['year' => $year, 'per_page' => $perPage]);
+    }
+
+    public function currentWeek(User $user): ?Week
+    {
         $monday = CarbonImmutable::now('Europe/Chisinau')->startOfWeek(CarbonInterface::MONDAY);
-        $weeks = $user->weeks()->where(function (Builder $query) use ($start, $end): void {
-            $query->whereHas('workouts', fn (Builder $workouts): Builder => $workouts->where('created_at', '>=', $start)->where('created_at', '<', $end))
-                ->orWhere(fn (Builder $empty): Builder => $empty->whereDoesntHave('workouts')->where('created_at', '>=', $start)->where('created_at', '<', $end));
-        })->withCount('workouts')
+
+        return $this->summaries($user)->where('created_at', '>=', $monday->utc())
+            ->where('created_at', '<', $monday->addWeek()->utc())
+            ->orderByDesc('created_at')->orderByDesc('id')->first();
+    }
+
+    /** @return Builder<Week> */
+    private function summaries(User $user): Builder
+    {
+        $monday = CarbonImmutable::now('Europe/Chisinau')->startOfWeek(CarbonInterface::MONDAY);
+        $weeks = Week::query()->where('user_id', $user->id)->withCount('workouts')
             ->withSum('workouts', 'duration_seconds')
-            ->withMin('workouts', 'created_at')
             ->withMax('workouts', 'created_at')
             ->with(['workouts' => fn (HasMany $query): HasMany => $query->select(['id', 'week_id', 'name', 'created_at', 'duration_seconds'])->withCount('exercises')->orderByDesc('created_at')->orderByDesc('id')->limit(3)]);
 
@@ -33,7 +47,6 @@ class JournalService
             $weeks->withExists(['workouts as day_'.$day => fn (Builder $query): Builder => $query->where('created_at', '>=', $from)->where('created_at', '<', $until)]);
         }
 
-        return $weeks->orderByDesc('workouts_max_created_at')->orderByDesc('created_at')->orderByDesc('id')
-            ->paginate($perPage, ['weeks.*'], 'page', $page)->appends(['year' => $year, 'per_page' => $perPage]);
+        return $weeks;
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Services\MembershipOrderService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
@@ -14,6 +15,7 @@ class MembershipPlanResource extends JsonResource
         return [
             'id' => $this->id,
             'gym_id' => $this->gym_id,
+            'test_payment_available' => MembershipOrderService::canSimulate($this->gym_id),
             'name' => $this->name,
             'description' => $this->description,
             'image_url' => $this->image_path === null ? null : Storage::disk('public')->url($this->image_path),
