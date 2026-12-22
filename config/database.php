@@ -32,6 +32,15 @@ return [
 
     'connections' => [
 
+        'crm_demo' => [
+            'driver' => 'sqlite',
+            'database' => database_path('crm-demo.sqlite'),
+            'prefix' => '',
+            'foreign_key_constraints' => true,
+            'busy_timeout' => 5000,
+            'transaction_mode' => 'IMMEDIATE',
+        ],
+
         'sqlite' => [
             'driver' => 'sqlite',
             'url' => env('DB_URL'),

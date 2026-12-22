@@ -156,14 +156,38 @@ class ExploreApiTest extends TestCase
         Storage::fake('public');
         $this->seed(ExploreDemoSeeder::class);
         $this->seed(ExploreDemoSeeder::class);
-        $gym = Gym::query()->where('name', 'Fitline Demo Buiucani')->sole();
+        $gyms = Gym::query()->get();
+        $this->actingAs(User::factory()->create());
 
-        $response = $this->actingAs(User::factory()->create())->getJson("/api/v1/gyms/{$gym->id}");
+        $weeklySchedules = $gyms->map(function (Gym $gym): array {
+            $schedule = $this->getJson("/api/v1/gyms/{$gym->id}")
+                ->assertOk()->assertJsonCount(21, 'data.weekly_schedule')->json('data.weekly_schedule');
+            $this->assertSame(array_fill(1, 7, 3), array_count_values(array_column($schedule, 'day_of_week')));
+            $this->assertContains(['name' => 'HIIT & Conditioning', 'day_of_week' => 5, 'starts_at' => '18:00'],
+                array_map(fn (array $class): array => array_intersect_key($class, array_flip(['name', 'day_of_week', 'starts_at'])), $schedule));
 
-        $response->assertOk()
-            ->assertJsonPath('data.weekly_schedule.*.day_of_week', [1, 2, 3, 4, 5, 6, 7])
-            ->assertJsonPath('data.weekly_schedule.4.name', 'HIIT & Conditioning')
-            ->assertJsonPath('data.weekly_schedule.4.starts_at', '18:00');
+            return array_column($schedule, 'starts_at');
+        });
+
+        $this->assertCount(5, $weeklySchedules->unique());
+    }
+
+    public function test_seeded_map_gyms_offer_multiple_plan_categories_and_durations(): void
+    {
+        Storage::fake('public');
+        $this->seed(ExploreDemoSeeder::class);
+        $this->seed(ExploreDemoSeeder::class);
+        $this->actingAs(User::factory()->create());
+
+        foreach (Gym::query()->get() as $gym) {
+            $plans = $this->getJson("/api/v1/gyms/{$gym->id}/membership-plans?per_page=20")
+                ->assertOk()->assertJsonCount(13, 'data')->json('data');
+
+            $this->assertContains('Full Access — 1 lună', array_column($plans, 'name'));
+            $this->assertContains('Weekend — 12 luni', array_column($plans, 'name'));
+            $this->assertSame([30, 90, 180, 360], collect($plans)->pluck('duration_days')->unique()->sort()->values()->all());
+            $this->assertSame(['full_access' => 5, 'part_time' => 4, 'weekend' => 4], $gym->membershipPlans()->pluck('category')->countBy()->sortKeys()->all());
+        }
     }
 
     public function test_access_filter_checks_both_membership_cutoff_and_real_gym_hours(): void

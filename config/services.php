@@ -1,6 +1,8 @@
 <?php
 
 return [
+
+    'crm_demo_switch_gym_id' => env('CRM_DEMO_SWITCH_GYM_ID'),
     'test_payments' => [
         'enabled' => env('TEST_PAYMENTS_ENABLED', false),
         'gym_id' => env('TEST_PAYMENTS_GYM_ID'),

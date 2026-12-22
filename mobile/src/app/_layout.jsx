@@ -1,7 +1,7 @@
 import { Stack, router, useGlobalSearchParams, usePathname } from 'expo-router';
 import { Platform, StyleSheet, View } from 'react-native';
 import { useMemo, useState } from 'react';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppProviders } from '../AppProviders';
 import { MainNavigation, MainNavigationContext } from '../MainNavigation';
 import { getScreenNavigation, isMainTab, navigateToScreen } from '../navigation';
@@ -24,7 +24,7 @@ function NavigationLayout() {
   const activeTab = getScreenNavigation(number, designs[number]);
   const navigationContext = useMemo(() => sharedNavigation ? { height: navigationHeight } : null, [sharedNavigation, navigationHeight]);
   return <MainNavigationContext.Provider value={navigationContext}>
-    <View style={styles.layout}>
+    <SafeAreaView style={styles.layout} edges={Platform.OS === 'android' ? ['top'] : []}>
       <View style={styles.content}>
         <Stack screenOptions={({ route }) => ({
           headerShown: false, contentStyle: { backgroundColor: color.cream },
@@ -37,7 +37,7 @@ function NavigationLayout() {
         <MainNavigation number={activeTab} onLayout={event => setNavigationHeight(event.nativeEvent.layout.height)}
           navigate={target => navigateToScreen(router, number, target, {}, true)} />
       </View>}
-    </View>
+    </SafeAreaView>
   </MainNavigationContext.Provider>;
 }
 

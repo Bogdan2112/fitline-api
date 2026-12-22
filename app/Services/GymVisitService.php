@@ -65,6 +65,10 @@ class GymVisitService
                 throw ValidationException::withMessages(['visit' => 'Abonamentul nu permite accesul în această sală la ora actuală.']);
             }
 
+            if ($gym->requires_photo && ! DB::table('crm_photos')->where(['gym_id' => $gym->id, 'user_id' => $user->id])->exists()) {
+                throw ValidationException::withMessages(['visit' => 'La prima intrare, mergi la recepție pentru fotografia de identificare.']);
+            }
+
             GymVisit::query()->create([
                 'gym_id' => $gym->id,
                 'user_id' => $user->id,

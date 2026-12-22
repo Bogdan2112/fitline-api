@@ -146,6 +146,9 @@ export function DesignScreen({ number, actions, input, patches, children, busy, 
   const pinnedHeader = drawer ? null : top;
   const pinnedNav = drawer ? null : nav;
   const sharedNavigation = Boolean(navigationLayout && pinnedNav);
+  const safeEdges = Platform.OS === 'android'
+    ? (sharedNavigation ? ['left', 'right'] : ['left', 'right', 'bottom'])
+    : (sharedNavigation ? ['top', 'left', 'right'] : undefined);
   const ignored = useMemo(() => new Set([pinnedHeader, pinnedNav, system]), [pinnedHeader, pinnedNav, system]);
   const tabRoute = number === 29 ? tabs.Acasă : number;
   const explicitTab = Object.keys(tabs).find(label => tabs[label] === tabRoute);
@@ -160,7 +163,7 @@ export function DesignScreen({ number, actions, input, patches, children, busy, 
     } } } }
     : fixedContext;
   return (
-    <SafeAreaView style={styles.safe} edges={sharedNavigation ? ['top', 'left', 'right'] : undefined}>
+    <SafeAreaView style={styles.safe} edges={safeEdges}>
       <KeyboardAvoidingView style={[styles.frame, { width }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         {pinnedHeader && <Layer node={pinnedHeader} context={fixedContext} />}
         {notice}

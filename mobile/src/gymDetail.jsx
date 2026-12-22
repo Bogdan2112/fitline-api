@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { Segments } from './progress';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Linking, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Linking, Pressable, RefreshControl, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { allPages, data, photoUrl } from './api';
 import { DesignScreen } from './DesignScreen';
 import { MembershipPlanCard } from './MembershipPlanCard';
@@ -81,8 +81,14 @@ function Gallery({ gym }) {
   </View>;
 }
 
+const classMetaLineHeight = 14;
+const classRowGap = 1;
+
 export function WeeklySchedule({ schedule = [] }) {
   const [day, setDay] = useState(1);
+  const { fontScale } = useWindowDimensions();
+  const timeColumn = { width: Math.ceil(58 * Math.max(1, fontScale)), flexShrink: 0 };
+  const trainerSpacing = { paddingTop: classRowGap + Math.ceil(classMetaLineHeight * fontScale) };
   const records = schedule.filter(record => record.day_of_week === day).sort((a, b) => a.starts_at.localeCompare(b.starts_at));
   const groups = [['DIMINEAȚĂ', 0, 12], ['PRÂNZ', 12, 17], ['SEARĂ', 17, 24]];
   return <View style={{ gap: 16 }}>
@@ -97,8 +103,14 @@ export function WeeklySchedule({ schedule = [] }) {
     {groups.map(([label, from, until]) => {
       const entries = records.filter(record => { const hour = Number(record.starts_at.split(':')[0]); return hour >= from && hour < until; });
       return entries.length ? <View key={label} style={{ gap: 10 }}><Copy style={styles.period}>{label}</Copy>{entries.map(record => <View key={record.id} style={styles.classCard}>
-        <View style={{ width: 54, gap: 2 }}><Copy style={{ color: color.green, fontFamily: 'JakartaBold', fontSize: 16 }}>{record.starts_at}</Copy><Copy style={{ fontSize: 11, color: color.muted }}>{record.duration_minutes} min</Copy></View>
-        <View style={{ flex: 1, gap: 2 }}><Copy style={{ fontFamily: 'JakartaSemiBold', fontSize: 14 }}>{record.name}</Copy>{record.trainer?.name && <Copy style={{ fontSize: 11, color: color.muted }}>{record.trainer.name}</Copy>}</View>
+        <View style={[styles.classColumn, timeColumn]}>
+          <Text numberOfLines={1} style={styles.classTime}>{record.starts_at}</Text>
+          <Copy style={styles.classMeta}>{record.duration_minutes} min</Copy>
+        </View>
+        <View style={[styles.classColumn, styles.classDetails, record.trainer?.name && trainerSpacing]}>
+          <Copy style={styles.className}>{record.name}</Copy>
+          {record.trainer?.name && <Copy style={styles.classMeta}>{record.trainer.name}</Copy>}
+        </View>
       </View>)}</View> : null;
     })}
   </View>;
@@ -160,6 +172,11 @@ const styles = StyleSheet.create({
   day: { flex: 1, minWidth: 0, height: 56, borderRadius: 16, borderWidth: 1, borderColor: color.line, backgroundColor: color.white, justifyContent: 'center', alignItems: 'center', gap: 2 },
   selectedDay: { backgroundColor: color.green, borderColor: color.green },
   period: { fontSize: 11, letterSpacing: 1.2, color: color.muted, fontFamily: 'JakartaSemiBold' },
-  classCard: { flexDirection: 'row', gap: 12, paddingHorizontal: 16, paddingVertical: 12, minHeight: 70, borderWidth: 1, borderColor: color.line, borderRadius: 24, backgroundColor: color.white, alignItems: 'center' },
+  classCard: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 62, paddingHorizontal: 16, paddingVertical: 4, borderWidth: 1, borderColor: color.line, borderRadius: 20, backgroundColor: color.white },
+  classColumn: { gap: classRowGap },
+  classTime: { color: color.green, fontFamily: 'JakartaBold', fontSize: 16, lineHeight: 22, fontVariant: ['tabular-nums'] },
+  className: { fontFamily: 'JakartaSemiBold', fontSize: 14 },
+  classMeta: { color: color.muted, fontSize: 11, lineHeight: classMetaLineHeight, includeFontPadding: false },
+  classDetails: { flex: 1, minWidth: 0 },
 
 });

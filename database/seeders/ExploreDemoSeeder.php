@@ -22,11 +22,11 @@ class ExploreDemoSeeder extends Seeder
             ['name' => 'Fitline Hartă Demo', 'password' => str()->random(40)],
         );
         $locations = [
-            ['Centru', 47.0245, 28.8323],
-            ['Botanica', 46.9888, 28.8668],
-            ['Râșcani', 47.0506, 28.8564],
-            ['Buiucani', 47.0374, 28.7909],
-            ['Ciocana', 47.0538, 28.8921],
+            ['Centru', 47.0245, 28.8323, '09:00:00', '15:00:00'],
+            ['Botanica', 46.9888, 28.8668, '09:10:00', '15:30:00'],
+            ['Râșcani', 47.0506, 28.8564, '09:20:00', '16:00:00'],
+            ['Buiucani', 47.0374, 28.7909, '09:30:00', '16:30:00'],
+            ['Ciocana', 47.0538, 28.8921, '09:40:00', '17:00:00'],
         ];
         $classes = [
             1 => ['Spinning', '18:00:00'],
@@ -37,7 +37,7 @@ class ExploreDemoSeeder extends Seeder
             6 => ['Posture & Core', '10:30:00'],
             7 => ['Stretching', '12:00:00'],
         ];
-        foreach ($locations as [$area, $latitude, $longitude]) {
+        foreach ($locations as $locationIndex => [$area, $latitude, $longitude, $morningStart, $afternoonStart]) {
             $gym = Gym::query()->firstOrCreate(
                 ['owner_id' => $owner->id, 'name' => 'Fitline Demo '.$area],
                 [
@@ -70,14 +70,20 @@ class ExploreDemoSeeder extends Seeder
             );
 
             foreach ($classes as $day => [$name, $startsAt]) {
-                $gym->trainingSchedules()->firstOrCreate(
-                    ['name' => $name, 'day_of_week' => $day, 'starts_at' => $startsAt],
-                    ['description' => "Clasă demonstrativă de {$name}.", 'duration_minutes' => 50, 'capacity' => 16, 'is_active' => true],
-                );
+                $morningClass = $classes[1 + ($day + $locationIndex) % count($classes)][0];
+                $afternoonClass = $classes[1 + ($day + $locationIndex + 1) % count($classes)][0];
+
+                foreach ([$startsAt => $name, $morningStart => $morningClass, $afternoonStart => $afternoonClass] as $start => $className) {
+                    $gym->trainingSchedules()->firstOrCreate(
+                        ['name' => $className, 'day_of_week' => $day, 'starts_at' => $start],
+                        ['description' => "Clasă demonstrativă de {$className}.", 'duration_minutes' => 50, 'capacity' => 16, 'is_active' => true],
+                    );
+                }
             }
         }
 
         $this->callWith(GymOpeningHourSeeder::class, ['ownerId' => $owner->id]);
+        $this->callWith(MembershipPlanSeeder::class, ['ownerId' => $owner->id]);
 
         $gyms = Gym::query()->whereHas('owner', fn (Builder $query): Builder => $query->where('name', 'Proprietar Fitline Demo'))->get();
         foreach ($gyms as $gym) {

@@ -1,0 +1,32 @@
+[Fitline](../README.md) · [Unde am rămas](../UNDE-AM-RAMAS.md)
+
+# Baza de date și relațiile
+
+Diagrama și istoricul migrărilor sunt urmate de câte o fișă pentru fiecare tabel de domeniu, cu coloane, relații, surse și fluxurile care îl folosesc.
+
+1. [Schema relațională și proprietatea datelor](schema/README.md)
+2. [Tabele Laravel, Sanctum și Spatie](infrastructura/README.md)
+3. [Ordinea migrărilor și evoluția schemei](migrari/README.md)
+4. [Conturi · users](users/README.md)
+5. [Săli · gyms](gyms/README.md)
+6. [Galeria sălii · gym_photos](gym_photos/README.md)
+7. [Ore de funcționare · gym_opening_hours](gym_opening_hours/README.md)
+8. [Ofertele de abonament · membership_plans](membership_plans/README.md)
+9. [Contractele membrilor · memberships](memberships/README.md)
+10. [Prezența în sală · gym_visits](gym_visits/README.md)
+11. [Profiluri de antrenor · trainers](trainers/README.md)
+12. [Reguli săptămânale · training_schedules](training_schedules/README.md)
+13. [Ședințe datate · training_sessions](training_sessions/README.md)
+14. [Locuri rezervate · bookings](bookings/README.md)
+15. [Grupări din jurnal · weeks](weeks/README.md)
+16. [Antrenamente în jurnal · workouts](workouts/README.md)
+17. [Exerciții · exercises](exercises/README.md)
+18. [Serii de forță · sets](sets/README.md)
+19. [Apartenența la echipă · crm_staff](crm_staff/README.md)
+20. [Identificarea membrilor · crm_photos](crm_photos/README.md)
+21. [Produse la casă · crm_products](crm_products/README.md)
+22. [Registrul încasărilor · crm_sales](crm_sales/README.md)
+23. [Jurnalul administrativ · crm_events](crm_events/README.md)
+24. [Comenzile de test · membership_orders](membership_orders/README.md)
+25. [Ședințe personale · personal_sessions](personal_sessions/README.md)
+26. [Participanți · personal_session_members](personal_session_members/README.md)

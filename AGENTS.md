@@ -1,3 +1,11 @@
+# Fitline documentation maintenance
+
+Every project change includes a documentation update in the same task. This applies to the entire repository, including `mobile/`, the CRM, backend, configuration, tests and documentation. The user has explicitly requested this ongoing work.
+
+- Update the affected README files, including the relevant chapters in `readme/`. For a new topic, create its own `README.md` and link it from the relevant indexes. Keep route inventories, diagrams and permission tables in sync when affected.
+- Always update `readme/UNDE-AM-RAMAS.md` with the date, what changed, what was actually verified, any unresolved issues and where to resume. Preserve pending decisions and distinguish planned work from implemented behavior.
+- Write the `readme/` documentation in Romanian. Before finishing, compare the documentation with the actual changes and verify the affected links.
+
 <laravel-boost-guidelines>
 === foundation rules ===
 

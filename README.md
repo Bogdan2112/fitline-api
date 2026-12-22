@@ -1,12 +1,16 @@
 # Fitline
 
+**Documentație în română** · [Cuprins pe capitole](readme/README.md) · [Unde am rămas](readme/UNDE-AM-RAMAS.md) · [Ierarhia CRM](readme/07-crm/ierarhie/README.md)
+
 A multi-gym fitness application with a Laravel REST API and an Expo / React Native member app.
 
-The API lives at the repository root. The member app lives in [mobile/](mobile/README.md). Current status and implementation history are recorded in [LEARNING_PROGRESS.md](LEARNING_PROGRESS.md).
+The API lives at the repository root. The member app lives in [mobile/](mobile/README.md). See [current project status](readme/UNDE-AM-RAMAS.md) and the [learning history](LEARNING_PROGRESS.md).
 
 **Stack:** PHP 8.4 · Laravel 13 · Sanctum · MySQL / SQLite · Expo 58 · React Native 0.88 · React 19.
 
 ## Current functionality
+
+The [web CRM](readme/07-crm/README.md) shares the Laravel database with the member app. It supports gym-scoped roles, sales, check-ins, contracts, reporting and audit history. Simulated purchases in the member app create demo memberships and are separate from CRM sales.
 
 | Area | Available |
 | --- | --- |
@@ -45,7 +49,7 @@ The 8 December evening update adds `2026_12_08_191825_create_gym_visits_table`; 
 
 ## Agent handoff: local purchase flow (11 December 2026)
 
-The implementation is on `codex/lucru-oficiu`. Preserve any unpushed work from another computer before merging this branch. The checkout is a **local simulator**, not a maib sandbox integration: no bank is contacted and no money is charged.
+The local `main` branch includes the purchase flow from `codex/lucru-oficiu` through `4ec3b98`. The checkout is a **local simulator**. It does not contact a bank or charge money.
 
 After pulling/merging, run `php artisan migrate --no-interaction` to apply `2026_12_11_094627_create_membership_orders_table`. Do not reset the existing database. Enable the simulator in the **backend** `.env`:
 
@@ -190,7 +194,18 @@ Occupancy uses a reference capacity of 30. In the local environment, designated 
 - Active workout timer and measured-duration persistence. The UI currently displays recorded durations.
 - QR scanning and validation, per-gym occupancy capacity configuration and notifications.
 - Profile editing, password recovery and remaining account screens.
-- Physical-device validation of native Google Maps; owner/staff CRM in a later phase.
+- Physical-device validation of native Google Maps.
+
+### CRM trainers and personal training
+
+The [trainer calendar](readme/07-crm/antrenori/README.md) is available in the CRM. Apply migrations with `php artisan migrate --no-interaction`. Under Team, assign an existing Fitline account to a trainer profile and optionally set weekly hours. Staff with team access can consult the gym’s calendars. Only the assigned trainer can book and cancel their own future personal sessions.
+
+For local demonstration data, run `php artisan db:seed --class=CrmTrainerDemoSeeder --no-interaction` after `CrmDemoSeeder`. The seeder displays the generated password for `antrenor@puls-demo.example` only on first creation. See the [CRM demo guide](readme/09-operare/demo/README.md).
+
+- **Trainer role.** Assign the trainer as a staff member at each gym where they work. Link their Fitline account to their trainer profile for that gym.
+- **Personal schedule.** Trainers see their own assigned classes and personal training sessions together, with the date, start time and end time in the gym's local time zone.
+- **Member selection.** Trainers can search and select members of the current gym for a personal training session. This role grants no access to member lists at other gyms.
+- **Scheduling.** Trainers choose an available start time within their working hours. Each personal training session lasts **90 minutes**. For example, a session starting at 16:00 ends at 17:30. The session appears on the trainer's schedule with the selected members.
 
 ## Design preview
 

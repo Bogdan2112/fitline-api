@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Booking;
 use App\Models\TrainingSession;
 use App\Models\User;
+use App\Services\Crm\TrainerSchedule;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -88,6 +89,7 @@ class BookingService
             $trainingSession,
             $membershipId,
         ): Booking {
+            User::query()->lockForUpdate()->findOrFail($user->id);
             $lockedSession = TrainingSession::query()
                 ->lockForUpdate()
                 ->findOrFail($trainingSession->id);
@@ -101,6 +103,9 @@ class BookingService
             );
 
             $this->ensurePlaceIsAvailable($user, $lockedSession);
+            if (TrainerSchedule::busy([$user->id], $lockedSession->starts_at, $lockedSession->ends_at)) {
+                throw ValidationException::withMessages(['training_session' => 'Ai un antrenament personal în acest interval.']);
+            }
 
             $booking = new Booking;
             $booking->user()->associate($user);

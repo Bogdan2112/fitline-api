@@ -9,3 +9,5 @@ Route::get('/', function (): JsonResponse {
         'status' => 'ok',
     ]);
 })->name('home');
+
+Route::prefix('crm')->name('crm.')->group(__DIR__.'/crm.php');
